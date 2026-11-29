@@ -18,6 +18,8 @@ type Data = {
 };
 
 const HOME = project(person.home.lon, person.home.lat);
+// One shared empty list, so effects that depend on it do not rerun forever.
+const NO_PLACES: Stored[] = [];
 
 // Approximate position from the visitor's IP.
 async function lookUp(): Promise<Place | null> {
@@ -87,7 +89,7 @@ export function Visitors() {
     };
   }, [inView]);
 
-  const places = data?.places ?? [];
+  const places = data?.places ?? NO_PLACES;
   const youPoint = useMemo(
     () => (you ? project(you.lon, you.lat) : null),
     [you],
@@ -110,7 +112,12 @@ export function Visitors() {
       const index = find(place.lon, place.lat);
       if (index >= 0) next.add(index);
     }
-    setLit(next);
+    // Keep the old set when nothing changed, so React skips the re-render.
+    setLit((old) =>
+      old.size === next.size && [...next].every((index) => old.has(index))
+        ? old
+        : next,
+    );
     setYours(you ? find(you.lon, you.lat) : -1);
   }, [places, you]);
 

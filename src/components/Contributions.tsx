@@ -2,7 +2,7 @@ import { getContributions } from "../lib/github";
 import { person } from "../data/site";
 import { ArrowUpRight } from "./ui/Icons";
 
-const USER = "poojagosika";
+const USER = "poojagosika"; // Pooja Gosika on GitHub
 const MONTHS = [
   "Jan",
   "Feb",
@@ -18,13 +18,14 @@ const MONTHS = [
   "Dec",
 ];
 
-// One shade per GitHub level, from "nothing that day" to "a lot".
+// One shade per GitHub level, from "nothing that day" to "a lot", in GitHub's
+// own greens for the light and dark themes.
 const SHADES = [
   "bg-foreground/[0.07]",
-  "bg-foreground/25",
-  "bg-foreground/45",
-  "bg-foreground/70",
-  "bg-foreground",
+  "bg-[#9be9a8] dark:bg-[#0e4429]",
+  "bg-[#40c463] dark:bg-[#006d32]",
+  "bg-[#30a14e] dark:bg-[#26a641]",
+  "bg-[#216e39] dark:bg-[#39d353]",
 ];
 
 function weekday(date: string) {

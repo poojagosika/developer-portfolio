@@ -5,10 +5,10 @@ export const person = {
   role: "Lead Software Engineer",
   company: "Upivot",
   location: "Hyderabad, India",
-  openTo: "Open to remote & US roles",
   email: "pooja0xdev@gmail.com",
   // Hyderabad: used by the visitor map and the local clock.
   home: { lat: 17.385, lon: 78.4867, timeZone: "Asia/Kolkata" },
+  githubUser: "poojagosika",
   links: {
     github: "https://github.com/poojagosika",
     linkedin: "https://www.linkedin.com/in/poojagosika/",
@@ -106,7 +106,32 @@ export const projects: Project[] = [
 export const openSource = {
   intro:
     "I read unfamiliar production codebases, find the bug, and ship a small, focused fix.",
-  // From GitHub, Nov 19 2026. Newest first; add new ones at the top.
+  // Pull requests, open counts and stars are read from the GitHub API when the
+  // site is built. PRs to these users, orgs or repos are left out.
+  skip: ["poojagosika", "deliverwebsite", "aakash416"],
+  // The name shown for each project, by repo or by owner. Anything not listed
+  // here shows its repo name.
+  names: {
+    "buildbuddy-io/reninja": "reninja",
+    "traceroot-ai": "TraceRoot",
+    okteto: "Okteto",
+    modelence: "Modelence",
+    "buildbuddy-io": "BuildBuddy",
+    getlago: "Lago",
+    linear: "Linear",
+    "windmill-labs": "Windmill",
+    "different-ai": "OpenWork",
+    SigNoz: "SigNoz",
+    "evidence-dev": "Evidence",
+    supertokens: "SuperTokens",
+    "mcp-use": "mcp-use",
+    dittofeed: "Dittofeed",
+    respanai: "Respan",
+    neatlogs: "neatlogs",
+    "rivet-dev": "Rivet",
+  } as Record<string, string>,
+  // Everything below is only used when GitHub cannot be reached during the
+  // build. Snapshot from Nov 19 2026.
   merged: [
     {
       project: "TraceRoot",
@@ -273,7 +298,8 @@ export const openSource = {
     "neatlogs",
     "reninja",
   ],
-  // Repos GitHub lists under "contributed to", with their star counts.
+  // Repos GitHub lists under "contributed to". The list is kept by hand; the
+  // star counts are refreshed from GitHub on every build.
   repos: [
     { repo: "firecrawl/firecrawl", stars: "204k" },
     { repo: "twentyhq/twenty", stars: "61.2k" },

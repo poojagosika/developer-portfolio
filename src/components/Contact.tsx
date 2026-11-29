@@ -7,7 +7,7 @@ import { contact, person } from "../data/site";
 import { useToast } from "./ui/Toast";
 import { Box, type BoxColor } from "./ui/Box";
 import { Button } from "./ui/Button";
-import { ArrowUpRight, ChevronDown, LinkedIn, Mail, Send } from "./ui/Icons";
+import { ChevronDown, Mail, Send } from "./ui/Icons";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -205,21 +205,6 @@ export function Contact() {
               </motion.div>
             ) : null}
           </AnimatePresence>
-        </li>
-
-        <li>
-          <a
-            href={person.links.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={rowClass}
-          >
-            <Lead color="dark">
-              <LinkedIn />
-            </Lead>
-            <RowText title="Hire me" text={person.openTo + "."} />
-            <ArrowUpRight className="text-foreground/40 group-hover:text-primary size-4 shrink-0 transition-[color,translate] duration-200 ease-out group-hover:translate-x-px group-hover:-translate-y-px" />
-          </a>
         </li>
       </ul>
     </section>

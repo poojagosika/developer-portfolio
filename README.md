@@ -30,6 +30,12 @@ theme) and `public/cover-dark.webp` (dark theme).
 
 - The GitHub contribution grid is read from GitHub when the site is built, so
   it is as fresh as the last deploy. Redeploy to refresh it.
+- The open source section (merged PRs, PRs in review, star counts) comes from
+  the GitHub API, also at build time. Without a token GitHub allows 10
+  searches a minute per IP, which shared build machines can run out of: set a
+  `GITHUB_TOKEN` environment variable (a fine-grained token with no
+  permissions is enough) on Render to be safe. If GitHub cannot be reached,
+  the saved copy in `src/data/site.ts` is used instead.
 - The visitor map works in the visitor's browser. It shows where that visitor
   is and draws a line to Hyderabad. Nothing is stored.
 
