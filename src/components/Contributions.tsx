@@ -1,4 +1,7 @@
-import { getContributions } from "../lib/github";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { Contributions as Data } from "../lib/github";
 import { person } from "../data/site";
 import { ArrowUpRight } from "./ui/Icons";
 
@@ -18,11 +21,11 @@ const MONTHS = [
   "Dec",
 ];
 
-// One shade per GitHub level, from "nothing that day" to "a lot", in GitHub's
-// own greens for the light and dark themes.
+// One shade per GitHub level, from "nothing that day" to "a lot".
+// GitHub's own greens, light theme then dark theme.
 const SHADES = [
-  "bg-foreground/[0.07]",
-  "bg-[#9be9a8] dark:bg-[#0e4429]",
+  "bg-black/[0.04] dark:bg-white/[0.04]",
+  "bg-[#9be9a8] dark:bg-[#2b885a]",
   "bg-[#40c463] dark:bg-[#006d32]",
   "bg-[#30a14e] dark:bg-[#26a641]",
   "bg-[#216e39] dark:bg-[#39d353]",
@@ -38,10 +41,42 @@ function label(date: string) {
 }
 
 // The GitHub contribution grid for the last year: one column per week, one
-// square per day. Shows nothing if GitHub cannot be reached.
-export async function Contributions() {
-  const data = await getContributions(USER);
-  if (!data) return null;
+// square per day. Starts from the data saved at build time, then fetches
+// today's numbers in the browser so the grid never goes stale.
+export function ContributionGrid({ initial }: { initial: Data | null }) {
+  const [data, setData] = useState(initial);
+  const scroller = useRef<HTMLDivElement>(null);
+
+  // On narrow screens the grid scrolls sideways; start at the latest weeks.
+  useEffect(() => {
+    const el = scroller.current;
+    if (el) el.scrollLeft = el.scrollWidth;
+  }, [data]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((json) => {
+        if (cancelled || !json?.contributions?.length) return;
+        setData({
+          total: json.total?.lastYear ?? 0,
+          days: json.contributions.map(
+            (day: { date: string; count: number; level: number }) => ({
+              date: day.date,
+              count: day.count,
+              level: day.level,
+            }),
+          ),
+        });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (!data || data.days.length === 0) return null;
 
   // Empty squares before the first day, so each column starts on a Sunday.
   const lead = weekday(data.days[0].date);
@@ -80,44 +115,50 @@ export async function Contributions() {
       </div>
 
       <div
-        role="img"
-        aria-label={`${data.total.toLocaleString("en-US")} GitHub contributions in the last year`}
-        className="mt-4 grid grid-flow-col gap-[2px] sm:gap-[3px]"
-        style={{
-          gridTemplateRows: "repeat(7, auto)",
-          gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))`,
-        }}
+        ref={scroller}
+        className="mt-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {Array.from({ length: lead }, (_, index) => (
-          <span key={`lead-${index}`} aria-hidden="true" />
-        ))}
-        {data.days.map((day) => (
-          <span
-            key={day.date}
-            title={`${day.count === 0 ? "No" : day.count} contribution${
-              day.count === 1 ? "" : "s"
-            } on ${label(day.date)}`}
-            className={`aspect-square rounded-[2px] sm:rounded-[3px] ${
-              SHADES[day.level] ?? SHADES[0]
-            }`}
-          />
-        ))}
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="text-foreground/50 mt-2 grid gap-[2px] font-mono text-[11px] sm:gap-[3px]"
-        style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` }}
-      >
-        {months.map((month) => (
-          <span
-            key={`${month.name}-${month.column}`}
-            className="whitespace-nowrap"
-            style={{ gridColumnStart: month.column + 1 }}
+        <div className="w-max">
+          <div
+            role="img"
+            aria-label={`${data.total.toLocaleString("en-US")} GitHub contributions in the last year`}
+            className="grid grid-flow-col gap-[3px] pb-[5px]"
+            style={{
+              gridTemplateRows: "repeat(7, 12px)",
+              gridTemplateColumns: `repeat(${weeks}, 12px)`,
+            }}
           >
-            {month.name}
-          </span>
-        ))}
+            {Array.from({ length: lead }, (_, index) => (
+              <span key={`lead-${index}`} aria-hidden="true" />
+            ))}
+            {data.days.map((day) => (
+              <span
+                key={day.date}
+                title={`${day.count === 0 ? "No" : day.count} contribution${
+                  day.count === 1 ? "" : "s"
+                } on ${label(day.date)}`}
+                className={`size-[12px] rounded-[3px] transition-transform duration-100 hover:scale-125 ${
+                  SHADES[day.level] ?? SHADES[0]
+                }`}
+              />
+            ))}
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="text-foreground/50 relative mt-2 h-4 font-mono text-[11px]"
+          >
+            {months.map((month) => (
+              <span
+                key={`${month.name}-${month.column}`}
+                className="absolute whitespace-nowrap"
+                style={{ left: month.column * 15 }}
+              >
+                {month.name}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
