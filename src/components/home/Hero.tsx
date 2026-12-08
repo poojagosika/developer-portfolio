@@ -14,7 +14,7 @@ export function Hero() {
             <h1 className="text-[23px] leading-[28px] font-medium tracking-[-0.02em] md:text-[24px] md:leading-[29px]">
               {person.name}
             </h1>
-            <p className="mt-1.5 font-mono text-[13px] tracking-[0.04em] text-white/55 uppercase">
+            <p className="mt-1 text-[14px] leading-[22px] text-white/55">
               <BasedIn />
             </p>
           </div>
@@ -31,19 +31,19 @@ export function Hero() {
             <br />
             <span className="text-white/45">100+ PMs rely on them.</span>
           </p>
-          <p className="mt-4 font-mono text-[13px] tracking-[0.04em] text-white/55 uppercase">
-            currently at{" "}
+          <p className="mt-4 text-[14px] leading-[22px] text-white/55">
+            Currently at{" "}
             <a
               href="https://upivot.in"
               target="_blank"
               rel="noopener"
               className="text-white/80 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
             >
-              upivot
+              Upivot
             </a>
           </p>
           <div className="mt-8">
-            <CtaButton href={`mailto:${person.email}`}>get in touch</CtaButton>
+            <CtaButton href={`mailto:${person.email}`}>Get in touch</CtaButton>
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { MotionProvider } from "@/components/ui/MotionProvider";
 import { Intro } from "@/components/Intro";
 import { Hero } from "@/components/home/Hero";
 import { Projects } from "@/components/home/Projects";
+import { switzer } from "./fonts";
 
 // Working page for the new design. It lives at /home while it is built,
 // and stays out of search results until it replaces the main page.
@@ -16,7 +17,9 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <MotionProvider>
-      <div className="canvas-black min-h-dvh bg-black text-white">
+      <div
+        className={`canvas-black min-h-dvh bg-black text-white ${switzer.className}`}
+      >
         <Intro />
         <main className="relative">
           <Hero />

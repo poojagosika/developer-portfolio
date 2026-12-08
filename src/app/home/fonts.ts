@@ -1,4 +1,16 @@
 import { Anek_Telugu } from "next/font/google";
+import localFont from "next/font/local";
+
+// The face for the whole /home page: Switzer, by the Indian Type Foundry
+// (Fontshare, free licence), served from this site.
+export const switzer = localFont({
+  src: [
+    { path: "./Switzer-400.woff2", weight: "400", style: "normal" },
+    { path: "./Switzer-500.woff2", weight: "500", style: "normal" },
+  ],
+  variable: "--font-switzer",
+  display: "swap",
+});
 
 // For "హైదరాబాద్" (Hyderabad, in Telugu) in the hero.
 export const telugu = Anek_Telugu({

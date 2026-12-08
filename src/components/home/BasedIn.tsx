@@ -8,11 +8,11 @@ const HOLD = 1000; // how long each spelling stays, in ms
 // Hyderabad in each script, one entry per character slot. Telugu letters
 // are split into whole syllables (a consonant with its vowel sign), so a
 // slot never shows half a letter.
-const EN = Array.from("hyderabad");
+const EN = Array.from("Hyderabad");
 const TE = segment("హైదరాబాద్");
 const SLOTS = Math.max(EN.length, TE.length);
 // Letters a slot spins past on its way, like a combination lock's dial.
-const SPIN_EN = Array.from("abcdefghkmnprstuvwxyz");
+const SPIN_EN = Array.from("ABCDEFGHKMNPRSTUVWXYZ");
 const SPIN_TE = ["క", "మ", "ల", "స", "న", "ప", "వ", "త", "గ", "ర"];
 
 function segment(text: string) {
@@ -92,9 +92,9 @@ export function BasedIn() {
 
   return (
     <span className="pg-lock">
-      <span className="sr-only">based in Hyderabad</span>
+      <span className="sr-only">Based in Hyderabad</span>
       <span aria-hidden="true">
-        based in{" "}
+        Based in{" "}
         {turn.to.map((ch, i) => {
           const column =
             turn.n === 0 ? [ch] : [turn.from[i], ...turn.spin[i], ch];
