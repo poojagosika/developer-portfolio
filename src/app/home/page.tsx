@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { Intro } from "@/components/Intro";
-import { GuideLines } from "@/components/home/GuideLines";
 import { Hero } from "@/components/home/Hero";
 
 // Working page for the new design. It lives at /home while it is built,
@@ -17,7 +16,6 @@ export default function HomePage() {
   return (
     <MotionProvider>
       <div className="canvas-black min-h-dvh bg-black text-white">
-        <GuideLines />
         <Intro />
         <main className="relative">
           <Hero />

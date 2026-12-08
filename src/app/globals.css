@@ -534,33 +534,6 @@ li:nth-child(even) > .pg-nav-word .pg-scribble {
 .pg-grid {
   width: min(752px, 100% - 32px);
 }
-/* Each column's two edges as faint dashed lines. */
-.pg-guide {
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.09) 50%, transparent 50%),
-    linear-gradient(rgb(255 255 255 / 0.09) 50%, transparent 50%);
-  background-size: 1px 8px;
-  background-repeat: repeat-y;
-  background-position:
-    left top,
-    right top;
-}
-@media (max-width: 767px) {
-  .pg-guide:not(:first-child, :last-child) {
-    background-image: none;
-  }
-  .pg-guide:first-child {
-    background-position:
-      left top,
-      -10px top;
-  }
-  .pg-guide:last-child {
-    background-position:
-      -10px top,
-      right top;
-  }
-}
-
 /* Hero blocks rise in once the intro has finished. */
 .pg-reveal {
   opacity: 0;
@@ -587,42 +560,71 @@ html[data-intro="done"] .pg-reveal {
   }
 }
 
-/* The typing line's cursor. */
-.pg-caret {
-  margin-left: 1px;
-  animation: pg-blink 1s steps(1) infinite;
+/* The call-to-action button (components/ui/CtaButton.tsx). The label
+   stack starts one line up (showing its second copy) and rolls down on
+   hover; the arrow stack rolls up; the 2px gap closes and the inner corners
+   square off, so the two blocks join into one bar. */
+.pg-cta {
+  --cta-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 2px;
+  transition: gap 0.5s var(--cta-ease);
 }
-@keyframes pg-blink {
-  50% {
-    opacity: 0;
-  }
+.pg-cta-block {
+  border-radius: 8px;
+  transition: border-radius 0.5s var(--cta-ease);
 }
-
-/* The call-to-action button (components/ui/CtaButton.tsx). */
+.pg-cta-label {
+  translate: 0 -40px;
+}
 .pg-cta-label,
 .pg-cta-arrow {
-  transition: background-color 0.3s ease;
+  transition: translate 0.5s var(--cta-ease);
 }
-.pg-cta:hover .pg-cta-label,
-.pg-cta:hover .pg-cta-arrow {
-  background-color: #e6e6e6;
+.pg-cta:is(:hover, :focus-visible) {
+  gap: 0;
 }
-.pg-cta-arrow-out,
-.pg-cta-arrow-in {
-  transition: translate 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+.pg-cta:is(:hover, :focus-visible) .pg-cta-start {
+  border-radius: 8px 0 0 8px;
 }
-.pg-cta-arrow-in {
-  translate: -28px 0;
+.pg-cta:is(:hover, :focus-visible) .pg-cta-end {
+  border-radius: 0 8px 8px 0;
 }
-.pg-cta:hover .pg-cta-arrow-out {
-  translate: 28px 0;
-}
-.pg-cta:hover .pg-cta-arrow-in {
+.pg-cta:is(:hover, :focus-visible) .pg-cta-label {
   translate: 0 0;
 }
+.pg-cta:is(:hover, :focus-visible) .pg-cta-arrow {
+  translate: 0 -40px;
+}
+
+/* "based in Hyderabad" switching languages (components/home/BasedIn.tsx). */
+.pg-swap-from,
+.pg-swap-to {
+  transition:
+    translate 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pg-swap-to,
+.pg-swap[data-on] .pg-swap-from {
+  translate: 0 0.7em;
+  opacity: 0;
+  filter: blur(4px);
+}
+.pg-swap[data-on] .pg-swap-from {
+  translate: 0 -0.7em;
+}
+.pg-swap[data-on] .pg-swap-to {
+  translate: 0 0;
+  opacity: 1;
+  filter: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  .pg-cta-arrow-out,
-  .pg-cta-arrow-in {
+  .pg-cta,
+  .pg-cta-block,
+  .pg-cta-label,
+  .pg-cta-arrow,
+  .pg-swap-from,
+  .pg-swap-to {
     transition: none;
   }
 }

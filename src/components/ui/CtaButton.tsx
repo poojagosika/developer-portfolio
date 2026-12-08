@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 
-// A call to action: an uppercase label in a rounded block, with the arrow in
-// its own square beside it. On hover the arrow slides out to the right and a
-// new one slides in from the left.
+// A call to action: the label in one block, an arrow in a square beside it.
+// On hover, as on td-noise.framer.website: the label rolls down (a second
+// copy drops in from above as the first drops out below), the arrow rolls up
+// the other way, and the gap between the blocks closes, their inner corners
+// squaring off, so the two read as one bar.
 export function CtaButton({
   href,
   children,
@@ -15,24 +17,35 @@ export function CtaButton({
   return (
     <a
       href={href}
-      className="pg-cta group inline-flex items-stretch gap-0.5 font-mono text-[13px] tracking-[0.12em] uppercase"
+      className="pg-cta inline-flex items-stretch font-mono text-[13px] tracking-[0.12em] uppercase"
       {...(external ? { target: "_blank", rel: "noopener" } : {})}
     >
-      <span className="pg-cta-label flex h-10 items-center rounded-lg bg-white px-5 text-black">
-        {children}
+      <span className="pg-cta-block pg-cta-start h-10 overflow-hidden bg-white px-5 text-black">
+        <span className="pg-cta-label flex flex-col">
+          <span className="flex h-10 items-center" aria-hidden="true">
+            {children}
+          </span>
+          <span className="flex h-10 items-center">{children}</span>
+        </span>
       </span>
       <span
         aria-hidden="true"
-        className="pg-cta-arrow relative grid h-10 w-10 place-items-center overflow-hidden rounded-lg bg-white text-black"
+        className="pg-cta-block pg-cta-end h-10 w-10 overflow-hidden bg-white text-black"
       >
-        <Arrow className="pg-cta-arrow-out" />
-        <Arrow className="pg-cta-arrow-in absolute" />
+        <span className="pg-cta-arrow flex flex-col">
+          <span className="grid h-10 place-items-center">
+            <Arrow />
+          </span>
+          <span className="grid h-10 place-items-center">
+            <Arrow />
+          </span>
+        </span>
       </span>
     </a>
   );
 }
 
-function Arrow({ className }: { className: string }) {
+function Arrow() {
   return (
     <svg
       viewBox="0 0 16 16"
@@ -43,7 +56,6 @@ function Arrow({ className }: { className: string }) {
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={className}
     >
       <path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" />
     </svg>

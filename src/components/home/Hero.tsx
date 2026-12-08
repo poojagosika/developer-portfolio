@@ -1,53 +1,36 @@
-import { Typewriter } from "@/components/home/Typewriter";
+import { BasedIn } from "@/components/home/BasedIn";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { person } from "@/data/site";
-import { telugu } from "@/app/home/fonts";
 
-// What the line under her name cycles through.
-const ROLES = [
-  "full-stack engineer",
-  "lead engineer at upivot",
-  "builds ai products end to end",
-  "1 engineer, 2 live products",
-  "fixes bugs before users find them",
-];
-
-// The hero, on the six-column grid: her name and a typing line on the left,
-// a three-line statement on the right, then her two live products in one
-// large frame. Each block rises in once the intro has finished.
+// The hero, on the six-column grid: her name and where she is on the left,
+// the one line that has to land (from her resume) on the right, then her two
+// live products in one large frame. Each block rises in once the intro has
+// finished.
 export function Hero() {
   return (
     <section className="pg-grid relative z-10 mx-auto pt-[clamp(120px,22vh,200px)]">
       <div className="grid gap-y-12 md:grid-cols-6 md:gap-x-4">
-        <div className="pg-reveal flex flex-col justify-between gap-12 px-4 md:col-span-3">
+        <div className="pg-reveal px-4 md:col-span-3">
           <div>
             <h1 className="text-[23px] leading-[28px] font-medium tracking-[-0.02em] md:text-[24px] md:leading-[29px]">
               {person.name}
             </h1>
-            <p className="mt-1 h-5 font-mono text-[13px] tracking-[0.04em] text-white/55 uppercase">
-              <Typewriter phrases={ROLES} />
+            <p className="mt-1.5 font-mono text-[13px] tracking-[0.04em] text-white/55 uppercase">
+              <BasedIn />
             </p>
           </div>
-          <p className="font-mono text-[13px] tracking-[0.04em] text-white/55 uppercase max-md:hidden">
-            based in{" "}
-            <span
-              className={`${telugu.className} text-[15px] tracking-normal normal-case`}
-            >
-              హైదరాబాద్
-            </span>
-          </p>
         </div>
 
         <div
           className="pg-reveal px-4 md:col-span-3"
           style={{ animationDelay: "0.12s" }}
         >
-          <p className="text-[23px] leading-[28px] font-medium tracking-[-0.02em] whitespace-nowrap md:text-[24px] md:leading-[29px]">
-            One engineer, two products.
+          <p className="text-[28px] leading-[30px] font-medium tracking-[-0.03em] md:text-[32px] md:leading-[34px]">
+            1 engineer.
             <br />
-            Frontend, backend, AI &amp; cloud.
+            2 live products.
             <br />
-            Built to be relied on.
+            <span className="text-white/45">100+ PMs rely on them.</span>
           </p>
           <p className="mt-4 font-mono text-[13px] tracking-[0.04em] text-white/55 uppercase">
             currently at{" "}
@@ -63,14 +46,6 @@ export function Hero() {
           <div className="mt-8">
             <CtaButton href={`mailto:${person.email}`}>get in touch</CtaButton>
           </div>
-          <p className="mt-6 font-mono text-[13px] tracking-[0.04em] text-white/55 uppercase md:hidden">
-            based in{" "}
-            <span
-              className={`${telugu.className} text-[15px] tracking-normal normal-case`}
-            >
-              హైదరాబాద్
-            </span>
-          </p>
         </div>
       </div>
 
