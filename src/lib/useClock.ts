@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-// The current time in a given time zone, as "17:08". Updates on its own.
-export function useClock(timeZone: string) {
+// The current time, as "17:08", in the given time zone, or on the visitor's
+// own clock when none is given. Updates on its own.
+export function useClock(timeZone?: string) {
   const [time, setTime] = useState("");
 
   useEffect(() => {

@@ -448,10 +448,12 @@ html:has(.canvas-black) body {
 .pg-nav[data-hidden]:not(:has(:focus-visible)) {
   translate: 0 -100%;
 }
-/* The side margins grow with the window, as on skshi.xyz: 16px on a phone,
-   about 52px at 1440px wide, 90px on very wide screens. */
+/* As on skshi.xyz, the nav content spans at most 1344px, centred
+   so wide screens get wide empty margins either side (about 290px each at
+   1920px). Below that it keeps an inner margin: 16px on a phone, about 52px
+   at 1440px. */
 .pg-nav-bar {
-  padding-inline: clamp(16px, 3.6vw, 90px);
+  padding-inline: clamp(16px, 3.6vw, 52px);
 }
 .pg-nav-word {
   position: relative;

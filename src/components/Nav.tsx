@@ -2,7 +2,6 @@
 
 import { useEffect, useState, type Ref } from "react";
 import { Logo } from "@/components/Logo";
-import { person } from "@/data/site";
 import { useClock } from "@/lib/useClock";
 
 type Link = { label: string; href: string; external?: boolean };
@@ -51,7 +50,7 @@ function Word({ link }: { link: Link }) {
 }
 
 // The nav: the PG mark and "about" on the left, her component library and
-// resume in the middle, her local time on the right, in small lowercase. It
+// resume in the middle, the visitor's local time on the right, in small lowercase. It
 // is white with a difference blend, so it inverts over whatever scrolls
 // under it. It slides away while you scroll down and comes back as soon as
 // you scroll up. Hovering a word rings it with a scribbled oval and dims the
@@ -65,7 +64,7 @@ export function Nav({
 }) {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const time = useClock(person.home.timeZone);
+  const time = useClock();
 
   useEffect(() => {
     let last = window.scrollY;
@@ -89,7 +88,7 @@ export function Nav({
         data-hidden={hidden || undefined}
         className="pg-nav fixed inset-x-0 top-0 z-40 text-white mix-blend-difference"
       >
-        <div className="pg-nav-bar grid h-14 grid-cols-[1fr_auto_1fr] items-center text-xs leading-none md:h-[72px]">
+        <div className="pg-nav-bar mx-auto grid h-14 max-w-[1448px] grid-cols-[1fr_auto_1fr] items-center text-xs leading-none md:h-[72px]">
           <ul className="flex items-center gap-8">
             <li>
               <a
@@ -137,8 +136,8 @@ export function Nav({
             </svg>
           </button>
 
-          <p className="justify-self-end" aria-label="Local time in Hyderabad">
-            <span className="opacity-50">hyderabad</span>{" "}
+          <p className="justify-self-end" aria-label="Your local time">
+            <span className="opacity-50">local time</span>{" "}
             <time suppressHydrationWarning>{time || "--:--"}</time>
           </p>
         </div>
