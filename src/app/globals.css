@@ -305,78 +305,116 @@ html.has-cursor textarea {
   cursor: text;
 }
 
-/* The PG mark (components/Logo.tsx). Each half is placed with
-   rotate(orbit) translate(x, y) rotate(spin) around the centre of the
-   opening circle, so the orbit carries it along a clockwise arc while it
-   turns. The base rules are the finished mark; .pg-logo-animated plays the
-   intro once and stays on its last frame. */
-.pg-half {
+/* The PG mark (components/Logo.tsx). Each half is a stack of groups, one
+   per movement, all turning and moving around the centre of the opening
+   circle. The base rules are the finished mark; .pg-logo-animated plays the
+   intro once from the opening circle and stays on its last frame.
+
+   Per half: --apart-x  the slide apart onto one line
+             --settle-* the drift from that line into its place in the mark
+             --break-y  the small gap that opens first
+             --spin-*   the half's own turn (the P turns upright) */
+.pg-g {
+  --apart-x: -20px;
+  --settle-x: 4px;
+  --settle-y: -10px;
+  --break-y: -3px;
+  --spin-from: 0deg;
+  --spin-to: 0deg;
+}
+.pg-p {
+  --apart-x: 20px;
+  --settle-x: 4px;
+  --settle-y: 10px;
+  --break-y: 3px;
+  --spin-from: 180deg;
+  --spin-to: 270deg;
+}
+.pg-logo g {
   transform-box: view-box;
   transform-origin: 0 0;
 }
-.pg-g {
-  transform: rotate(180deg) translate(-16px, -10px) rotate(0deg);
+.pg-orbit {
+  transform: rotate(180deg);
 }
-.pg-p {
-  transform: rotate(180deg) translate(24px, 10px) rotate(270deg);
+.pg-apart {
+  transform: translateX(var(--apart-x));
+}
+.pg-settle {
+  transform: translate(var(--settle-x), var(--settle-y));
+}
+.pg-spin {
+  transform: rotate(var(--spin-to));
 }
 .pg-p-fill {
   transform-box: fill-box;
   transform-origin: center;
 }
-.pg-logo-animated .pg-half {
-  animation-duration: 0.62s;
+
+/* The intro, about 1s. The movements overlap, so it never stops between
+   steps: the break 0-0.36s, the slide apart 0.08-0.56s, the swirl (orbit,
+   settle and turn) 0.3-0.96s, and the P waxes 0.74-1.04s. */
+.pg-logo-animated g,
+.pg-logo-animated .pg-p-fill {
   animation-fill-mode: both;
 }
-.pg-logo-animated .pg-g {
-  animation-name: pg-swirl-g;
+.pg-logo-animated .pg-break {
+  animation: pg-break 0.36s cubic-bezier(0.45, 0, 0.55, 1) both;
 }
-.pg-logo-animated .pg-p {
-  animation-name: pg-swirl-p;
+.pg-logo-animated .pg-apart {
+  animation: pg-apart 0.48s 0.08s cubic-bezier(0.5, 0, 0.15, 1) both;
+}
+.pg-logo-animated .pg-orbit {
+  animation: pg-orbit 0.66s 0.3s cubic-bezier(0.55, 0, 0.15, 1) both;
+}
+.pg-logo-animated .pg-settle {
+  animation: pg-settle 0.66s 0.3s cubic-bezier(0.55, 0, 0.15, 1) both;
+}
+.pg-logo-animated .pg-spin {
+  animation: pg-spin 0.66s 0.3s cubic-bezier(0.55, 0, 0.15, 1) both;
 }
 .pg-logo-animated .pg-p-fill {
-  animation-name: pg-fill;
-  animation-duration: 0.16s;
-  animation-delay: 0.62s;
-  animation-fill-mode: both;
-  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  animation: pg-fill 0.3s 0.74s cubic-bezier(0.33, 0, 0.2, 1) both;
 }
-/* The whole mark plays in 0.78s: 0-60ms one circle, 140ms broken, 300ms
-   apart on one line, 300-620ms the swirl, then 620-780ms the P waxes. */
-@keyframes pg-swirl-g {
+@keyframes pg-break {
   0%,
-  9.7% {
-    transform: rotate(0deg) translate(0, 0) rotate(0deg);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
-  }
-  22.6% {
-    transform: rotate(0deg) translate(0, -4px) rotate(0deg);
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  48.4% {
-    transform: rotate(0deg) translate(-20px, 0) rotate(0deg);
-    animation-timing-function: cubic-bezier(0.7, 0, 0.25, 1);
-  }
   100% {
-    transform: rotate(180deg) translate(-16px, -10px) rotate(0deg);
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(var(--break-y));
   }
 }
-@keyframes pg-swirl-p {
-  0%,
-  9.7% {
-    transform: rotate(0deg) translate(0, 0) rotate(180deg);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+@keyframes pg-apart {
+  from {
+    transform: translateX(0);
   }
-  22.6% {
-    transform: rotate(0deg) translate(0, 4px) rotate(180deg);
-    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  to {
+    transform: translateX(var(--apart-x));
   }
-  48.4% {
-    transform: rotate(0deg) translate(20px, 0) rotate(180deg);
-    animation-timing-function: cubic-bezier(0.7, 0, 0.25, 1);
+}
+@keyframes pg-orbit {
+  from {
+    transform: rotate(0deg);
   }
-  100% {
-    transform: rotate(180deg) translate(24px, 10px) rotate(270deg);
+  to {
+    transform: rotate(180deg);
+  }
+}
+@keyframes pg-settle {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(var(--settle-x), var(--settle-y));
+  }
+}
+@keyframes pg-spin {
+  from {
+    transform: rotate(var(--spin-from));
+  }
+  to {
+    transform: rotate(var(--spin-to));
   }
 }
 /* The ellipse starts flat on the P's straight edge and opens to full depth,
@@ -390,7 +428,7 @@ html.has-cursor textarea {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pg-logo-animated .pg-half,
+  .pg-logo-animated g,
   .pg-logo-animated .pg-p-fill {
     animation: none;
   }
@@ -410,9 +448,52 @@ html:has(.canvas-black) body {
 .pg-nav[data-hidden]:not(:has(:focus-visible)) {
   translate: 0 -100%;
 }
+/* The side margins grow with the window, as on skshi.xyz: 16px on a phone,
+   about 52px at 1440px wide, 90px on very wide screens. */
+.pg-nav-bar {
+  padding-inline: clamp(16px, 3.6vw, 90px);
+}
 .pg-nav-word {
+  position: relative;
   display: block;
   transition: opacity 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+/* The scribbled oval: wider than the word and a little crooked. It draws on
+   when hovered and fades when the pointer leaves. */
+.pg-scribble {
+  position: absolute;
+  inset: -11px -16px -12px -15px;
+  width: calc(100% + 31px);
+  height: calc(100% + 23px);
+  overflow: visible;
+  pointer-events: none;
+  rotate: -3deg;
+}
+.pg-scribble path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 0s 0.25s,
+    opacity 0.25s ease;
+}
+@media (hover: hover) {
+  .pg-nav-word:is(:hover, :focus-visible) .pg-scribble path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transition:
+      stroke-dashoffset 0.5s cubic-bezier(0.55, 0, 0.25, 1),
+      opacity 0s;
+  }
+}
+li:nth-child(even) > .pg-nav-word .pg-scribble {
+  rotate: 2deg;
 }
 @media (hover: hover) {
   .pg-nav:has(.pg-nav-word:is(:hover, :focus-visible))
@@ -440,7 +521,8 @@ html:has(.canvas-black) body {
 @media (prefers-reduced-motion: reduce) {
   .pg-nav,
   .pg-nav-word,
-  .pg-nav-menu {
-    transition: none;
+  .pg-nav-menu,
+  .pg-scribble path {
+    transition: none !important;
   }
 }

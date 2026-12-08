@@ -3,27 +3,59 @@
 import { useEffect, useState, type Ref } from "react";
 import { Logo } from "@/components/Logo";
 import { person } from "@/data/site";
+import { useClock } from "@/lib/useClock";
 
-const LEFT = [
-  { label: "home", href: "/home/" },
-  { label: "about", href: "#about" },
-];
-const CENTRE = [
-  { label: "work", href: "#work" },
-  { label: "open source", href: "#open-source" },
-  { label: "experience", href: "#experience" },
-];
-const EMAIL = { label: "email", href: `mailto:${person.email}` };
-const ALL = [...LEFT, ...CENTRE, EMAIL];
+type Link = { label: string; href: string; external?: boolean };
+
+const ABOUT: Link = { label: "about", href: "#about" };
+// Her React component library, ui.deliverwebsite.com.
+const COMPONENTS: Link = { label: "components", href: "#components" };
+const RESUME: Link = {
+  label: "resume",
+  href: "/Pooja_Gosika_Resume.pdf",
+  external: true,
+};
+const ALL = [ABOUT, COMPONENTS, RESUME];
 
 export const NAV_LOGO_SIZE = 24;
 
-// The nav: the PG mark and two words on the left, the sections in the
-// middle, email on the right, in small lowercase. It is white with a
-// difference blend, so it inverts over whatever scrolls under it. It slides
-// away while you scroll down and comes back as soon as you scroll up.
-// Hovering a word dims the others. On small screens the words fold into a
-// menu under the current page's name.
+// A teacher's loose ring round a word: a wide oval drawn in one stroke that
+// overshoots where it began. It draws itself on when the word is hovered.
+function Scribble() {
+  return (
+    <svg
+      className="pg-scribble"
+      viewBox="0 0 120 44"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path
+        pathLength="1"
+        d="M14 27C7 18 22 7 52 5c30-2 58 3 62 15 4 13-24 21-55 21C29 41 6 34 7 23 8 13 31 8 50 8"
+      />
+    </svg>
+  );
+}
+
+function Word({ link }: { link: Link }) {
+  return (
+    <a
+      className="pg-nav-word"
+      href={link.href}
+      {...(link.external ? { target: "_blank", rel: "noopener" } : {})}
+    >
+      {link.label}
+      <Scribble />
+    </a>
+  );
+}
+
+// The nav: the PG mark and "about" on the left, her component library and
+// resume in the middle, her local time on the right, in small lowercase. It
+// is white with a difference blend, so it inverts over whatever scrolls
+// under it. It slides away while you scroll down and comes back as soon as
+// you scroll up. Hovering a word rings it with a scribbled oval and dims the
+// others. On small screens the words fold into a menu.
 export function Nav({
   logoRef,
   logoVisible = true,
@@ -33,6 +65,7 @@ export function Nav({
 }) {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const time = useClock(person.home.timeZone);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -56,8 +89,8 @@ export function Nav({
         data-hidden={hidden || undefined}
         className="pg-nav fixed inset-x-0 top-0 z-40 text-white mix-blend-difference"
       >
-        <div className="grid h-14 grid-cols-[1fr_auto_1fr] items-center px-[clamp(16px,3.6vw,52px)] text-xs leading-none md:h-[60px]">
-          <ul className="flex items-center gap-6">
+        <div className="pg-nav-bar grid h-14 grid-cols-[1fr_auto_1fr] items-center text-xs leading-none md:h-[72px]">
+          <ul className="flex items-center gap-8">
             <li>
               <a
                 ref={logoRef}
@@ -69,26 +102,18 @@ export function Nav({
                 <Logo size={NAV_LOGO_SIZE} />
               </a>
             </li>
-            {LEFT.map((link, i) => (
-              <li
-                key={link.href}
-                className={`max-md:hidden ${i === 1 ? "ml-6" : ""}`}
-              >
-                <a className="pg-nav-word" href={link.href}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
+            <li className="max-md:hidden">
+              <Word link={ABOUT} />
+            </li>
           </ul>
 
-          <ul className="flex items-center gap-9 max-md:hidden">
-            {CENTRE.map((link) => (
-              <li key={link.href}>
-                <a className="pg-nav-word" href={link.href}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
+          <ul className="flex items-center gap-10 max-md:hidden">
+            <li>
+              <Word link={COMPONENTS} />
+            </li>
+            <li>
+              <Word link={RESUME} />
+            </li>
           </ul>
 
           <button
@@ -98,7 +123,7 @@ export function Nav({
             aria-controls="pg-nav-menu"
             onClick={() => setOpen((o) => !o)}
           >
-            home
+            menu
             <svg
               viewBox="0 0 256 256"
               width="12"
@@ -112,13 +137,10 @@ export function Nav({
             </svg>
           </button>
 
-          <ul className="flex items-center justify-end gap-6">
-            <li>
-              <a className="pg-nav-word" href={EMAIL.href}>
-                {EMAIL.label}
-              </a>
-            </li>
-          </ul>
+          <p className="justify-self-end" aria-label="Local time in Hyderabad">
+            <span className="opacity-50">hyderabad</span>{" "}
+            <time suppressHydrationWarning>{time || "--:--"}</time>
+          </p>
         </div>
       </nav>
 
@@ -127,7 +149,7 @@ export function Nav({
       <div
         id="pg-nav-menu"
         data-open={open || undefined}
-        className="pg-nav-menu fixed inset-x-0 top-14 z-40 flex flex-col gap-3 bg-black px-4 pt-4 pb-8 md:hidden"
+        className="pg-nav-menu pg-nav-bar fixed inset-x-0 top-14 z-40 flex flex-col gap-3 bg-black pt-4 pb-8 md:hidden"
       >
         {ALL.map((link) => (
           <a
@@ -135,6 +157,7 @@ export function Nav({
             href={link.href}
             tabIndex={open ? 0 : -1}
             onClick={() => setOpen(false)}
+            {...(link.external ? { target: "_blank", rel: "noopener" } : {})}
             className="text-[32px] leading-none tracking-tight text-white"
           >
             {link.label}

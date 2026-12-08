@@ -4,14 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { animate } from "motion/react";
 import { Logo } from "@/components/Logo";
 import { Nav } from "@/components/Nav";
-import { EASE } from "@/lib/motion";
 
 const LOADER_SIZE = 96;
 
 // The nav bar and the loader.
 //
 // The loader is a white cover with the PG mark playing large in the middle
-// (0.78s). Then a black circle grows from behind the mark until the whole
+// (about 1s). Then a black circle grows from behind the mark until the whole
 // screen is black, and the mark glides into its place in the nav. The mark
 // is white with a difference blend, so it shows black on white and white on
 // black, and inverts as the circle's edge crosses it. The page underneath is
@@ -56,16 +55,19 @@ export function Intro() {
     const dy = to.top + to.height / 2 - (from.top + from.height / 2);
     const scale = to.height / from.height;
 
+    // A short beat after the mark settles, then the circle opens slowly and
+    // the mark glides off once the circle has covered most of the screen.
+    // Both ease in and out, so nothing starts or stops with a jolt.
     await Promise.all([
       animate(
         circle,
         { scale: [0, 1] },
-        { duration: 0.7, ease: [0.76, 0, 0.24, 1] },
+        { duration: 1, delay: 0.12, ease: [0.65, 0, 0.35, 1] },
       ),
       animate(
         mark,
         { x: dx, y: dy, scale },
-        { duration: 0.8, delay: 0.35, ease: EASE },
+        { duration: 1, delay: 0.55, ease: [0.6, 0, 0.2, 1] },
       ),
     ]);
     setPhase("done");
