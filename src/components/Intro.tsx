@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { animate } from "motion/react";
 import { Logo } from "@/components/Logo";
+import { Nav } from "@/components/Nav";
 import { EASE } from "@/lib/motion";
 
 const LOADER_SIZE = 96;
-const NAV_SIZE = 28;
 
 // The nav bar and the loader.
 //
@@ -73,19 +73,7 @@ export function Intro() {
 
   return (
     <>
-      {/* The nav blends with whatever is under it, like the mark. */}
-      <nav className="fixed inset-x-0 top-0 z-40 text-white mix-blend-difference">
-        <div className="mx-auto flex h-16 max-w-5xl items-center px-6">
-          <a
-            ref={slotRef}
-            href="/home/"
-            aria-label="Pooja Gosika, home"
-            style={{ opacity: phase === "done" ? 1 : 0 }}
-          >
-            <Logo size={NAV_SIZE} />
-          </a>
-        </div>
-      </nav>
+      <Nav logoRef={slotRef} logoVisible={phase === "done"} />
 
       {phase !== "done" && (
         <div
