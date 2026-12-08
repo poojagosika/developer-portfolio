@@ -571,7 +571,14 @@ html[data-intro="done"] .pg-reveal {
 }
 .pg-cta-block {
   border-radius: 8px;
-  transition: border-radius 0.5s var(--cta-ease);
+  background: #141414;
+  color: #fff;
+  transition:
+    border-radius 0.5s var(--cta-ease),
+    background-color 0.3s ease;
+}
+.pg-cta:is(:hover, :focus-visible) .pg-cta-block {
+  background: #1c1c1c;
 }
 .pg-cta-label {
   translate: 0 -40px;
@@ -596,35 +603,126 @@ html[data-intro="done"] .pg-reveal {
   translate: 0 -40px;
 }
 
-/* "based in Hyderabad" switching languages (components/home/BasedIn.tsx). */
-.pg-swap-from,
-.pg-swap-to {
-  transition:
-    translate 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+/* "based in Hyderabad" switching scripts like a combination lock
+   (components/home/BasedIn.tsx). Every slot is one 22px line tall and clips
+   its column of letters; a turn rolls the column up to its last letter. */
+.pg-lock {
+  position: relative;
+  line-height: 22px;
 }
-.pg-swap-to,
-.pg-swap[data-on] .pg-swap-from {
-  translate: 0 0.7em;
-  opacity: 0;
-  filter: blur(4px);
+.pg-lock-slot {
+  display: inline-block;
+  height: 22px;
+  overflow: hidden;
+  vertical-align: top;
+  white-space: nowrap;
+  transition: width 0.5s cubic-bezier(0.3, 0, 0.2, 1);
 }
-.pg-swap[data-on] .pg-swap-from {
-  translate: 0 -0.7em;
+.pg-lock-col {
+  display: flex;
+  flex-direction: column;
 }
-.pg-swap[data-on] .pg-swap-to {
-  translate: 0 0;
-  opacity: 1;
-  filter: none;
+.pg-lock-col > * {
+  display: block;
+  height: 22px;
+}
+.pg-lock-roll {
+  animation: pg-lock-roll 0.6s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+@keyframes pg-lock-roll {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 calc(var(--rows) * -22px);
+  }
+}
+/* Telugu letters: a touch larger, so their body matches the capitals, and
+   nudged onto the same baseline. */
+.pg-lock-te {
+  position: relative;
+  top: 1px;
+  font-size: 15px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.pg-lock-measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pg-lock-measure > * {
+  display: inline-block;
 }
 @media (prefers-reduced-motion: reduce) {
   .pg-cta,
   .pg-cta-block,
   .pg-cta-label,
   .pg-cta-arrow,
-  .pg-swap-from,
-  .pg-swap-to {
+  .pg-lock-slot {
     transition: none;
+  }
+}
+
+/* Selected work (components/home/Projects.tsx). Small screens: the cards
+   stack in the hero's column. Wide screens: the section pins and the row of
+   cards travels sideways (the script sets the height and the travel), each
+   card about two thirds of the screen wide, the first one centred. */
+.pg-projects-track {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  width: min(752px, 100% - 32px);
+  margin-inline: auto;
+  padding-bottom: 120px;
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .pg-projects {
+    --card: min(880px, 62vw);
+    --gap: 8vw;
+  }
+  .pg-projects-pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    perspective: 1600px;
+  }
+  .pg-projects-track {
+    flex-direction: row;
+    gap: var(--gap);
+    width: max-content;
+    margin: 0;
+    padding: 0 calc((100vw - var(--card)) / 2);
+    will-change: transform;
+  }
+  .pg-project {
+    flex: none;
+    width: var(--card);
+    transform-style: preserve-3d;
+  }
+}
+
+/* The highlighted phrase in a project's sentence: a soft block that draws
+   in from the left once the card reaches the middle of the screen. */
+.pg-hl {
+  color: #fff;
+  background: linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.12))
+    no-repeat left / 100% 100%;
+  border-radius: 3px;
+  padding: 0 2px;
+  transition: background-size 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .pg-project .pg-hl {
+    background-size: 0 100%;
+  }
+  .pg-project[data-at="true"] .pg-hl {
+    background-size: 100% 100%;
   }
 }

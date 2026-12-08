@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { Intro } from "@/components/Intro";
 import { Hero } from "@/components/home/Hero";
+import { Projects } from "@/components/home/Projects";
 
 // Working page for the new design. It lives at /home while it is built,
 // and stays out of search results until it replaces the main page.
@@ -19,6 +20,7 @@ export default function HomePage() {
         <Intro />
         <main className="relative">
           <Hero />
+          <Projects />
         </main>
       </div>
     </MotionProvider>
