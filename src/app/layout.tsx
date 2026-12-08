@@ -85,7 +85,7 @@ const themeScript =
 
 // Without JavaScript the entrance animations never run, so show everything.
 const noScriptStyle =
-  "main *,header *{opacity:1!important;filter:none!important;transform:none!important}";
+  "main *,header *{opacity:1!important;filter:none!important;transform:none!important}.pg-loader{display:none!important}nav a{opacity:1!important}";
 
 export default function RootLayout({
   children,
