@@ -305,26 +305,79 @@ html.has-cursor textarea {
   cursor: text;
 }
 
-/* The PG mark (components/Logo.tsx). Both halves turn around the point where
-   they meet, the centre of the mark. 72% of each loop is rest. */
+/* The PG mark (components/Logo.tsx). Each half is placed with
+   rotate(orbit) translate(x, y) rotate(spin) around the centre of the mark,
+   so the orbit carries it along a clockwise arc while it turns. Both end the
+   loop one full orbit on, where they began, so the loop has no seam.
+   At rest (no animation) each half sits in its place in the mark. */
 .pg-half {
   transform-box: view-box;
-  transform-origin: 50px 50px;
+  transform-origin: 0 0;
+}
+.pg-g {
+  transform: rotate(180deg) translate(-10px, -10px) rotate(0deg);
+}
+.pg-p {
+  transform: rotate(180deg) translate(30px, 10px) rotate(270deg);
 }
 .pg-logo-animated .pg-half {
-  animation: pg-turn 3.6s infinite;
+  animation-duration: 7s;
+  animation-iteration-count: infinite;
+}
+.pg-logo-animated .pg-g {
+  animation-name: pg-swirl-g;
 }
 .pg-logo-animated .pg-p {
-  animation-delay: 0.14s;
+  animation-name: pg-swirl-p;
 }
-@keyframes pg-turn {
-  0% {
-    transform: rotate(0deg);
-    animation-timing-function: cubic-bezier(0.7, 0, 0.25, 1.12);
+/* 0-10% circle, 16% broken, 28% apart on one line, 36-56% swirl,
+   56-82% the mark, 82-100% swirl back into the circle. */
+@keyframes pg-swirl-g {
+  0%,
+  10% {
+    transform: rotate(0deg) translate(0, 0) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  16% {
+    transform: rotate(0deg) translate(0, -4px) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   }
   28%,
+  36% {
+    transform: rotate(0deg) translate(-20px, 0) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.25, 1);
+  }
+  56%,
+  82% {
+    transform: rotate(180deg) translate(-10px, -10px) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.25, 1);
+  }
   100% {
-    transform: rotate(180deg);
+    transform: rotate(360deg) translate(0, 0) rotate(0deg);
+  }
+}
+@keyframes pg-swirl-p {
+  0%,
+  10% {
+    transform: rotate(0deg) translate(0, 0) rotate(180deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  16% {
+    transform: rotate(0deg) translate(0, 4px) rotate(180deg);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  28%,
+  36% {
+    transform: rotate(0deg) translate(20px, 0) rotate(180deg);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.25, 1);
+  }
+  56%,
+  82% {
+    transform: rotate(180deg) translate(30px, 10px) rotate(270deg);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.25, 1);
+  }
+  100% {
+    transform: rotate(360deg) translate(0, 0) rotate(540deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
