@@ -10,13 +10,16 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// The new design is a black canvas, whatever the site's theme switch says.
 export default function HomePage() {
   return (
     <MotionProvider>
-      <Intro />
-      <main className="mx-auto min-h-dvh max-w-5xl px-6 pt-16">
-        <h1 className="sr-only">Pooja Gosika</h1>
-      </main>
+      <div className="canvas-black min-h-dvh bg-black text-white">
+        <Intro />
+        <main className="mx-auto min-h-dvh max-w-5xl px-6 pt-16">
+          <h1 className="sr-only">Pooja Gosika</h1>
+        </main>
+      </div>
     </MotionProvider>
   );
 }

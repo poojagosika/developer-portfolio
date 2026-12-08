@@ -325,7 +325,7 @@ html.has-cursor textarea {
   transform-origin: center;
 }
 .pg-logo-animated .pg-half {
-  animation-duration: 3.92s;
+  animation-duration: 0.62s;
   animation-fill-mode: both;
 }
 .pg-logo-animated .pg-g {
@@ -336,25 +336,24 @@ html.has-cursor textarea {
 }
 .pg-logo-animated .pg-p-fill {
   animation-name: pg-fill;
-  animation-duration: 0.6s;
-  animation-delay: 4s;
+  animation-duration: 0.16s;
+  animation-delay: 0.62s;
   animation-fill-mode: both;
   animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 }
-/* 0-0.7s one circle, 1.12s broken, 1.96s apart on one line,
-   2.52-3.92s the swirl, then 4-4.6s the P waxes. */
+/* The whole mark plays in 0.78s: 0-60ms one circle, 140ms broken, 300ms
+   apart on one line, 300-620ms the swirl, then 620-780ms the P waxes. */
 @keyframes pg-swirl-g {
   0%,
-  17.9% {
+  9.7% {
     transform: rotate(0deg) translate(0, 0) rotate(0deg);
     animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
   }
-  28.6% {
+  22.6% {
     transform: rotate(0deg) translate(0, -4px) rotate(0deg);
     animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   }
-  50%,
-  64.3% {
+  48.4% {
     transform: rotate(0deg) translate(-20px, 0) rotate(0deg);
     animation-timing-function: cubic-bezier(0.7, 0, 0.25, 1);
   }
@@ -364,16 +363,15 @@ html.has-cursor textarea {
 }
 @keyframes pg-swirl-p {
   0%,
-  17.9% {
+  9.7% {
     transform: rotate(0deg) translate(0, 0) rotate(180deg);
     animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
   }
-  28.6% {
+  22.6% {
     transform: rotate(0deg) translate(0, 4px) rotate(180deg);
     animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   }
-  50%,
-  64.3% {
+  48.4% {
     transform: rotate(0deg) translate(20px, 0) rotate(180deg);
     animation-timing-function: cubic-bezier(0.7, 0, 0.25, 1);
   }
@@ -396,4 +394,11 @@ html.has-cursor textarea {
   .pg-logo-animated .pg-p-fill {
     animation: none;
   }
+}
+
+/* Pages on the black canvas (the new /home) paint the whole window black,
+   so overscroll and the area past the content stay black too. */
+html:has(.canvas-black),
+html:has(.canvas-black) body {
+  background: #000;
 }

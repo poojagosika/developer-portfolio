@@ -8,13 +8,18 @@ import { EASE } from "@/lib/motion";
 const LOADER_SIZE = 96;
 const NAV_SIZE = 28;
 
-// The nav bar and the loader. The loader covers the page and plays the PG
-// mark large in the middle; when the mark is finished it glides into its
-// place in the nav and the cover fades away. People who ask their device for
-// less motion get the nav straight away.
+// The nav bar and the loader.
+//
+// The loader is a white cover with the PG mark playing large in the middle
+// (0.78s). Then a black circle grows from behind the mark until the whole
+// screen is black, and the mark glides into its place in the nav. The mark
+// is white with a difference blend, so it shows black on white and white on
+// black, and inverts as the circle's edge crosses it. The page underneath is
+// already black, so the cover simply goes. People who ask their device for
+// less motion get the black page and the nav straight away.
 export function Intro() {
   const [phase, setPhase] = useState<"loading" | "landing" | "done">("loading");
-  const coverRef = useRef<HTMLDivElement>(null);
+  const circleRef = useRef<HTMLDivElement>(null);
   const markRef = useRef<HTMLDivElement>(null);
   const slotRef = useRef<HTMLAnchorElement>(null);
 
@@ -37,9 +42,13 @@ export function Intro() {
   const land = async () => {
     const mark = markRef.current;
     const slot = slotRef.current;
-    const cover = coverRef.current;
-    if (!mark || !slot || !cover) return setPhase("done");
+    const circle = circleRef.current;
+    if (!mark || !slot || !circle) return setPhase("done");
     setPhase("landing");
+
+    // The circle is sized to reach the farthest corner from the centre.
+    const diameter = Math.hypot(window.innerWidth, window.innerHeight);
+    circle.style.width = circle.style.height = `${diameter}px`;
 
     const from = mark.getBoundingClientRect();
     const to = slot.getBoundingClientRect();
@@ -48,21 +57,29 @@ export function Intro() {
     const scale = to.height / from.height;
 
     await Promise.all([
-      animate(mark, { x: dx, y: dy, scale }, { duration: 0.9, ease: EASE }),
-      animate(cover, { opacity: 0 }, { duration: 0.6, delay: 0.3, ease: EASE }),
+      animate(
+        circle,
+        { scale: [0, 1] },
+        { duration: 0.7, ease: [0.76, 0, 0.24, 1] },
+      ),
+      animate(
+        mark,
+        { x: dx, y: dy, scale },
+        { duration: 0.8, delay: 0.35, ease: EASE },
+      ),
     ]);
     setPhase("done");
   };
 
   return (
     <>
-      <nav className="fixed inset-x-0 top-0 z-40">
+      {/* The nav blends with whatever is under it, like the mark. */}
+      <nav className="fixed inset-x-0 top-0 z-40 text-white mix-blend-difference">
         <div className="mx-auto flex h-16 max-w-5xl items-center px-6">
           <a
             ref={slotRef}
             href="/home/"
             aria-label="Pooja Gosika, home"
-            className="text-[var(--primary)]"
             style={{ opacity: phase === "done" ? 1 : 0 }}
           >
             <Logo size={NAV_SIZE} />
@@ -72,11 +89,18 @@ export function Intro() {
 
       {phase !== "done" && (
         <div
-          className="pg-loader fixed inset-0 z-50 flex items-center justify-center"
+          className="pg-loader fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-white"
           aria-hidden="true"
         >
-          <div ref={coverRef} className="absolute inset-0 bg-[var(--page)]" />
-          <div ref={markRef} className="relative text-[var(--primary)]">
+          <div
+            ref={circleRef}
+            className="absolute rounded-full bg-black"
+            style={{ transform: "scale(0)" }}
+          />
+          <div
+            ref={markRef}
+            className="relative text-white mix-blend-difference"
+          >
             <Logo size={LOADER_SIZE} animated onDone={land} />
           </div>
         </div>
