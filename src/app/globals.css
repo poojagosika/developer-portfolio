@@ -304,3 +304,31 @@ html.has-cursor input,
 html.has-cursor textarea {
   cursor: text;
 }
+
+/* The PG mark (components/Logo.tsx). Both halves turn around the point where
+   they meet, the centre of the mark. 72% of each loop is rest. */
+.pg-half {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+}
+.pg-logo-animated .pg-half {
+  animation: pg-turn 3.6s infinite;
+}
+.pg-logo-animated .pg-p {
+  animation-delay: 0.14s;
+}
+@keyframes pg-turn {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.25, 1.12);
+  }
+  28%,
+  100% {
+    transform: rotate(180deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-logo-animated .pg-half {
+    animation: none;
+  }
+}
