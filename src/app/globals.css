@@ -528,3 +528,101 @@ li:nth-child(even) > .pg-nav-word .pg-scribble {
     transition: none !important;
   }
 }
+
+/* The /home content grid: six columns with 16px gutters, about 750px wide,
+   centred, with 16px to spare either side on small screens. */
+.pg-grid {
+  width: min(752px, 100% - 32px);
+}
+/* Each column's two edges as faint dashed lines. */
+.pg-guide {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.09) 50%, transparent 50%),
+    linear-gradient(rgb(255 255 255 / 0.09) 50%, transparent 50%);
+  background-size: 1px 8px;
+  background-repeat: repeat-y;
+  background-position:
+    left top,
+    right top;
+}
+@media (max-width: 767px) {
+  .pg-guide:not(:first-child, :last-child) {
+    background-image: none;
+  }
+  .pg-guide:first-child {
+    background-position:
+      left top,
+      -10px top;
+  }
+  .pg-guide:last-child {
+    background-position:
+      -10px top,
+      right top;
+  }
+}
+
+/* Hero blocks rise in once the intro has finished. */
+.pg-reveal {
+  opacity: 0;
+}
+html[data-intro="done"] .pg-reveal {
+  animation: pg-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes pg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro="done"] .pg-reveal {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* The typing line's cursor. */
+.pg-caret {
+  margin-left: 1px;
+  animation: pg-blink 1s steps(1) infinite;
+}
+@keyframes pg-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The call-to-action button (components/ui/CtaButton.tsx). */
+.pg-cta-label,
+.pg-cta-arrow {
+  transition: background-color 0.3s ease;
+}
+.pg-cta:hover .pg-cta-label,
+.pg-cta:hover .pg-cta-arrow {
+  background-color: #e6e6e6;
+}
+.pg-cta-arrow-out,
+.pg-cta-arrow-in {
+  transition: translate 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.pg-cta-arrow-in {
+  translate: -28px 0;
+}
+.pg-cta:hover .pg-cta-arrow-out {
+  translate: 28px 0;
+}
+.pg-cta:hover .pg-cta-arrow-in {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-cta-arrow-out,
+  .pg-cta-arrow-in {
+    transition: none;
+  }
+}

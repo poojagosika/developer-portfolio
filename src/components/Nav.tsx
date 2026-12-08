@@ -64,7 +64,7 @@ export function Nav({
 }) {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const time = useClock();
+  const time = useClock(undefined, { seconds: true });
 
   useEffect(() => {
     let last = window.scrollY;
@@ -136,9 +136,12 @@ export function Nav({
             </svg>
           </button>
 
-          <p className="justify-self-end" aria-label="Your local time">
+          <p
+            className="justify-self-end tabular-nums"
+            aria-label="Your local time"
+          >
             <span className="opacity-50">local time</span>{" "}
-            <time suppressHydrationWarning>{time || "--:--"}</time>
+            <time suppressHydrationWarning>{time || "--:--:--"}</time>
           </p>
         </div>
       </nav>

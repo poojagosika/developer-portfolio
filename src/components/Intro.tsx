@@ -28,6 +28,14 @@ export function Intro() {
     }
   }, []);
 
+  // Tell the page the intro is over: the hero rises in (CSS keys off
+  // html[data-intro="done"]) and the typing line starts.
+  useEffect(() => {
+    if (phase !== "done") return;
+    document.documentElement.dataset.intro = "done";
+    window.dispatchEvent(new Event("pg:intro-done"));
+  }, [phase]);
+
   // Keep the page still behind the loader.
   useEffect(() => {
     if (phase === "done") return;
