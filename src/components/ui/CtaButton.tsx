@@ -20,23 +20,23 @@ export function CtaButton({
       className="pg-cta inline-flex items-stretch text-[12px]"
       {...(external ? { target: "_blank", rel: "noopener" } : {})}
     >
-      <span className="pg-cta-block pg-cta-start h-10 overflow-hidden px-5">
+      <span className="pg-cta-block pg-cta-start h-9 overflow-hidden px-3.5">
         <span className="pg-cta-label flex flex-col">
-          <span className="flex h-10 items-center" aria-hidden="true">
+          <span className="flex h-9 items-center" aria-hidden="true">
             {children}
           </span>
-          <span className="flex h-10 items-center">{children}</span>
+          <span className="flex h-9 items-center">{children}</span>
         </span>
       </span>
       <span
         aria-hidden="true"
-        className="pg-cta-block pg-cta-end h-10 w-10 overflow-hidden"
+        className="pg-cta-block pg-cta-end h-9 w-9 overflow-hidden"
       >
         <span className="pg-cta-arrow flex flex-col">
-          <span className="grid h-10 place-items-center">
+          <span className="grid h-9 place-items-center">
             <Arrow />
           </span>
-          <span className="grid h-10 place-items-center">
+          <span className="grid h-9 place-items-center">
             <Arrow />
           </span>
         </span>

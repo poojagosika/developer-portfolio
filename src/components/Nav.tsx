@@ -88,7 +88,7 @@ export function Nav({
         data-hidden={hidden || undefined}
         className="pg-nav fixed inset-x-0 top-0 z-40 text-white mix-blend-difference"
       >
-        <div className="pg-nav-bar mx-auto grid h-14 max-w-[1448px] grid-cols-[1fr_auto_1fr] items-center text-xs leading-none md:h-[72px]">
+        <div className="pg-nav-bar pg-grid mx-auto grid h-14 grid-cols-[1fr_auto_1fr] items-center text-xs leading-none md:h-[72px]">
           <ul className="flex items-center gap-8">
             <li>
               <a

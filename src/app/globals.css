@@ -448,12 +448,10 @@ html:has(.canvas-black) body {
 .pg-nav[data-hidden]:not(:has(:focus-visible)) {
   translate: 0 -100%;
 }
-/* As on skshi.xyz, the nav content spans at most 1344px, centred
-   so wide screens get wide empty margins either side (about 290px each at
-   1920px). Below that it keeps an inner margin: 16px on a phone, about 52px
-   at 1440px. */
+/* The nav sits on the hero's edges: the same column as .pg-grid, with the
+   same 16px inner margin as the hero's text. */
 .pg-nav-bar {
-  padding-inline: clamp(16px, 3.6vw, 52px);
+  padding-inline: 16px;
 }
 .pg-nav-word {
   position: relative;
@@ -581,7 +579,7 @@ html[data-intro="done"] .pg-reveal {
   background: #1c1c1c;
 }
 .pg-cta-label {
-  translate: 0 -40px;
+  translate: 0 -36px;
 }
 .pg-cta-label,
 .pg-cta-arrow {
@@ -600,7 +598,7 @@ html[data-intro="done"] .pg-reveal {
   translate: 0 0;
 }
 .pg-cta:is(:hover, :focus-visible) .pg-cta-arrow {
-  translate: 0 -40px;
+  translate: 0 -36px;
 }
 
 /* "based in Hyderabad" switching scripts like a combination lock

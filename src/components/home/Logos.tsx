@@ -84,7 +84,7 @@ export function Logos() {
       >
         Previously at
       </h2>
-      <div className="pg-ticker mt-2">
+      <div className="pg-ticker mx-4 mt-2">
         <div className="pg-ticker-track">
           <Row />
           <Row hidden />
