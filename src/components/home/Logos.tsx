@@ -4,19 +4,22 @@
 // colours stay. The row is drawn twice, so it can slide one copy's width
 // and start over without a seam. With reduced motion it stands still.
 
-// Sized by their lettering, not their boxes, so they read the same size:
-// capitals about 12px tall (Upivot's heavy capitals a touch less), Accenture's
-// lowercase to match. "dy" moves each one so the middle of its lettering sits
-// on the row's centre line: InterviewPrepUp's "p" hangs below its letters,
-// and Accenture's accent stands above its own. Upivot and InterviewPrepUp
-// share a colour, so they never sit side by side, even where the row loops.
+// Balanced by eye, from measurements of each logo drawn at the same
+// height: its proportions (a long wordmark needs less height to read as
+// large) and how much ink it puts down (Upivot's heavy capitals carry about
+// twice the ink of Accenture's light lowercase, so it stands shorter). Each
+// height is roughly 1/sqrt(width/height) x 1/density^0.3, rounded by eye.
+// "dy" lifts or drops each logo so the centre of its ink, not of its box,
+// sits on the row's centre line: Accenture's accent and CodeRoutine's faint
+// brackets leave their weight low. Upivot and InterviewPrepUp share a colour,
+// so they never sit side by side, even where the row loops.
 const LOGOS = [
   {
     name: "Upivot",
     src: "/logos/upivot-wordmark.png",
     width: 587,
     height: 96,
-    h: 11,
+    h: 10.5,
     dy: 0,
   },
   {
@@ -24,24 +27,24 @@ const LOGOS = [
     src: "/logos/accenture.svg",
     width: 163,
     height: 43,
-    h: 19,
-    dy: -5,
+    h: 18,
+    dy: -4,
   },
   {
     name: "InterviewPrepUp",
     src: "/logos/interviewprepup-wordmark.png",
     width: 813,
     height: 96,
-    h: 16,
-    dy: 2,
+    h: 12.5,
+    dy: 0.5,
   },
   {
     name: "CodeRoutine",
     src: "/logos/coderoutine-mark.png",
     width: 215,
     height: 160,
-    h: 32,
-    dy: 0,
+    h: 30,
+    dy: -6,
   },
 ];
 
@@ -81,7 +84,7 @@ export function Logos() {
       >
         Previously at
       </h2>
-      <div className="pg-ticker mt-6">
+      <div className="pg-ticker mt-2">
         <div className="pg-ticker-track">
           <Row />
           <Row hidden />

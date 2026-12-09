@@ -854,6 +854,9 @@ html[data-intro="done"] .pg-reveal {
   flex-direction: column;
   min-height: 90svh;
 }
+/* Spare height is shared between the space above the hero and the space
+   between the hero and the logos. */
+.pg-first > :first-child,
 .pg-first > :last-child {
   margin-top: auto;
 }
