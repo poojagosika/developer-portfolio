@@ -847,7 +847,7 @@ html[data-intro="done"] .pg-reveal {
    Where the work pins, its card sits --pg-pin-pad below the section's top,
    so the first screen is shorter by that much. The logos sit at its foot. */
 .canvas-black {
-  --pg-pin-pad: clamp(96px, 16svh, 180px);
+  --pg-pin-pad: clamp(72px, 12svh, 140px);
 }
 .pg-first {
   display: flex;

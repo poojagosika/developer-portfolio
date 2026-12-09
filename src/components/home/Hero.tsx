@@ -7,7 +7,7 @@ import { person } from "@/data/site";
 // rises in once the intro has finished.
 export function Hero() {
   return (
-    <section className="pg-grid relative z-10 mx-auto pt-[clamp(104px,18vh,200px)]">
+    <section className="pg-grid relative z-10 mx-auto pt-[clamp(84px,14svh,180px)]">
       <div className="grid gap-y-12 md:grid-cols-6 md:gap-x-4">
         <div className="pg-reveal px-4 md:col-span-3">
           <div>
