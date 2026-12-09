@@ -878,3 +878,27 @@ html[data-intro="done"] .pg-reveal {
 .pg-band[data-flip] {
   transform: scaleY(-1);
 }
+
+/* A frame taller than its window scrolls down and back on its own. */
+@keyframes pg-pan {
+  0%,
+  10% {
+    transform: translateY(0);
+  }
+  50%,
+  60% {
+    transform: translateY(var(--pg-pan, 0));
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.pg-pan {
+  animation: pg-pan 20s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-pan {
+    animation: none;
+  }
+}

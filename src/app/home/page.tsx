@@ -4,7 +4,6 @@ import { Intro } from "@/components/Intro";
 import { FirstScreen } from "@/components/home/FirstScreen";
 import { Hero } from "@/components/home/Hero";
 import { Logos } from "@/components/home/Logos";
-import { Areas } from "@/components/home/Areas";
 import { Band } from "@/components/home/Band";
 import { Features } from "@/components/home/Features";
 import { Projects } from "@/components/home/Projects";
@@ -74,7 +73,6 @@ export default function HomePage() {
           <Band />
           <Features />
           <Band flip />
-          <Areas />
         </main>
       </div>
     </MotionProvider>
