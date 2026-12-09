@@ -637,12 +637,12 @@ html[data-intro="done"] .pg-reveal {
     translate: 0 calc(var(--rows) * -20px);
   }
 }
-/* Telugu letters: a touch larger than the English, and dropped 3px so the
+/* Telugu letters: a touch larger than the English, and dropped 2px so the
    letters' bodies sit on the English baseline (measured at 4x). */
 .pg-lock-te {
   position: relative;
-  top: 3px;
-  font-size: 14px;
+  top: 2px;
+  font-size: 13px;
   letter-spacing: normal;
   text-transform: none;
 }

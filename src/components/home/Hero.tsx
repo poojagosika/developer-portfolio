@@ -14,7 +14,7 @@ export function Hero() {
             <h1 className="text-[18px] leading-[24px] tracking-[-0.01em]">
               {person.name}
             </h1>
-            <p className="mt-2.5 text-[13px] leading-[20px] text-white/55">
+            <p className="mt-2.5 text-[12px] leading-[20px] text-white/55">
               <BasedIn />
             </p>
           </div>
@@ -25,7 +25,7 @@ export function Hero() {
           style={{ animationDelay: "0.12s" }}
         >
           {/* Her positioning, from the summary on her resume. */}
-          <p className="text-[18px] leading-[24px] tracking-[-0.01em]">
+          <p className="text-[18px] leading-[24px] tracking-[-0.01em] text-pretty">
             Sole engineer at{" "}
             <a
               href="https://upivot.in"
@@ -35,10 +35,9 @@ export function Hero() {
             >
               Upivot
             </a>
-            , building directly with its ex-Amazon founder.{" "}
+            , reporting directly to its ex-Amazon founder.{" "}
             <span className="text-white/45">
-              I own the backend behind 2 live products that 100+ PMs use, and
-              helped grow revenue 12% last year.
+              I own the backend 100+ product managers rely on.
             </span>
           </p>
           <div className="mt-8">

@@ -77,9 +77,9 @@ export function Logos() {
     >
       <h2
         id="logos-title"
-        className="px-4 text-center text-[13px] leading-[20px] text-white/45"
+        className="px-4 text-center text-[12px] leading-[18px] text-white/45"
       >
-        Where I&rsquo;ve shipped
+        Previously at
       </h2>
       <div className="pg-ticker mt-6">
         <div className="pg-ticker-track">

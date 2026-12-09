@@ -285,7 +285,7 @@ export function Projects() {
                       ))}
                     </ul>
                   </div>
-                  <p className="text-[13px] leading-[20px] text-white/65">
+                  <p className="text-[12px] leading-[18px] text-white/65">
                     {project.before}
                     <mark className="pg-hl">{project.highlight}</mark>
                     {project.after}
