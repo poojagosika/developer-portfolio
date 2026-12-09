@@ -25,11 +25,13 @@ export function Hero() {
           style={{ animationDelay: "0.12s" }}
         >
           <p className="text-[18px] leading-[24px] tracking-[-0.01em]">
-            1 engineer.
+            Whole stack. One engineer.
             <br />
-            2 live products.
+            Two live products, 12% revenue growth.
             <br />
-            <span className="text-white/45">100+ PMs rely on them.</span>
+            <span className="text-white/45">
+              Bugs fixed before anyone reports them.
+            </span>
           </p>
           <p className="mt-4 text-[13px] leading-[20px] text-white/55">
             Currently at{" "}
