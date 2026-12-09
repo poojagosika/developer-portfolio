@@ -4,27 +4,36 @@
 // colours stay. The row is drawn twice, so it can slide one copy's width
 // and start over without a seam. With reduced motion it stands still.
 
+// Sized by their lettering, not their boxes, so they read the same size:
+// capitals about 12px tall (Upivot's heavy capitals a touch less), Accenture's
+// lowercase to match. "dy" moves each one so the middle of its lettering sits
+// on the row's centre line: InterviewPrepUp's "p" hangs below its letters,
+// and Accenture's accent stands above its own. Upivot and InterviewPrepUp
+// share a colour, so they never sit side by side, even where the row loops.
 const LOGOS = [
   {
     name: "Upivot",
     src: "/logos/upivot-wordmark.png",
     width: 587,
     height: 96,
-    h: 18,
-  },
-  {
-    name: "InterviewPrepUp",
-    src: "/logos/interviewprepup-wordmark.png",
-    width: 813,
-    height: 96,
-    h: 17,
+    h: 11,
+    dy: 0,
   },
   {
     name: "Accenture",
     src: "/logos/accenture.svg",
     width: 163,
     height: 43,
-    h: 22,
+    h: 19,
+    dy: -5,
+  },
+  {
+    name: "InterviewPrepUp",
+    src: "/logos/interviewprepup-wordmark.png",
+    width: 813,
+    height: 96,
+    h: 16,
+    dy: 2,
   },
   {
     name: "CodeRoutine",
@@ -32,6 +41,7 @@ const LOGOS = [
     width: 215,
     height: 160,
     h: 32,
+    dy: 0,
   },
 ];
 
@@ -49,7 +59,7 @@ function Row({ hidden = false }: { hidden?: boolean }) {
               alt={hidden || copy ? "" : logo.name}
               width={Math.round((logo.width * logo.h) / logo.height)}
               height={logo.h}
-              style={{ height: logo.h }}
+              style={{ height: logo.h, translate: `0 ${logo.dy}px` }}
               className="w-auto"
             />
           </li>
