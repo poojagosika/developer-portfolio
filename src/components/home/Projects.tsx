@@ -29,7 +29,7 @@ const PROJECTS: Project[] = [
     href: "https://upivot.in",
     image: "/work/upivot.png",
     alt: "Upivot: the platform behind a PM career program, built by an ex-Amazon senior PM",
-    text: "Used by 100+ product managers, I developed the backend for its mentorship platform, from Razorpay payments to WebSocket chat and Zoom-synced sessions.",
+    text: "Used by 100+ product managers, I developed the backend for its mentorship platform, including payments, live chat and Zoom sessions.",
   },
 ];
 
