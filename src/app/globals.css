@@ -665,6 +665,126 @@ html[data-intro="done"] .pg-reveal {
   }
 }
 
+/* Selected work (components/home/Projects.tsx). Small screens, and reduced
+   motion: the cards stack in the hero's column. Wide screens: the section
+   pins, the row travels sideways (the script sets the height and the
+   travel), each card about two thirds of the screen wide with its
+   neighbours peeking in by --peek at the edges, under the lenses. */
+.pg-projects-track {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  width: min(752px, 100% - 32px);
+  margin-inline: auto;
+  padding-bottom: 120px;
+}
+.pg-project-img {
+  aspect-ratio: 40 / 21;
+}
+.pg-lens {
+  display: none;
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .pg-projects {
+    --w: clamp(560px, min(62vw, (100svh - 300px) * 40 / 21), 1100px);
+    --h: calc(var(--w) * 21 / 40);
+    --peek: clamp(120px, 12vw, 260px);
+    --gutter: max(32px, (100vw - var(--w)) / 2 - var(--peek));
+  }
+  .pg-projects-pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 100svh;
+    padding-top: var(--pg-pin-pad);
+  }
+  .pg-projects-win {
+    position: relative;
+    overflow-x: clip;
+  }
+  .pg-projects-track {
+    flex-direction: row;
+    gap: var(--gutter);
+    width: max-content;
+    margin: 0 0 0 calc(50% - var(--w) / 2);
+    padding: 0;
+    will-change: transform;
+  }
+  .pg-project {
+    flex: none;
+    width: var(--w);
+  }
+
+  /* A lens: three blur layers that thicken toward the screen edge, then the
+     bend, which pulls the card under it out to the drum's outline. */
+  .pg-lens {
+    --s0: 20%;
+    --s1: 42%;
+    --s2: 70%;
+    display: block;
+    position: absolute;
+    top: calc(var(--h) * -0.3);
+    height: calc(var(--h) * 1.6);
+    width: calc(var(--peek) + 4px);
+    overflow: clip;
+    pointer-events: none;
+  }
+  .pg-lens[data-side="left"] {
+    --to: to left;
+    left: -4px;
+  }
+  .pg-lens[data-side="right"] {
+    --to: to right;
+    right: -4px;
+  }
+  .pg-lens > i {
+    position: absolute;
+    inset: 18.75% 0;
+  }
+  .pg-lens > i:nth-child(1) {
+    -webkit-backdrop-filter: blur(0.8px);
+    backdrop-filter: blur(0.8px);
+    mask-image: linear-gradient(
+      var(--to),
+      transparent var(--s0),
+      #000 var(--s1)
+    );
+  }
+  .pg-lens > i:nth-child(2) {
+    -webkit-backdrop-filter: blur(2.6px);
+    backdrop-filter: blur(2.6px);
+    mask-image: linear-gradient(
+      var(--to),
+      transparent var(--s1),
+      #000 var(--s2)
+    );
+  }
+  .pg-lens > i:nth-child(3) {
+    -webkit-backdrop-filter: blur(6.5px);
+    backdrop-filter: blur(6.5px);
+    mask-image: linear-gradient(var(--to), transparent var(--s2), #000 100%);
+  }
+  .pg-lens-bend {
+    position: absolute;
+    inset: -3px;
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+  }
+  .pg-lens[data-side="left"] .pg-lens-bend {
+    backdrop-filter: url(#pg-lens-left);
+  }
+  .pg-lens[data-side="right"] .pg-lens-bend {
+    backdrop-filter: url(#pg-lens-right);
+  }
+  .pg-lens-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+}
+
 /* The logo ticker (components/home/Logos.tsx): two identical rows side by
    side, sliding left one row's width and starting over, faded out at both
    ends. It slows on hover, and stands still with reduced motion. */
@@ -704,12 +824,23 @@ html[data-intro="done"] .pg-reveal {
 }
 
 /* The first screen (app/home/page.tsx). It aims for 90% of the screen's
-   height, so the band into the next section starts in view. The spare
-   height goes into two gaps, above the hero and above the logos, and each
-   gap stops growing at --pg-gap-cap. */
+   height, so at least the top tenth of the work shows before any scrolling.
+   The spare height goes into two gaps, above the hero and above the logos,
+   and each gap stops growing at --pg-gap-cap. On tall screens the first
+   screen is then shorter than 90% and more of the work shows. Where the
+   work pins, its card sits --pg-pin-pad below the section's top, so the aim
+   is shorter by that much. */
 .canvas-black {
+  --pg-pin-pad: clamp(72px, 12svh, 140px);
   --pg-gap-cap: 120px;
+}
+.canvas-black {
   --pg-aim: 90svh;
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .canvas-black {
+    --pg-aim: calc(90svh - var(--pg-pin-pad));
+  }
 }
 /* FirstScreen measures the hero and logos into --pg-content. Each gap gets
    half the room left over, never less than nothing, never more than the
