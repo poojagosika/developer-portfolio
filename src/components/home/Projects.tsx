@@ -8,7 +8,6 @@ type Project = {
   href: string;
   image: string;
   alt: string;
-  tags: string[];
   // The line under the card. It opens with the number that shows the
   // impact, then says what she did.
   text: string;
@@ -22,8 +21,7 @@ const PROJECTS: Project[] = [
     href: "https://interviewprepup.com",
     image: "/work/interviewprepup.png",
     alt: "InterviewPrepUp: practise with AI interviews and get hired as an AI PM",
-    tags: ["AI", "Real-time voice", "Shipped"],
-    text: "Built on 3,000+ real MAANG interviews. I launched an AI interviewer for PM roles that asks follow-ups and scores 5 competencies.",
+    text: "Built on 3,000+ real MAANG interviews. I developed the backend for its AI interviewer, which hears answers live, asks follow-ups and scores 5 competencies.",
   },
   {
     name: "Upivot",
@@ -31,8 +29,7 @@ const PROJECTS: Project[] = [
     href: "https://upivot.in",
     image: "/work/upivot.png",
     alt: "Upivot: the platform behind a PM career program, built by an ex-Amazon senior PM",
-    tags: ["Sole engineer", "EdTech", "Shipped"],
-    text: "Used by 100+ product managers. As the only engineer, I built the platform behind a PM career program with a 37% placement rate.",
+    text: "Used by 100+ product managers. I developed the backend behind its mentorship platform, from payments to live sessions and chat, for a program with a 37% placement rate.",
   },
 ];
 
@@ -261,16 +258,6 @@ export function Projects() {
                       />
                       {project.name}
                     </p>
-                    <ul className="mt-2 flex flex-wrap gap-1.5">
-                      {project.tags.map((tag) => (
-                        <li
-                          key={tag}
-                          className="rounded-md bg-white/[0.07] px-2 py-1 text-[11px] leading-none text-white/60"
-                        >
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                   <p className="text-[12px] leading-[18px] text-white/65">
                     {project.text}

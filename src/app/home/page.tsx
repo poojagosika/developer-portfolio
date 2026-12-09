@@ -4,6 +4,7 @@ import { Intro } from "@/components/Intro";
 import { FirstScreen } from "@/components/home/FirstScreen";
 import { Hero } from "@/components/home/Hero";
 import { Logos } from "@/components/home/Logos";
+import { Areas } from "@/components/home/Areas";
 import { Projects } from "@/components/home/Projects";
 import { SmoothScroll } from "@/components/home/SmoothScroll";
 import { SITE } from "@/lib/seo";
@@ -68,6 +69,7 @@ export default function HomePage() {
             <Logos />
           </FirstScreen>
           <Projects />
+          <Areas />
         </main>
       </div>
     </MotionProvider>
