@@ -21,7 +21,7 @@ const PROJECTS: Project[] = [
     href: "https://interviewprepup.com",
     image: "/work/interviewprepup.png",
     alt: "InterviewPrepUp: practise with AI interviews and get hired as an AI PM",
-    text: "Built on 3,000+ real MAANG interviews. I developed the backend for its AI interviewer, which hears answers live, asks follow-ups and scores 5 competencies.",
+    text: "Built on 3,000+ real MAANG interviews, I developed the backend for its AI interviewer, streaming voice answers over WebSockets and scoring 5 competencies.",
   },
   {
     name: "Upivot",
@@ -29,7 +29,7 @@ const PROJECTS: Project[] = [
     href: "https://upivot.in",
     image: "/work/upivot.png",
     alt: "Upivot: the platform behind a PM career program, built by an ex-Amazon senior PM",
-    text: "Used by 100+ product managers. I developed the backend behind its mentorship platform, from payments to live sessions and chat, for a program with a 37% placement rate.",
+    text: "Used by 100+ product managers, I developed the backend for its mentorship platform, from Razorpay payments to WebSocket chat and Zoom-synced sessions.",
   },
 ];
 
