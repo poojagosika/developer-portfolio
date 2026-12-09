@@ -878,8 +878,3 @@ html[data-intro="done"] .pg-reveal {
 .pg-band[data-flip] {
   transform: scaleY(-1);
 }
-
-/* Content wider than the six-column grid: the features cards. */
-.pg-wide {
-  width: min(1152px, 100% - 32px);
-}
