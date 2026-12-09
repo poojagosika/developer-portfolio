@@ -803,3 +803,41 @@ html[data-intro="done"] .pg-reveal {
     height: 0;
   }
 }
+
+/* The logo ticker (components/home/Logos.tsx): two identical rows side by
+   side, sliding left one row's width and starting over, faded out at both
+   ends. It slows on hover, and stands still with reduced motion. */
+.pg-ticker {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 14%,
+    #000 86%,
+    transparent
+  );
+}
+.pg-ticker-track {
+  display: flex;
+  width: max-content;
+}
+.pg-ticker-row {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  height: 40px;
+  padding-right: 64px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pg-ticker-track {
+    animation-name: pg-ticker;
+    animation-duration: 32s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
+@keyframes pg-ticker {
+  to {
+    translate: -50% 0;
+  }
+}

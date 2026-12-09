@@ -1,100 +1,82 @@
-// Where her code runs, from her resume: a row of marks with their names,
-// between the hero and the work. The marks are drawn here in one colour so
-// the row reads as one set: Upivot's chevron in its square, the same chevron
-// in InterviewPrepUp's circle, Accenture's accent, CodeRoutine's brackets.
+// Where her code runs, from her resume, as a slow ticker of the full colour
+// logos between the hero and the work. Dark lettering is turned white for
+// the black page (Accenture's own reversed logo does the same); the brand
+// colours stay. The row is drawn twice, so it can slide one copy's width
+// and start over without a seam. With reduced motion it stands still.
 
-const chevron = "M9.5 6.5 15 12l-5.5 5.5";
-
-const MARKS: { name: string; mark: React.ReactNode }[] = [
+const LOGOS = [
   {
     name: "Upivot",
-    mark: (
-      <>
-        <rect x="2" y="2" width="20" height="20" rx="5" fill="currentColor" />
-        <path
-          d={chevron}
-          fill="none"
-          stroke="#000"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </>
-    ),
+    src: "/logos/upivot-wordmark.png",
+    width: 587,
+    height: 96,
+    h: 18,
   },
   {
     name: "InterviewPrepUp",
-    mark: (
-      <>
-        <circle cx="12" cy="12" r="10.5" fill="currentColor" />
-        <path
-          d={chevron}
-          fill="none"
-          stroke="#000"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </>
-    ),
+    src: "/logos/interviewprepup-wordmark.png",
+    width: 813,
+    height: 96,
+    h: 17,
   },
   {
     name: "Accenture",
-    mark: (
-      <path
-        d="M6 5.5 18 12 6 18.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3.4"
-        strokeLinejoin="miter"
-      />
-    ),
+    src: "/logos/accenture.svg",
+    width: 163,
+    height: 43,
+    h: 22,
   },
   {
     name: "CodeRoutine",
-    mark: (
-      <path
-        d="M8 7 3 12l5 5M16 7l5 5-5 5M13.8 5l-3.6 14"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    ),
+    src: "/logos/coderoutine-mark.png",
+    width: 215,
+    height: 160,
+    h: 32,
   },
 ];
+
+function Row({ hidden = false }: { hidden?: boolean }) {
+  return (
+    <ul className="pg-ticker-row" aria-hidden={hidden || undefined}>
+      {[0, 1].flatMap((copy) =>
+        LOGOS.map((logo) => (
+          <li
+            key={`${copy}-${logo.name}`}
+            className="flex shrink-0 items-center"
+          >
+            <img
+              src={logo.src}
+              alt={hidden || copy ? "" : logo.name}
+              width={Math.round((logo.width * logo.h) / logo.height)}
+              height={logo.h}
+              style={{ height: logo.h }}
+              className="w-auto"
+            />
+          </li>
+        )),
+      )}
+    </ul>
+  );
+}
 
 export function Logos() {
   return (
     <section
       aria-labelledby="logos-title"
-      className="pg-grid pg-reveal relative z-10 mx-auto pt-[clamp(48px,9vh,96px)] pb-[clamp(32px,6vh,64px)] text-center"
+      className="pg-grid pg-reveal relative z-10 mx-auto pt-[clamp(48px,9vh,96px)] pb-[clamp(32px,6vh,64px)]"
     >
       <h2
         id="logos-title"
-        className="text-[12px] leading-[16px] tracking-[0.06em] text-white/45 uppercase"
+        className="px-4 text-center text-[13px] leading-[20px] text-white/45"
       >
-        Where my code runs in production
+        Where I&rsquo;ve shipped
       </h2>
-      <ul className="mt-9 grid grid-cols-2 gap-y-9 sm:flex sm:justify-center sm:gap-x-[clamp(48px,7vw,104px)]">
-        {MARKS.map(({ name, mark }) => (
-          <li key={name} className="flex flex-col items-center gap-3">
-            <svg
-              viewBox="0 0 24 24"
-              width="36"
-              height="36"
-              aria-hidden="true"
-              className="text-white"
-            >
-              {mark}
-            </svg>
-            <span className="text-[11px] leading-[14px] tracking-[0.04em] text-white/60 uppercase">
-              {name}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <div className="pg-ticker mt-6">
+        <div className="pg-ticker-track">
+          <Row />
+          <Row hidden />
+        </div>
+      </div>
     </section>
   );
 }
