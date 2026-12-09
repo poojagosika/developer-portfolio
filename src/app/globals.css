@@ -726,9 +726,10 @@ html[data-intro="done"] .pg-reveal {
 
 /* The band from the black hero into the white features (as on hiartem.com),
    in orange and yellow: black, then ember, orange and amber, fading to
-   white. `data-flip` runs it the other way, white back into black. */
+   white. `data-flip` runs it the other way, white back into black.
+   --pg-grow (components/home/Band.tsx) stretches it up to 30% on scroll. */
 .pg-band {
-  height: clamp(160px, 15vw, 300px);
+  height: calc(clamp(160px, 15vw, 300px) * var(--pg-grow, 1));
   background: linear-gradient(
     to bottom,
     #000 0%,

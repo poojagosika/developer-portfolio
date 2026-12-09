@@ -84,20 +84,20 @@ function Card({ feature, wide }: { feature: Feature; wide: boolean }) {
       {/* Window dots and the line on what it does. Both light up on hover. */}
       <div className="absolute top-3.5 left-3.5 md:top-4 md:left-4">
         <div className="flex gap-1.5" aria-hidden>
-          <i className="size-2 rounded-full bg-white/15 transition-colors duration-300 group-hover:bg-[#ff5f57]" />
-          <i className="size-2 rounded-full bg-white/15 transition-colors duration-300 group-hover:bg-white" />
-          <i className="size-2 rounded-full bg-white/15 transition-colors duration-300 group-hover:bg-[#28c840]" />
+          <i className="size-2 rounded-full bg-black/15 transition-colors duration-300 group-hover:bg-[#ff5f57]" />
+          <i className="size-2 rounded-full bg-black/15 transition-colors duration-300 group-hover:bg-[#febc2e]" />
+          <i className="size-2 rounded-full bg-black/15 transition-colors duration-300 group-hover:bg-[#28c840]" />
         </div>
-        <p className="mt-2.5 max-w-[34ch] text-[12px] leading-[18px] text-white/35 transition-colors duration-300 group-hover:text-white">
+        <p className="mt-2.5 max-w-[34ch] text-[12px] leading-[18px] text-black/40 transition-colors duration-300 group-hover:text-black">
           {feature.tagline}
         </p>
       </div>
 
       <div className="absolute bottom-3.5 left-3.5 md:bottom-4 md:left-4">
-        <h3 className="text-[18px] leading-[24px] tracking-[-0.01em] text-white">
+        <h3 className="text-[18px] leading-[24px] tracking-[-0.01em] text-black">
           {feature.title}
         </h3>
-        <p className="mt-1 text-[12px] leading-[18px] text-white/45">
+        <p className="mt-1 text-[12px] leading-[18px] text-black/50">
           {feature.meta}
         </p>
       </div>
@@ -110,7 +110,7 @@ function Card({ feature, wide }: { feature: Feature; wide: boolean }) {
     </>
   );
 
-  const box = `group relative block overflow-hidden bg-[#121212] aspect-[4/3] ${
+  const box = `group relative block overflow-hidden bg-[#eeeeee] aspect-[4/3] ${
     wide ? "md:aspect-[1152/545]" : "md:aspect-[564/545]"
   }`;
 

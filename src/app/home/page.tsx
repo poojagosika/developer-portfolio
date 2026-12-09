@@ -5,6 +5,7 @@ import { FirstScreen } from "@/components/home/FirstScreen";
 import { Hero } from "@/components/home/Hero";
 import { Logos } from "@/components/home/Logos";
 import { Areas } from "@/components/home/Areas";
+import { Band } from "@/components/home/Band";
 import { Features } from "@/components/home/Features";
 import { SmoothScroll } from "@/components/home/SmoothScroll";
 import { SITE } from "@/lib/seo";
@@ -68,9 +69,9 @@ export default function HomePage() {
             <Hero />
             <Logos />
           </FirstScreen>
-          <div className="pg-band" aria-hidden />
+          <Band />
           <Features />
-          <div className="pg-band" data-flip aria-hidden />
+          <Band flip />
           <Areas />
         </main>
       </div>
