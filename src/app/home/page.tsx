@@ -4,13 +4,48 @@ import { Intro } from "@/components/Intro";
 import { Hero } from "@/components/home/Hero";
 import { Logos } from "@/components/home/Logos";
 import { Projects } from "@/components/home/Projects";
+import { SITE } from "@/lib/seo";
 import { switzer } from "./fonts";
 
 // Working page for the new design. It lives at /home while it is built,
 // and stays out of search results until it replaces the main page.
+const DESCRIPTION =
+  "Pooja Gosika is the sole engineer at Upivot, building directly with its ex-Amazon founder. She owns the backend behind 2 live products that 100+ product managers use.";
+
 export const metadata: Metadata = {
   title: "Home",
+  description: DESCRIPTION,
   alternates: { canonical: "/home/" },
+  // Previews when the link is shared, with the site's share image.
+  openGraph: {
+    type: "profile",
+    url: "/home/",
+    siteName: SITE.name,
+    title: `Home | ${SITE.name}`,
+    description: DESCRIPTION,
+    locale: SITE.locale,
+    firstName: "Pooja",
+    lastName: "Gosika",
+    username: "poojagosika",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Pooja Gosika, Lead Software Engineer. I build AI products end-to-end.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: SITE.twitter,
+    creator: SITE.twitter,
+    title: `Home | ${SITE.name}`,
+    description: DESCRIPTION,
+    images: ["/og.png"],
+  },
+  // Kept out of search results, and so out of the sitemap, until it
+  // replaces the main page.
   robots: { index: false, follow: false },
 };
 
