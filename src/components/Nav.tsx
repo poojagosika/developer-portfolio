@@ -117,7 +117,7 @@ export function Nav({
 
           <button
             type="button"
-            className="flex items-center gap-1 text-sm md:hidden"
+            className="flex items-center gap-1 text-xs md:hidden"
             aria-expanded={open}
             aria-controls="pg-nav-menu"
             onClick={() => setOpen((o) => !o)}
@@ -151,7 +151,7 @@ export function Nav({
       <div
         id="pg-nav-menu"
         data-open={open || undefined}
-        className="pg-nav-menu pg-nav-bar fixed inset-x-0 top-14 z-40 flex flex-col gap-3 bg-black pt-4 pb-8 md:hidden"
+        className="pg-nav-menu pg-nav-bar fixed inset-x-0 top-14 z-40 flex flex-col gap-1 bg-black pt-3 pb-6 md:hidden"
       >
         {ALL.map((link) => (
           <a
@@ -160,7 +160,7 @@ export function Nav({
             tabIndex={open ? 0 : -1}
             onClick={() => setOpen(false)}
             {...(link.external ? { target: "_blank", rel: "noopener" } : {})}
-            className="text-[32px] leading-none tracking-tight text-white"
+            className="py-1 text-[14px] leading-[20px] text-white"
           >
             {link.label}
           </a>

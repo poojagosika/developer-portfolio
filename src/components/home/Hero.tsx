@@ -7,14 +7,14 @@ import { person } from "@/data/site";
 // rises in once the intro has finished.
 export function Hero() {
   return (
-    <section className="pg-grid relative z-10 mx-auto pt-[clamp(120px,22vh,200px)] pb-[clamp(80px,14vh,140px)]">
+    <section className="pg-grid relative z-10 mx-auto pt-[clamp(120px,22vh,200px)] pb-12">
       <div className="grid gap-y-12 md:grid-cols-6 md:gap-x-4">
         <div className="pg-reveal px-4 md:col-span-3">
           <div>
-            <h1 className="text-[23px] leading-[28px] font-medium tracking-[-0.02em] md:text-[24px] md:leading-[29px]">
+            <h1 className="text-[18px] leading-[24px] tracking-[-0.01em]">
               {person.name}
             </h1>
-            <p className="mt-1 text-[14px] leading-[22px] text-white/55">
+            <p className="mt-1 text-[13px] leading-[20px] text-white/55">
               <BasedIn />
             </p>
           </div>
@@ -24,14 +24,14 @@ export function Hero() {
           className="pg-reveal px-4 md:col-span-3"
           style={{ animationDelay: "0.12s" }}
         >
-          <p className="text-[23px] leading-[28px] font-medium tracking-[-0.02em] md:text-[24px] md:leading-[29px]">
+          <p className="text-[18px] leading-[24px] tracking-[-0.01em]">
             1 engineer.
             <br />
             2 live products.
             <br />
             <span className="text-white/45">100+ PMs rely on them.</span>
           </p>
-          <p className="mt-4 text-[14px] leading-[22px] text-white/55">
+          <p className="mt-4 text-[13px] leading-[20px] text-white/55">
             Currently at{" "}
             <a
               href="https://upivot.in"

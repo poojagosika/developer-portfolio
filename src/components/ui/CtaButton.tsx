@@ -17,7 +17,7 @@ export function CtaButton({
   return (
     <a
       href={href}
-      className="pg-cta inline-flex items-stretch text-[14px] font-medium"
+      className="pg-cta inline-flex items-stretch text-[13px]"
       {...(external ? { target: "_blank", rel: "noopener" } : {})}
     >
       <span className="pg-cta-block pg-cta-start h-10 overflow-hidden px-5">
