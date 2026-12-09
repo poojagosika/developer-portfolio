@@ -24,25 +24,22 @@ export function Hero() {
           className="pg-reveal px-4 md:col-span-3"
           style={{ animationDelay: "0.12s" }}
         >
+          {/* Her positioning, from the summary on her resume. */}
           <p className="text-[18px] leading-[24px] tracking-[-0.01em]">
-            Whole stack. One engineer.
-            <br />
-            Two live products, 12% revenue growth.
-            <br />
-            <span className="text-white/45">
-              Bugs fixed before anyone reports them.
-            </span>
-          </p>
-          <p className="mt-4 text-[13px] leading-[20px] text-white/55">
-            Currently at{" "}
+            Sole engineer at{" "}
             <a
               href="https://upivot.in"
               target="_blank"
               rel="noopener"
-              className="text-white/80 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+              className="underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
             >
               Upivot
             </a>
+            , building directly with its ex-Amazon founder.{" "}
+            <span className="text-white/45">
+              I own the backend behind 2 live products that 100+ PMs use, and
+              helped grow revenue 12% last year.
+            </span>
           </p>
           <div className="mt-8">
             <CtaButton href={`mailto:${person.email}`}>Get in touch</CtaButton>

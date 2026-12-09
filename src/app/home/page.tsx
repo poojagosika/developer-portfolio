@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { Intro } from "@/components/Intro";
 import { Hero } from "@/components/home/Hero";
+import { Logos } from "@/components/home/Logos";
 import { Projects } from "@/components/home/Projects";
 import { switzer } from "./fonts";
 
@@ -23,6 +24,7 @@ export default function HomePage() {
         <Intro />
         <main className="relative">
           <Hero />
+          <Logos />
           <Projects />
         </main>
       </div>
