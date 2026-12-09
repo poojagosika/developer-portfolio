@@ -710,7 +710,7 @@ html[data-intro="done"] .pg-reveal {
     flex-direction: column;
     justify-content: flex-start;
     height: 100svh;
-    padding-top: clamp(96px, 16svh, 180px);
+    padding-top: var(--pg-pin-pad);
   }
   .pg-projects-win {
     position: relative;
@@ -839,5 +839,26 @@ html[data-intro="done"] .pg-reveal {
 @keyframes pg-ticker {
   to {
     translate: -50% 0;
+  }
+}
+
+/* The first screen (app/home/page.tsx): tall enough that the work starts at
+   90% of the screen's height, so its top tenth shows before any scrolling.
+   Where the work pins, its card sits --pg-pin-pad below the section's top,
+   so the first screen is shorter by that much. The logos sit at its foot. */
+.canvas-black {
+  --pg-pin-pad: clamp(96px, 16svh, 180px);
+}
+.pg-first {
+  display: flex;
+  flex-direction: column;
+  min-height: 90svh;
+}
+.pg-first > :last-child {
+  margin-top: auto;
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .pg-first {
+    min-height: calc(90svh - var(--pg-pin-pad));
   }
 }

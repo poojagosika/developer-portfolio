@@ -7,7 +7,7 @@ import { person } from "@/data/site";
 // rises in once the intro has finished.
 export function Hero() {
   return (
-    <section className="pg-grid relative z-10 mx-auto pt-[clamp(120px,22vh,200px)] pb-12">
+    <section className="pg-grid relative z-10 mx-auto pt-[clamp(104px,18vh,200px)]">
       <div className="grid gap-y-12 md:grid-cols-6 md:gap-x-4">
         <div className="pg-reveal px-4 md:col-span-3">
           <div>
@@ -35,9 +35,10 @@ export function Hero() {
             >
               Upivot
             </a>
-            , reporting directly to its ex-Amazon founder.{" "}
+            , building directly with its ex-Amazon founder.{" "}
             <span className="text-white/45">
-              I own the backend 100+ product managers rely on.
+              I own the backend behind 2 live products that 100+ PMs use, and
+              helped grow revenue 12% last year.
             </span>
           </p>
           <div className="mt-8">

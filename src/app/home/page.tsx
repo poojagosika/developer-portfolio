@@ -23,8 +23,12 @@ export default function HomePage() {
       >
         <Intro />
         <main className="relative">
-          <Hero />
-          <Logos />
+          {/* The first screen: the hero, with the logos at its foot, sized so
+              the work begins in the last tenth of the screen. */}
+          <div className="pg-first">
+            <Hero />
+            <Logos />
+          </div>
           <Projects />
         </main>
       </div>
