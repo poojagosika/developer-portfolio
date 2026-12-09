@@ -443,7 +443,20 @@ html:has(.canvas-black) body {
 
 /* The /home nav (components/Nav.tsx). */
 .pg-nav {
-  transition: translate 0.5s cubic-bezier(0.45, 0, 0.55, 1);
+  color: #fff;
+  transition:
+    translate 0.5s cubic-bezier(0.45, 0, 0.55, 1),
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.pg-nav[data-solid] {
+  background: rgb(0 0 0 / 0.72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.pg-nav[data-solid][data-tone="light"] {
+  color: #000;
+  background: rgb(255 255 255 / 0.8);
 }
 .pg-nav[data-hidden]:not(:has(:focus-visible)) {
   translate: 0 -100%;

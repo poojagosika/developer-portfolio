@@ -51,8 +51,9 @@ function Word({ link }: { link: Link }) {
 
 // The nav: the PG mark and "about" on the left, her component library and
 // resume in the middle, the visitor's local time on the right, in small lowercase. It
-// is white with a difference blend, so it inverts over whatever scrolls
-// under it. It slides away while you scroll down and comes back as soon as
+// is see-through at the top of the page; once you scroll it gets a blurred
+// bar, dark over dark sections and light over light ones, so its words never
+// run into the content under it. It slides away while you scroll down and comes back as soon as
 // you scroll up. Hovering a word rings it with a scribbled oval and dims the
 // others. On small screens the words fold into a menu.
 export function Nav({
@@ -63,6 +64,8 @@ export function Nav({
   logoVisible?: boolean;
 }) {
   const [hidden, setHidden] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const [tone, setTone] = useState<"dark" | "light">("dark");
   const [open, setOpen] = useState(false);
   const time = useClock(undefined, { seconds: true });
 
@@ -71,8 +74,21 @@ export function Nav({
     const onScroll = () => {
       const y = window.scrollY;
       setHidden(y > last && y > 80);
+      setSolid(y > 80);
+      // The section under the bar decides its colours: a section marked
+      // data-nav-tone="light" gets a light bar, everything else a dark one.
+      const under = document
+        .elementsFromPoint(window.innerWidth / 2, 36)
+        .find((el) => !el.closest(".pg-nav"));
+      setTone(
+        under?.closest("[data-nav-tone]")?.getAttribute("data-nav-tone") ===
+          "light"
+          ? "light"
+          : "dark",
+      );
       last = y;
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -86,7 +102,9 @@ export function Nav({
       <nav
         aria-label="Main"
         data-hidden={hidden || undefined}
-        className="pg-nav fixed inset-x-0 top-0 z-40 text-white mix-blend-difference"
+        data-solid={solid || undefined}
+        data-tone={tone}
+        className="pg-nav fixed inset-x-0 top-0 z-40"
       >
         <div className="pg-nav-bar pg-grid mx-auto grid h-14 grid-cols-[1fr_auto_1fr] items-center text-xs leading-none md:h-[72px]">
           <ul className="flex items-center gap-8">
@@ -146,8 +164,7 @@ export function Nav({
         </div>
       </nav>
 
-      {/* The small-screen menu sits outside the blended nav: a black panel
-          under a difference blend would vanish. */}
+      {/* The small-screen menu, a black panel under the bar. */}
       <div
         id="pg-nav-menu"
         data-open={open || undefined}

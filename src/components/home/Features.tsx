@@ -226,6 +226,7 @@ export function Features() {
     <section
       id="features"
       aria-labelledby="features-title"
+      data-nav-tone="light"
       className="relative z-10 bg-white pt-4 pb-[clamp(96px,14svh,160px)] text-black"
     >
       {/* On the hero's edges: the same column and 16px inner margin. */}
