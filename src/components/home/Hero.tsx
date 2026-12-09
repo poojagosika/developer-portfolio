@@ -14,7 +14,7 @@ export function Hero() {
             <h1 className="text-[18px] leading-[24px] tracking-[-0.01em]">
               {person.name}
             </h1>
-            <p className="mt-1 text-[13px] leading-[20px] text-white/55">
+            <p className="mt-2.5 text-[13px] leading-[20px] text-white/55">
               <BasedIn />
             </p>
           </div>

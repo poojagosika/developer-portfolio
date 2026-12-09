@@ -637,11 +637,11 @@ html[data-intro="done"] .pg-reveal {
     translate: 0 calc(var(--rows) * -20px);
   }
 }
-/* Telugu letters: a touch larger, so their body matches the capitals, and
-   nudged onto the same baseline. */
+/* Telugu letters: a touch larger than the English, and dropped 3px so the
+   letters' bodies sit on the English baseline (measured at 4x). */
 .pg-lock-te {
   position: relative;
-  top: 1px;
+  top: 3px;
   font-size: 14px;
   letter-spacing: normal;
   text-transform: none;
