@@ -5,7 +5,7 @@ import { FirstScreen } from "@/components/home/FirstScreen";
 import { Hero } from "@/components/home/Hero";
 import { Logos } from "@/components/home/Logos";
 import { Areas } from "@/components/home/Areas";
-import { Projects } from "@/components/home/Projects";
+import { Features } from "@/components/home/Features";
 import { SmoothScroll } from "@/components/home/SmoothScroll";
 import { SITE } from "@/lib/seo";
 import { switzer } from "./fonts";
@@ -63,12 +63,14 @@ export default function HomePage() {
         <Intro />
         <main className="relative">
           {/* The first screen: the hero, with the logos at its foot, sized so
-              at least the top tenth of the work shows below it. */}
+              the band into the next section starts in view. */}
           <FirstScreen>
             <Hero />
             <Logos />
           </FirstScreen>
-          <Projects />
+          <div className="pg-band" aria-hidden />
+          <Features />
+          <div className="pg-band" data-flip aria-hidden />
           <Areas />
         </main>
       </div>
