@@ -13,6 +13,7 @@
     "world": "node scripts/build-world.mjs"
   },
   "dependencies": {
+    "lenis": "^1.3.30",
     "motion": "^14.9.0",
     "next": "^16.4.6",
     "react": "^19.3.1",

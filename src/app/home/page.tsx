@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { Intro } from "@/components/Intro";
+import { FirstScreen } from "@/components/home/FirstScreen";
 import { Hero } from "@/components/home/Hero";
 import { Logos } from "@/components/home/Logos";
 import { Projects } from "@/components/home/Projects";
+import { SmoothScroll } from "@/components/home/SmoothScroll";
 import { SITE } from "@/lib/seo";
 import { switzer } from "./fonts";
 
@@ -56,14 +58,15 @@ export default function HomePage() {
       <div
         className={`canvas-black min-h-dvh bg-black text-white ${switzer.className}`}
       >
+        <SmoothScroll />
         <Intro />
         <main className="relative">
           {/* The first screen: the hero, with the logos at its foot, sized so
-              the work begins in the last tenth of the screen. */}
-          <div className="pg-first">
+              at least the top tenth of the work shows below it. */}
+          <FirstScreen>
             <Hero />
             <Logos />
-          </div>
+          </FirstScreen>
           <Projects />
         </main>
       </div>

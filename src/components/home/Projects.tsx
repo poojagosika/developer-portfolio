@@ -4,30 +4,26 @@ import { useEffect, useRef } from "react";
 
 type Project = {
   name: string;
-  logo?: string;
+  logo: string;
   href: string;
   image: string;
   alt: string;
   tags: string[];
-  // The sentence under the card, split around the phrase that gets the
-  // highlight.
-  before: string;
-  highlight: string;
-  after: string;
+  // The line under the card. It opens with the number that shows the
+  // impact, then says what she did.
+  text: string;
 };
 
 // Her two live products, from her resume.
 const PROJECTS: Project[] = [
   {
     name: "InterviewPrepUp",
+    logo: "/logos/interviewprepup.png",
     href: "https://interviewprepup.com",
     image: "/work/interviewprepup.png",
     alt: "InterviewPrepUp: practise with AI interviews and get hired as an AI PM",
     tags: ["AI", "Real-time voice", "Shipped"],
-    before: "I launched ",
-    highlight: "an AI interviewer for PM roles",
-    after:
-      " that asks follow-ups and scores 5 competencies, built on 3,000+ real MAANG interviews.",
+    text: "Built on 3,000+ real MAANG interviews. I launched an AI interviewer for PM roles that asks follow-ups and scores 5 competencies.",
   },
   {
     name: "Upivot",
@@ -36,10 +32,7 @@ const PROJECTS: Project[] = [
     image: "/work/upivot.png",
     alt: "Upivot: the platform behind a PM career program, built by an ex-Amazon senior PM",
     tags: ["Sole engineer", "EdTech", "Shipped"],
-    before: "As ",
-    highlight: "the only engineer",
-    after:
-      ", I built the platform behind a PM career program with a 37% placement rate, now used by 100+ product managers.",
+    text: "Used by 100+ product managers. As the only engineer, I built the platform behind a PM career program with a 37% placement rate.",
   },
 ];
 
@@ -144,7 +137,7 @@ function Lens({ side }: { side: Side }) {
 // card per screen of scrolling, its neighbours peeking in at the edges. At
 // each edge a lens bends the peeking card round a drum and blurs it more the
 // nearer it is to the edge. A card's caption fades in as it arrives in the
-// middle and out as it leaves, and its highlight draws in once it is there.
+// middle and out as it leaves.
 // On small screens, and with reduced motion, the cards simply stack.
 export function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -172,16 +165,13 @@ export function Projects() {
       );
       track.style.transform = `translate3d(${-progress * travel}px,0,0)`;
       const at = progress * (slides.length - 1);
-      slides.forEach((slide, i) => {
+      caps.forEach((cap, i) => {
         // -1: one card to the right of the middle, 0: in it, 1: one to the left.
         const p = at - i;
-        const cap = caps[i];
         let o = 1;
         if (p < 0 && i > 0) o = ramp((p + 1 - 0.15) / 0.8);
         if (p > 0 && i < slides.length - 1) o = 1 - ramp((p - 0.05) / 0.8);
         if (cap) cap.style.opacity = String(o);
-        if (Math.abs(p) < 0.5) slide.dataset.at = "";
-        else delete slide.dataset.at;
       });
     };
 
@@ -190,7 +180,6 @@ export function Projects() {
         section.style.height = "";
         track.style.transform = "";
         caps.forEach((c) => c && (c.style.opacity = ""));
-        slides.forEach((s) => delete s.dataset.at);
         travel = 0;
         return;
       }
@@ -252,7 +241,7 @@ export function Projects() {
                   href={project.href}
                   target="_blank"
                   rel="noopener"
-                  className="group block overflow-hidden rounded-xl bg-[#0f0f0f]"
+                  className="group block overflow-hidden bg-[#0f0f0f]"
                 >
                   <img
                     src={project.image}
@@ -263,15 +252,13 @@ export function Projects() {
                 <div className="pg-cap mt-4 grid gap-3 md:grid-cols-[2fr_3fr] md:gap-8">
                   <div>
                     <p className="flex items-center gap-2 text-[14px] leading-[20px]">
-                      {project.logo && (
-                        <img
-                          src={project.logo}
-                          alt=""
-                          width="18"
-                          height="18"
-                          className="rounded"
-                        />
-                      )}
+                      <img
+                        src={project.logo}
+                        alt=""
+                        width="18"
+                        height="18"
+                        className="size-[18px] shrink-0"
+                      />
                       {project.name}
                     </p>
                     <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -286,9 +273,7 @@ export function Projects() {
                     </ul>
                   </div>
                   <p className="text-[12px] leading-[18px] text-white/65">
-                    {project.before}
-                    <mark className="pg-hl">{project.highlight}</mark>
-                    {project.after}
+                    {project.text}
                   </p>
                 </div>
               </li>

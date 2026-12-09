@@ -686,16 +686,6 @@ html[data-intro="done"] .pg-reveal {
 .pg-lens {
   display: none;
 }
-.pg-hl {
-  color: #fff;
-  background: linear-gradient(rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.14))
-    no-repeat 0 0 / 100% 100%;
-  border-radius: 2px;
-  padding: 0.01em 0.09em 0.03em;
-  margin-inline: -0.03em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .pg-projects {
     --w: clamp(560px, min(62vw, (100svh - 300px) * 40 / 21), 1100px);
@@ -727,13 +717,6 @@ html[data-intro="done"] .pg-reveal {
   .pg-project {
     flex: none;
     width: var(--w);
-  }
-  .pg-project .pg-hl {
-    background-size: 0 100%;
-    transition: background-size 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
-  }
-  .pg-project[data-at] .pg-hl {
-    background-size: 100% 100%;
   }
 
   /* A lens: three blur layers that thicken toward the screen edge, then the
@@ -842,26 +825,32 @@ html[data-intro="done"] .pg-reveal {
   }
 }
 
-/* The first screen (app/home/page.tsx): tall enough that the work starts at
-   90% of the screen's height, so its top tenth shows before any scrolling.
-   Where the work pins, its card sits --pg-pin-pad below the section's top,
-   so the first screen is shorter by that much. The logos sit at its foot. */
+/* The first screen (app/home/page.tsx). It aims for 90% of the screen's
+   height, so at least the top tenth of the work shows before any scrolling.
+   The spare height goes into two gaps, above the hero and above the logos,
+   and each gap stops growing at --pg-gap-cap. On tall screens the first
+   screen is then shorter than 90% and more of the work shows. Where the
+   work pins, its card sits --pg-pin-pad below the section's top, so the aim
+   is shorter by that much. */
 .canvas-black {
   --pg-pin-pad: clamp(72px, 12svh, 140px);
+  --pg-gap-cap: 120px;
 }
-.pg-first {
-  display: flex;
-  flex-direction: column;
-  min-height: 90svh;
-}
-/* Spare height is shared between the space above the hero and the space
-   between the hero and the logos. */
-.pg-first > :first-child,
-.pg-first > :last-child {
-  margin-top: auto;
+.canvas-black {
+  --pg-aim: 90svh;
 }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .pg-first {
-    min-height: calc(90svh - var(--pg-pin-pad));
+  .canvas-black {
+    --pg-aim: calc(90svh - var(--pg-pin-pad));
   }
+}
+/* FirstScreen measures the hero and logos into --pg-content. Each gap gets
+   half the room left over, never less than nothing, never more than the
+   cap. Until that is measured (or without scripts) the gaps stay closed. */
+.pg-gap {
+  height: clamp(
+    0px,
+    (var(--pg-aim) - var(--pg-content, 100svh)) / 2,
+    var(--pg-gap-cap)
+  );
 }
