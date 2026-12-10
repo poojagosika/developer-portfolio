@@ -6,6 +6,7 @@ import { Hero } from "@/components/home/Hero";
 import { Logos } from "@/components/home/Logos";
 import { Band } from "@/components/home/Band";
 import { Features } from "@/components/home/Features";
+import { Focus } from "@/components/home/Focus";
 import { Projects } from "@/components/home/Projects";
 import { Stats } from "@/components/home/Stats";
 import { SmoothScroll } from "@/components/home/SmoothScroll";
@@ -74,6 +75,7 @@ export default function HomePage() {
           <Band />
           <Features />
           <Stats />
+          <Focus />
           <Band flip />
         </main>
       </div>

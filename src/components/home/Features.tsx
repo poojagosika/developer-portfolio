@@ -7,12 +7,14 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const rise = {
   initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.3 },
+  viewport: { once: true, amount: 0.2 },
 };
 
-// One frame from the designs, placed so the part that shows the feature
-// (its region, in the frame's own pixels) sits in a corner of the card.
-// The rest of the frame runs on past the card's edges, where it is blurred.
+// A piece of a design frame placed on a card. The region (in the frame's own
+// pixels) is the part that shows the feature. Either the region is lifted
+// out on its own, with rounded corners and a soft shadow (solo), or the
+// whole frame is placed so the region sits in a corner and the rest runs on
+// past the card's edges, where it is blurred.
 type Anchor = `${"t" | "c" | "b"}${"l" | "c" | "r"}`;
 type Layer = {
   src: string;
@@ -22,14 +24,23 @@ type Layer = {
   // [left, top, width, height] of the part to show, in the frame's pixels.
   region: [number, number, number, number];
   anchor: Anchor;
-  // How much of the card's width the region takes.
+  // How much of the card's width (and at most its height) the region takes.
   fill?: number;
   // Gap between the region and the card's edge, in CSS pixels.
   inset?: number;
+  // Show only the region, as a component of its own.
+  solo?: boolean;
+  // Corner radius of a solo region, in the frame's pixels.
+  radius?: number;
   // Scroll down the whole frame and back, for full landing pages.
   pan?: boolean;
-  // Lift the frame off the card with a soft shadow and rounded corners.
-  float?: boolean;
+};
+
+type Place = {
+  s: number;
+  left: number;
+  top: number;
+  pan: number;
 };
 
 function Frame({
@@ -48,19 +59,15 @@ function Frame({
     height,
     region,
     anchor,
-    fill = 0.9,
+    fill = 0.86,
     inset = 20,
+    solo,
+    radius = 24,
     pan,
-    float,
   } = layer;
   const box = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const [place, setPlace] = useState<{
-    w: number;
-    x: number;
-    y: number;
-    pan: number;
-  } | null>(null);
+  const [place, setPlace] = useState<Place | null>(null);
 
   useEffect(() => {
     const el = box.current?.parentElement;
@@ -68,10 +75,10 @@ function Frame({
     const measure = () => {
       const W = el.clientWidth;
       const H = el.clientHeight;
-      const [rx, ry, rw, rh] = region;
+      const [, , rw, rh] = region;
       const s = pan
-        ? (W - inset) / rw
-        : Math.min((W * fill) / rw, (H - inset * 2) / rh);
+        ? (W - inset * 2) / rw
+        : Math.min((W * fill) / rw, ((H - inset * 2) * fill) / rh);
       const left =
         anchor[1] === "l"
           ? inset
@@ -85,9 +92,9 @@ function Frame({
             ? H - inset - rh * s
             : (H - rh * s) / 2;
       setPlace({
-        w: width * s,
-        x: left - rx * s,
-        y: top - ry * s,
+        s,
+        left,
+        top,
         pan: pan ? Math.max(0, height * s + top - H) : 0,
       });
     };
@@ -97,27 +104,44 @@ function Frame({
     return () => observer.disconnect();
   }, [region, anchor, fill, inset, pan, width, height]);
 
+  const [rx, ry, rw, rh] = region;
   const panStyle: CSSProperties | undefined =
     place?.pan && !reduce
       ? ({
           "--pg-pan": `-${place.pan}px`,
-          animationDuration: `${Math.max(16, Math.round(place.pan / 28))}s`,
+          animationDuration: `${Math.max(16, Math.round(place.pan / 26))}s`,
           animationPlayState: inView ? "running" : "paused",
         } as CSSProperties)
       : undefined;
 
+  const outer: CSSProperties = !place
+    ? { visibility: "hidden" }
+    : solo
+      ? {
+          left: place.left,
+          top: place.top,
+          width: rw * place.s,
+          height: rh * place.s,
+          borderRadius: radius * place.s,
+        }
+      : {
+          left: place.left - rx * place.s,
+          top: place.top - ry * place.s,
+          width: width * place.s,
+        };
+
   return (
     <motion.div
       ref={box}
-      className="absolute"
-      style={
-        place
-          ? { left: place.x, top: place.y, width: place.w }
-          : { visibility: "hidden" }
-      }
-      initial={{ opacity: 0, scale: 1.04 }}
-      animate={inView || reduce ? { opacity: 1, scale: 1 } : {}}
-      transition={{ duration: 1.1, ease, delay: 0.1 + index * 0.15 }}
+      className={`absolute ${
+        solo
+          ? "overflow-hidden shadow-[0_14px_40px_rgba(0,0,0,0.10)] ring-1 ring-black/[0.06]"
+          : ""
+      }`}
+      style={outer}
+      initial={{ opacity: 0, y: 14 }}
+      animate={inView || reduce ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 1, ease, delay: 0.1 + index * 0.18 }}
     >
       <img
         src={src}
@@ -126,35 +150,33 @@ function Frame({
         height={height}
         loading="lazy"
         decoding="async"
-        className={`block h-auto w-full ${pan ? "pg-pan" : ""} ${
-          float
-            ? "rounded-xl shadow-[0_18px_50px_rgba(0,0,0,0.14)] ring-1 ring-black/5"
-            : ""
+        className={`block h-auto max-w-none ${pan ? "pg-pan" : ""} ${
+          solo ? "absolute" : "w-full"
         }`}
-        style={panStyle}
+        style={
+          solo && place
+            ? {
+                left: -rx * place.s,
+                top: -ry * place.s,
+                width: width * place.s,
+              }
+            : panStyle
+        }
       />
     </motion.div>
   );
 }
 
 // The card: the frames on top, blurred where they run off the card, then a
-// short technical title and a line or two on what it does.
-function Card({
-  title,
-  body,
-  layers,
-}: {
-  title: string;
-  body: string;
-  layers: Layer[];
-}) {
+// short technical title and one line on what it does.
+function Card({ feature }: { feature: Feature }) {
   const stage = useRef<HTMLDivElement>(null);
   const inView = useInView(stage, { amount: 0.3 });
   return (
     <div className="flex h-full flex-col overflow-hidden bg-[#f4f4f4]">
       <div ref={stage} className="relative min-h-0 flex-1 overflow-hidden">
-        {layers.map((layer, i) => (
-          <Frame key={layer.src} layer={layer} index={i} inView={inView} />
+        {feature.layers.map((layer, i) => (
+          <Frame key={layer.src + i} layer={layer} index={i} inView={inView} />
         ))}
         <i aria-hidden className="pg-edge pg-edge-t" />
         <i aria-hidden className="pg-edge pg-edge-r" />
@@ -162,11 +184,11 @@ function Card({
         <i aria-hidden className="pg-edge pg-edge-l" />
       </div>
       <div className="p-4">
-        <h3 className="text-[18px] leading-[24px] font-medium tracking-[-0.01em] text-black">
-          {title}
+        <h3 className="text-[16px] leading-[22px] font-medium tracking-[-0.01em] text-black">
+          {feature.title}
         </h3>
-        <p className="mt-1 max-w-[46ch] text-[14px] leading-[20px] text-black/55">
-          {body}
+        <p className="mt-1 text-[12px] leading-[18px] text-black/55">
+          {feature.body}
         </p>
       </div>
     </div>
@@ -176,48 +198,21 @@ function Card({
 type Feature = {
   title: string;
   body: string;
+  // Grid placement on wider screens, and the card's height on phones.
   span: string;
   layers: Layer[];
 };
 
-// Two cards a row on a twelve-column grid: halves, then a wide and a narrow
-// card, the narrow one swapping sides.
+const OTP = "/features/whatsapp-otp.webp";
+
+// A bento on a twelve-column grid, five rows of 300px: the two landing
+// pages stand tall in a third of the width, one on each side, and the
+// features fill in around them.
 const FEATURES: Feature[] = [
   {
-    title: "HLS video streaming",
-    body: "Uploaded and Loom videos play inside the platform, with transcripts and smart chapters.",
-    span: "md:col-span-6",
-    layers: [
-      {
-        src: "/features/video-streaming.webp",
-        alt: "A lecture recording page in Upivot: the video player, its summary and downloadable resources",
-        width: 1440,
-        height: 1024,
-        region: [330, 95, 640, 520],
-        anchor: "tl",
-      },
-    ],
-  },
-  {
-    title: "WhatsApp OTP login",
-    body: "Students sign in with a code sent to their WhatsApp. No passwords to forget.",
-    span: "md:col-span-6",
-    layers: [
-      {
-        src: "/features/whatsapp-otp.webp",
-        alt: "The Upivot sign-in card: continue with Google, or enter a phone number for a WhatsApp code",
-        width: 2000,
-        height: 1422,
-        region: [740, 410, 520, 600],
-        anchor: "cc",
-        fill: 0.92,
-      },
-    ],
-  },
-  {
-    title: "SEO-ready landing page",
-    body: "Upivot's public site: responsive, quick to load and built to be found in search.",
-    span: "md:col-span-7",
+    title: "SEO-Ready Landing Page",
+    body: "Upivot's public site, built to load fast and rank in search.",
+    span: "md:col-span-4 md:row-span-2 max-md:h-[560px]",
     layers: [
       {
         src: "/features/upivot-landing.webp",
@@ -227,86 +222,78 @@ const FEATURES: Feature[] = [
         region: [0, 0, 763, 2000],
         anchor: "tl",
         pan: true,
-        float: true,
       },
     ],
   },
   {
-    title: "Installment reminders",
+    title: "HLS Video Streaming",
+    body: "Uploads and Loom videos stream in the platform with transcripts and chapters.",
+    span: "md:col-span-8",
+    layers: [
+      {
+        src: "/features/video-streaming.webp",
+        alt: "A lecture recording page in Upivot: the video player and the lesson's downloadable resources",
+        width: 1440,
+        height: 1024,
+        region: [600, 170, 820, 450],
+        anchor: "cr",
+        fill: 0.95,
+      },
+    ],
+  },
+  {
+    title: "WhatsApp OTP Login",
+    body: "Students sign in with a one-time code sent to WhatsApp.",
+    span: "md:col-span-4",
+    layers: [
+      {
+        src: OTP,
+        alt: "The Upivot sign-in card: continue with Google, or enter a phone number for a WhatsApp code",
+        width: 2000,
+        height: 1422,
+        region: [750, 418, 500, 585],
+        anchor: "cc",
+        fill: 0.92,
+      },
+    ],
+  },
+  {
+    title: "Installment Reminders",
     body: "Scheduled jobs remind students before each payment is due.",
-    span: "md:col-span-5",
+    span: "md:col-span-4",
     layers: [
       {
         src: "/features/payment-reminder.webp",
-        alt: "A payment reminder on the student dashboard: ₹24,000 due June 19, 2026, with a Pay Now button",
+        alt: "A payment reminder: ₹24,000 due June 19, 2026, with a Pay Now button",
         width: 1494,
         height: 2000,
-        region: [1090, 240, 385, 365],
-        anchor: "cr",
+        region: [1097, 292, 372, 310],
+        anchor: "cc",
+        solo: true,
+        radius: 20,
       },
     ],
   },
   {
-    title: "Razorpay checkout",
-    body: "Three InterviewPrepUp plans, paid for in one step on desktop or phone.",
-    span: "md:col-span-6",
+    title: "WhatsApp Webhook Sync",
+    body: "Loop Chat messages reach the mentor on WhatsApp, and replies come back to the chat.",
+    span: "md:col-span-8",
     layers: [
       {
-        src: "/features/ipu-pricing-desktop.webp",
-        alt: "InterviewPrepUp pricing on desktop: Starter ₹499, Monthly ₹999 and Annual ₹7,999",
-        width: 2000,
-        height: 1960,
-        region: [770, 370, 900, 740],
-        anchor: "tl",
-        fill: 0.95,
-      },
-      {
-        src: "/features/ipu-pricing-mobile.webp",
-        alt: "The same pricing page on a phone",
-        width: 408,
-        height: 2000,
-        region: [0, 0, 408, 900],
-        anchor: "tr",
-        fill: 0.34,
-        inset: 28,
-        float: true,
-      },
-    ],
-  },
-  {
-    title: "Google Calendar + Zoom sync",
-    body: "A booked call lands in both calendars with a Zoom link attached.",
-    span: "md:col-span-6",
-    layers: [
-      {
-        src: "/features/calendar-booking.webp",
-        alt: "Session booking: a June calendar, time slots with Abhik Chowdhury, and the week's live sessions",
-        width: 1911,
-        height: 2000,
-        region: [235, 110, 520, 560],
-        anchor: "tl",
-      },
-    ],
-  },
-  {
-    title: "Razorpay + Easebuzz",
-    body: "Two payment gateways feed one view of revenue, installments and status.",
-    span: "md:col-span-5",
-    layers: [
-      {
-        src: "/features/payments.webp",
-        alt: "The payments page: this month's revenue, pending and overdue totals, and a table of payments with status",
+        src: "/features/loop-chat.webp",
+        alt: "Loop Chat: a class group chat with a reminder, a student's question and replies",
         width: 2000,
         height: 1422,
-        region: [460, 120, 620, 740],
-        anchor: "tl",
+        region: [1030, 690, 840, 590],
+        anchor: "cc",
+        fill: 0.95,
       },
     ],
   },
   {
-    title: "No-signup AI funnel",
-    body: "InterviewPrepUp lets people check their resume against a job description before they sign up.",
-    span: "md:col-span-7",
+    title: "No-Signup AI Funnel",
+    body: "Visitors check their resume against a job description before they sign up.",
+    span: "md:col-span-4 md:row-span-2 max-md:h-[560px]",
     layers: [
       {
         src: "/features/ipu-landing.webp",
@@ -316,39 +303,84 @@ const FEATURES: Feature[] = [
         region: [0, 0, 510, 2000],
         anchor: "tl",
         pan: true,
-        float: true,
       },
     ],
   },
   {
-    title: "WhatsApp webhook sync",
-    body: "Loop Chat messages reach Abhik on WhatsApp, and his replies come back into the chat.",
+    title: "Calendar + Zoom Sync",
+    body: "Each booked call lands in Google Calendar with a Zoom link.",
+    span: "md:col-span-4",
+    layers: [
+      {
+        src: "/features/calendar-booking.webp",
+        alt: "A June 2026 calendar with the 20th picked for a session",
+        width: 1911,
+        height: 2000,
+        region: [236, 116, 482, 410],
+        anchor: "cc",
+        solo: true,
+        radius: 22,
+      },
+    ],
+  },
+  {
+    title: "Razorpay Checkout",
+    body: "Students pick a plan and pay in one step.",
+    span: "md:col-span-4",
+    layers: [
+      {
+        src: "/features/ipu-pricing-mobile.webp",
+        alt: "InterviewPrepUp plans on a phone: Starter ₹499, Monthly ₹999 and Annual ₹7,999, with what each includes",
+        width: 408,
+        height: 2000,
+        region: [24, 262, 360, 548],
+        anchor: "cc",
+        solo: true,
+        radius: 20,
+      },
+    ],
+  },
+  {
+    title: "Razorpay + Easebuzz Gateways",
+    body: "Payments from both gateways add up in one revenue view.",
     span: "md:col-span-6",
     layers: [
       {
-        src: "/features/loop-chat.webp",
-        alt: "Loop Chat: a class group chat with a reminder, a student's question and replies",
+        src: "/features/payments.webp",
+        alt: "Revenue cards: ₹3,00,000 this month and ₹1,15,000 pending",
         width: 2000,
         height: 1422,
-        region: [1020, 690, 840, 600],
-        anchor: "cl",
-        fill: 0.95,
+        region: [467, 212, 989, 168],
+        anchor: "tl",
+        fill: 1,
+        solo: true,
+        radius: 0,
+      },
+      {
+        src: "/features/payments.webp",
+        alt: "A table of payments with student, batch, amount, type, due date and status",
+        width: 2000,
+        height: 1422,
+        region: [467, 490, 1500, 350],
+        anchor: "bl",
+        fill: 1.35,
       },
     ],
   },
   {
-    title: "Role-based access",
-    body: "Admins set each employee's access per feature: none, view, edit or approve.",
+    title: "Role-Based Access",
+    body: "Admins turn platform access on or off for each employee.",
     span: "md:col-span-6",
     layers: [
       {
         src: "/features/access-permissions.webp",
-        alt: "Access settings for an employee: each feature set to None, View, Edit or Approve",
+        alt: "An employee's profile with platform access set to Yes and status Active",
         width: 2000,
         height: 1914,
-        region: [470, 780, 960, 560],
-        anchor: "tl",
-        fill: 1.15,
+        region: [467, 235, 499, 459],
+        anchor: "cc",
+        solo: true,
+        radius: 32,
       },
     ],
   },
@@ -373,17 +405,15 @@ export function Features() {
           What I Shipped
         </motion.h2>
 
-        {/* The features as a bento: each card zooms into the part of the
-            design that shows the feature. */}
-        <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-12 [&>*]:h-[420px] md:[&>*]:h-[440px]">
+        <div className="mt-8 grid gap-4 md:mt-10 md:auto-rows-[300px] md:grid-cols-12">
           {FEATURES.map((f, i) => (
             <motion.div
               key={f.title}
               {...rise}
-              transition={{ duration: 0.9, ease, delay: i % 2 ? 0.08 : 0 }}
-              className={f.span}
+              transition={{ duration: 0.9, ease, delay: (i % 3) * 0.06 }}
+              className={`${f.span} ${f.span.includes("max-md:h-") ? "" : "max-md:h-[340px]"}`}
             >
-              <Card title={f.title} body={f.body} layers={f.layers} />
+              <Card feature={f} />
             </motion.div>
           ))}
         </div>

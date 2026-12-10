@@ -12,19 +12,19 @@ const STATS = [
     label: "Users",
     value: 100,
     suffix: "+",
-    note: "product managers on Upivot",
+    note: "PMs use what I built",
+  },
+  {
+    label: "Interviews",
+    value: 3000,
+    suffix: "+",
+    note: "MAANG interviews train the AI",
   },
   {
     label: "Revenue",
     value: 12,
     suffix: "%",
-    note: "growth last year",
-  },
-  {
-    label: "Placements",
-    value: 37,
-    suffix: "%",
-    note: "of students now work as PMs",
+    note: "revenue growth last year",
   },
 ];
 
@@ -44,7 +44,7 @@ function Count({ to, run }: { to: number; run: boolean }) {
     });
     return () => controls.stop();
   }, [run, to, reduce]);
-  return <>{value}</>;
+  return <>{value.toLocaleString("en-US")}</>;
 }
 
 export function Stats() {
@@ -54,7 +54,7 @@ export function Stats() {
     <section
       aria-label="Results"
       data-nav-tone="light"
-      className="relative z-10 bg-white pt-[clamp(72px,10svh,120px)] pb-[clamp(96px,14svh,160px)] text-black"
+      className="relative z-10 bg-white pt-[clamp(72px,10svh,120px)] pb-[clamp(72px,10svh,120px)] text-black"
     >
       {/* On the hero's edges: the same column and 16px inner margin. */}
       <div className="pg-grid mx-auto px-4">
@@ -73,12 +73,12 @@ export function Stats() {
               <dt className="text-[12px] leading-[18px] text-black/50">
                 {s.label}
               </dt>
-              <dd className="mt-6 text-[clamp(64px,9vw,88px)] leading-[0.95] tracking-[-0.04em] tabular-nums md:mt-8">
+              <dd className="mt-4 text-[clamp(40px,5vw,56px)] leading-none tracking-[-0.03em] tabular-nums">
                 <Count to={s.value} run={inView} />
                 {s.suffix}
               </dd>
               <dd className="mt-4">
-                <span className="inline-block rounded-full border border-black/25 px-2.5 text-[12px] leading-[22px] text-black/60">
+                <span className="inline-block rounded-full whitespace-nowrap border border-black/25 px-2.5 text-[12px] leading-[22px] text-black/60">
                   {s.note}
                 </span>
               </dd>
