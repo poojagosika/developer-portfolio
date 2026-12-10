@@ -7,6 +7,7 @@ import { Logos } from "@/components/home/Logos";
 import { Band } from "@/components/home/Band";
 import { Features } from "@/components/home/Features";
 import { Projects } from "@/components/home/Projects";
+import { Stats } from "@/components/home/Stats";
 import { SmoothScroll } from "@/components/home/SmoothScroll";
 import { SITE } from "@/lib/seo";
 import { switzer } from "./fonts";
@@ -72,6 +73,7 @@ export default function HomePage() {
           <Projects />
           <Band />
           <Features />
+          <Stats />
           <Band flip />
         </main>
       </div>

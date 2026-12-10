@@ -6,7 +6,7 @@ import localFont from "next/font/local";
 export const switzer = localFont({
   src: [
     { path: "./Switzer-400.woff2", weight: "400", style: "normal" },
-    { path: "./Switzer-700.woff2", weight: "700", style: "normal" },
+    { path: "./Switzer-500.woff2", weight: "500", style: "normal" },
   ],
   variable: "--font-switzer",
   display: "swap",

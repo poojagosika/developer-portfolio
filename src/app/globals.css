@@ -914,3 +914,44 @@ html[data-intro="done"] .pg-reveal {
     animation: none;
   }
 }
+
+/* Where a frame runs off a feature card, its edge is blurred and fades into
+   the card. */
+.pg-edge {
+  position: absolute;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.pg-edge-t,
+.pg-edge-b {
+  left: 0;
+  right: 0;
+  height: 32px;
+}
+.pg-edge-l,
+.pg-edge-r {
+  top: 0;
+  bottom: 0;
+  width: 32px;
+}
+.pg-edge-t {
+  top: 0;
+  background: linear-gradient(to bottom, #f4f4f4, transparent);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
+.pg-edge-b {
+  bottom: 0;
+  background: linear-gradient(to top, #f4f4f4, transparent);
+  mask-image: linear-gradient(to top, #000 30%, transparent);
+}
+.pg-edge-l {
+  left: 0;
+  background: linear-gradient(to right, #f4f4f4, transparent);
+  mask-image: linear-gradient(to right, #000 30%, transparent);
+}
+.pg-edge-r {
+  right: 0;
+  background: linear-gradient(to left, #f4f4f4, transparent);
+  mask-image: linear-gradient(to left, #000 30%, transparent);
+}
