@@ -264,7 +264,7 @@ export function Features() {
           transition={{ duration: 0.9, ease }}
           className="text-center text-[24px] leading-[30px] font-bold tracking-[-0.02em] md:text-[28px] md:leading-[34px]"
         >
-          Shipped features
+          What I Shipped
         </motion.h2>
 
         {/* The features as a bento. */}
