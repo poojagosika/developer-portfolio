@@ -21,10 +21,10 @@ const STATS = [
     note: "MAANG interviews train the AI",
   },
   {
-    label: "Revenue",
-    value: 12,
+    label: "Placements",
+    value: 37,
     suffix: "%",
-    note: "revenue growth last year",
+    note: "of students now work as PMs",
   },
 ];
 

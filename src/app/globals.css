@@ -956,26 +956,8 @@ html[data-intro="done"] .pg-reveal {
   mask-image: linear-gradient(to left, #000 30%, transparent);
 }
 
-/* The "what I work on" squares (components/home/Focus.tsx): a fine grain
-   over the colour, and slow line drawings. */
-.pg-grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.22;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.pg-focus-spin {
-  transform-origin: 60px 60px;
-  animation: pg-focus-spin 14s linear infinite;
-}
-@keyframes pg-focus-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
+/* The "what I work on" drawings (components/home/Focus.tsx): a part that
+   lifts and settles, a blinking light, and a dashed line that flows. */
 .pg-focus-bob {
   animation: pg-focus-bob 3.2s ease-in-out infinite;
 }
@@ -988,23 +970,42 @@ html[data-intro="done"] .pg-reveal {
     transform: translateY(-6px);
   }
 }
-.pg-focus-turn {
-  transform-origin: 60px 60px;
-  animation: pg-focus-turn 6s ease-in-out infinite;
+.pg-focus-blink {
+  animation: pg-focus-blink 1.6s steps(2, jump-none) infinite;
 }
-@keyframes pg-focus-turn {
+@keyframes pg-focus-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+.pg-focus-flow {
+  animation: pg-focus-flow 1.2s linear infinite;
+}
+@keyframes pg-focus-flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+/* The tools section (components/home/Tools.tsx): each tool tile floats
+   gently, out of step with its neighbours. */
+.pg-tool {
+  animation: pg-tool 5s ease-in-out infinite;
+}
+@keyframes pg-tool {
   0%,
   100% {
-    transform: scaleX(1);
+    translate: 0 0;
   }
   50% {
-    transform: scaleX(0.08);
+    translate: 0 -6px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pg-focus-spin,
   .pg-focus-bob,
-  .pg-focus-turn {
+  .pg-focus-blink,
+  .pg-focus-flow,
+  .pg-tool {
     animation: none;
   }
 }

@@ -4,87 +4,235 @@ import { motion } from "motion/react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-// What she works on: three areas, each a square of warm colour with a line
-// drawing that moves slowly, the tools underneath on the left and the name
-// of the area on the right.
+// What she works on: three areas, each with a numbered square holding an
+// isometric line drawing, then the name of the area and one line on it.
 const AREAS = [
   {
-    title: "Backend",
-    tags: ["Node.js", "APIs", "Payments", "Real-time"],
-    bg: "linear-gradient(160deg, #2b2b2b 0%, #141414 55%, #050505 100%)",
-    icon: "backend",
+    title: "Backend Systems",
+    body: "APIs for payments, video and chat.",
+    scene: "backend",
   },
   {
-    title: "AI features",
-    tags: ["LLM outputs", "Speech-to-text", "LangChain"],
-    bg: "linear-gradient(160deg, #d2620e 0%, #933c08 50%, #2f1103 100%)",
-    icon: "ai",
+    title: "AI Integrations",
+    body: "LLM scoring and live speech-to-text.",
+    scene: "ai",
   },
   {
-    title: "Cloud and DevOps",
-    tags: ["AWS", "CI/CD", "Docker"],
-    bg: "linear-gradient(160deg, #f8b24b 0%, #d2620e 55%, #5c2105 100%)",
-    icon: "cloud",
+    title: "Cloud & DevOps",
+    body: "AWS hosting with Docker and CI/CD.",
+    scene: "cloud",
   },
 ] as const;
 
-function Icon({ kind }: { kind: (typeof AREAS)[number]["icon"] }) {
-  const line = {
-    fill: "none",
-    stroke: "#fff",
-    strokeWidth: 1.2,
-    vectorEffect: "non-scaling-stroke" as const,
-  };
-  if (kind === "backend")
-    // A stack of data: three discs, the middle one rising and settling.
-    return (
-      <svg viewBox="0 0 120 120" className="size-[44%]" aria-hidden="true">
-        <ellipse cx="60" cy="38" rx="34" ry="11" {...line} />
-        <ellipse
-          cx="60"
-          cy="60"
-          rx="34"
-          ry="11"
-          {...line}
-          className="pg-focus-bob"
-        />
-        <ellipse cx="60" cy="82" rx="34" ry="11" {...line} />
-        <circle cx="60" cy="60" r="1.8" fill="#fff" className="pg-focus-bob" />
-      </svg>
-    );
-  if (kind === "ai")
-    // A ring orbiting a sphere, turning slowly.
-    return (
-      <svg viewBox="0 0 120 120" className="size-[44%]" aria-hidden="true">
-        <circle cx="60" cy="60" r="30" {...line} />
-        <g className="pg-focus-spin">
-          <ellipse
-            cx="60"
-            cy="60"
-            rx="50"
-            ry="14"
-            transform="rotate(-18 60 60)"
-            {...line}
-          />
-        </g>
-        <circle cx="60" cy="60" r="1.8" fill="#fff" />
-      </svg>
-    );
-  // A globe: its meridian narrows and widens as if it were turning.
+type Scene = (typeof AREAS)[number]["scene"];
+
+// Isometric drawing: a point in space (x to the lower right, y to the lower
+// left, z up) to a point in the 240×240 square.
+const CX = 120;
+const CY = 136;
+const pt = (x: number, y: number, z: number) =>
+  `${(CX + (x - y) * 0.866).toFixed(1)},${(CY + (x + y) * 0.5 - z).toFixed(1)}`;
+
+const INK = "#111";
+const stroke = {
+  stroke: INK,
+  strokeWidth: 1.3,
+  strokeLinejoin: "round" as const,
+  strokeLinecap: "round" as const,
+};
+
+// A box with its three visible faces: top, left and right.
+function Box({
+  x,
+  y,
+  z,
+  w,
+  d,
+  h,
+  top = "#fff",
+  left = "#fff",
+  right = "#ececec",
+}: {
+  x: number;
+  y: number;
+  z: number;
+  w: number;
+  d: number;
+  h: number;
+  top?: string;
+  left?: string;
+  right?: string;
+}) {
   return (
-    <svg viewBox="0 0 120 120" className="size-[44%]" aria-hidden="true">
-      <circle cx="60" cy="60" r="34" {...line} />
-      <ellipse cx="60" cy="60" rx="34" ry="8" {...line} />
-      <ellipse
-        cx="60"
-        cy="60"
-        rx="34"
-        ry="34"
-        {...line}
-        className="pg-focus-turn"
+    <g {...stroke}>
+      <polygon
+        fill={left}
+        points={[
+          pt(x, y + d, z),
+          pt(x + w, y + d, z),
+          pt(x + w, y + d, z + h),
+          pt(x, y + d, z + h),
+        ].join(" ")}
       />
-      <circle cx="60" cy="60" r="1.8" fill="#fff" />
-    </svg>
+      <polygon
+        fill={right}
+        points={[
+          pt(x + w, y, z),
+          pt(x + w, y + d, z),
+          pt(x + w, y + d, z + h),
+          pt(x + w, y, z + h),
+        ].join(" ")}
+      />
+      <polygon
+        fill={top}
+        points={[
+          pt(x, y, z + h),
+          pt(x + w, y, z + h),
+          pt(x + w, y + d, z + h),
+          pt(x, y + d, z + h),
+        ].join(" ")}
+      />
+    </g>
+  );
+}
+
+// A small dot on the left face of a box, at a point along its width.
+function Light({
+  x,
+  y,
+  z,
+  className,
+  fill = INK,
+}: {
+  x: number;
+  y: number;
+  z: number;
+  className?: string;
+  fill?: string;
+}) {
+  const [cx, cy] = pt(x, y, z).split(",").map(Number);
+  return (
+    <ellipse
+      cx={cx}
+      cy={cy}
+      rx={2.6}
+      ry={2.2}
+      fill={fill}
+      className={className}
+    />
+  );
+}
+
+// The backdrop: a soft pale band crossing the square, stitched along both
+// edges, and a base plate the drawing stands on.
+function Stage() {
+  const u = [0.866, 0.5];
+  const n = [-0.5, 0.866];
+  const at = (a: number, b: number) =>
+    `${(CX + 6 + u[0] * a + n[0] * b).toFixed(1)},${(CY + 4 + u[1] * a + n[1] * b).toFixed(1)}`;
+  return (
+    <>
+      <polygon
+        fill="#fff"
+        fillOpacity={0.7}
+        points={[at(-260, -52), at(260, -52), at(260, 52), at(-260, 52)].join(
+          " ",
+        )}
+      />
+      <polyline
+        fill="none"
+        stroke="#b9b9b9"
+        strokeWidth={1}
+        strokeDasharray="4 4"
+        points={[at(-260, -42), at(260, -42)].join(" ")}
+      />
+      <polyline
+        fill="none"
+        stroke="#b9b9b9"
+        strokeWidth={1}
+        strokeDasharray="4 4"
+        points={[at(-260, 42), at(260, 42)].join(" ")}
+      />
+      <Box x={-62} y={-62} z={0} w={124} d={124} h={10} right="#e4e4e4" />
+    </>
+  );
+}
+
+function Drawing({ scene }: { scene: Scene }) {
+  if (scene === "backend")
+    // A server rack: three slabs with lights, the top one lifting and
+    // settling, and one light blinking.
+    return (
+      <>
+        <Stage />
+        <Box x={-38} y={-38} z={10} w={76} d={76} h={20} />
+        <Box x={-38} y={-38} z={36} w={76} d={76} h={20} left={INK} />
+        <Light x={-24} y={38} z={46} fill="#fff" />
+        <Light x={-12} y={38} z={46} fill="#fff" className="pg-focus-blink" />
+        <Light x={-24} y={38} z={20} />
+        <Light x={-12} y={38} z={20} />
+        <g className="pg-focus-bob">
+          <Box x={-38} y={-38} z={62} w={76} d={76} h={20} />
+          <Light x={-24} y={38} z={72} />
+          <Light x={-12} y={38} z={72} />
+        </g>
+      </>
+    );
+  if (scene === "ai") {
+    // A chip with pins on every side, its core dark, and a cube floating
+    // above it.
+    const pins = [-24, -8, 8, 24];
+    return (
+      <>
+        <Stage />
+        {pins.map((p) => (
+          <Box key={`b${p}`} x={p - 3} y={-46} z={10} w={6} d={12} h={4} />
+        ))}
+        {pins.map((p) => (
+          <Box key={`l${p}`} x={-46} y={p - 3} z={10} w={12} d={6} h={4} />
+        ))}
+        <Box x={-36} y={-36} z={10} w={72} d={72} h={10} />
+        {pins.map((p) => (
+          <Box key={`r${p}`} x={36} y={p - 3} z={10} w={12} d={6} h={4} />
+        ))}
+        {pins.map((p) => (
+          <Box key={`f${p}`} x={p - 3} y={36} z={10} w={6} d={12} h={4} />
+        ))}
+        <Box x={-20} y={-20} z={20} w={40} d={40} h={6} top={INK} />
+        <g className="pg-focus-bob">
+          <Box x={-11} y={-11} z={52} w={22} d={22} h={22} right={INK} />
+        </g>
+      </>
+    );
+  }
+  // Two containers on the plate, a third stacked on them, and a cloud above
+  // with a dashed line running down to them.
+  const [cx, cy] = pt(0, 0, 104).split(",").map(Number);
+  return (
+    <>
+      <Stage />
+      <Box x={-44} y={-4} z={10} w={40} d={40} h={28} left={INK} />
+      <Box x={4} y={-44} z={10} w={40} d={40} h={28} />
+      <Box x={4} y={4} z={10} w={40} d={40} h={28} />
+      <Box x={-20} y={-20} z={38} w={40} d={40} h={24} left={INK} />
+      <line
+        x1={cx}
+        y1={cy + 16}
+        x2={cx}
+        y2={Number(pt(0, 0, 62).split(",")[1]) - 22}
+        stroke={INK}
+        strokeWidth={1.3}
+        strokeDasharray="3 4"
+        className="pg-focus-flow"
+      />
+      <g className="pg-focus-bob">
+        <path
+          {...stroke}
+          fill="#fff"
+          d={`M${cx - 30},${cy + 12} a12,12 0 0 1 2,-23 a16,16 0 0 1 30,-6 a13,13 0 0 1 24,10 a10,10 0 0 1 4,19 z`}
+        />
+      </g>
+    </>
   );
 }
 
@@ -119,7 +267,7 @@ export function Focus() {
           </a>
         </div>
 
-        <ul className="mt-10 grid gap-x-4 gap-y-10 md:grid-cols-3">
+        <ol className="mt-10 grid gap-x-4 gap-y-10 md:grid-cols-3">
           {AREAS.map((a, i) => (
             <motion.li
               key={a.title}
@@ -128,33 +276,30 @@ export function Focus() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.9, ease, delay: i * 0.1 }}
             >
-              <div
-                className="pg-grain relative flex aspect-square items-center justify-center overflow-hidden"
-                style={{ background: a.bg }}
-              >
-                <span className="absolute top-3 left-3 text-[12px] leading-[18px] text-white/70 tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <Icon kind={a.icon} />
+              <span className="block text-[12px] leading-[18px] text-black/50">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="mt-2 aspect-square overflow-hidden bg-[linear-gradient(160deg,#f6f6f6,#e9e9e9)]">
+                <svg
+                  viewBox="0 0 240 240"
+                  className="block size-full"
+                  role="img"
+                  aria-label={`Line drawing for ${a.title}`}
+                >
+                  <g transform="translate(120 128) scale(0.8) translate(-120 -120)">
+                    <Drawing scene={a.scene} />
+                  </g>
+                </svg>
               </div>
-              <div className="mt-3 flex items-start justify-between gap-4">
-                <ul className="flex flex-wrap gap-1" aria-label="Tools">
-                  {a.tags.map((t) => (
-                    <li
-                      key={t}
-                      className="rounded-full border border-black/25 px-2 text-[12px] leading-[20px] text-black/60"
-                    >
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <h3 className="shrink-0 text-right text-[16px] leading-[22px] tracking-[-0.01em]">
-                  {a.title}
-                </h3>
-              </div>
+              <h3 className="mt-3 text-[16px] leading-[22px] tracking-[-0.01em]">
+                {a.title}
+              </h3>
+              <p className="mt-1 text-[12px] leading-[18px] text-black/55">
+                {a.body}
+              </p>
             </motion.li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );

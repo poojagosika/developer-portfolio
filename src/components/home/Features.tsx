@@ -32,8 +32,11 @@ type Layer = {
   solo?: boolean;
   // Corner radius of a solo region, in the frame's pixels.
   radius?: number;
-  // Scroll down the whole frame and back, for full landing pages.
+  // Scroll down the whole frame and back, for full landing pages. The page
+  // runs off the card's right edge and floats with a soft shadow.
   pan?: boolean;
+  // Size the region by the card's width alone, so it runs off the bottom.
+  fitWidth?: boolean;
 };
 
 type Place = {
@@ -64,6 +67,7 @@ function Frame({
     solo,
     radius = 24,
     pan,
+    fitWidth,
   } = layer;
   const box = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -77,8 +81,10 @@ function Frame({
       const H = el.clientHeight;
       const [, , rw, rh] = region;
       const s = pan
-        ? (W - inset * 2) / rw
-        : Math.min((W * fill) / rw, ((H - inset * 2) * fill) / rh);
+        ? (W - inset) / rw
+        : fitWidth
+          ? ((W - inset * 2) * fill) / rw
+          : Math.min((W * fill) / rw, ((H - inset * 2) * fill) / rh);
       const left =
         anchor[1] === "l"
           ? inset
@@ -102,7 +108,7 @@ function Frame({
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [region, anchor, fill, inset, pan, width, height]);
+  }, [region, anchor, fill, inset, pan, fitWidth, width, height]);
 
   const [rx, ry, rw, rh] = region;
   const panStyle: CSSProperties | undefined =
@@ -150,9 +156,11 @@ function Frame({
         height={height}
         loading="lazy"
         decoding="async"
-        className={`block h-auto max-w-none ${pan ? "pg-pan" : ""} ${
-          solo ? "absolute" : "w-full"
-        }`}
+        className={`block h-auto max-w-none ${
+          pan
+            ? "pg-pan rounded-xl shadow-[0_18px_50px_rgba(0,0,0,0.14)] ring-1 ring-black/5"
+            : ""
+        } ${solo ? "absolute" : "w-full"}`}
         style={
           solo && place
             ? {
@@ -205,14 +213,14 @@ type Feature = {
 
 const OTP = "/features/whatsapp-otp.webp";
 
-// A bento on a twelve-column grid, five rows of 300px: the two landing
-// pages stand tall in a third of the width, one on each side, and the
-// features fill in around them.
+// A bento on a twelve-column grid, five rows of 300px. The rows swap
+// between a wide and a narrow card, so the two landing pages sit in wide
+// cards on opposite sides, and end on two halves.
 const FEATURES: Feature[] = [
   {
     title: "SEO-Ready Landing Page",
     body: "Upivot's public site, built to load fast and rank in search.",
-    span: "md:col-span-4 md:row-span-2 max-md:h-[560px]",
+    span: "md:col-span-7",
     layers: [
       {
         src: "/features/upivot-landing.webp",
@@ -226,41 +234,9 @@ const FEATURES: Feature[] = [
     ],
   },
   {
-    title: "HLS Video Streaming",
-    body: "Uploads and Loom videos stream in the platform with transcripts and chapters.",
-    span: "md:col-span-8",
-    layers: [
-      {
-        src: "/features/video-streaming.webp",
-        alt: "A lecture recording page in Upivot: the video player and the lesson's downloadable resources",
-        width: 1440,
-        height: 1024,
-        region: [600, 170, 820, 450],
-        anchor: "cr",
-        fill: 0.95,
-      },
-    ],
-  },
-  {
-    title: "WhatsApp OTP Login",
-    body: "Students sign in with a one-time code sent to WhatsApp.",
-    span: "md:col-span-4",
-    layers: [
-      {
-        src: OTP,
-        alt: "The Upivot sign-in card: continue with Google, or enter a phone number for a WhatsApp code",
-        width: 2000,
-        height: 1422,
-        region: [750, 418, 500, 585],
-        anchor: "cc",
-        fill: 0.92,
-      },
-    ],
-  },
-  {
     title: "Installment Reminders",
-    body: "Scheduled jobs remind students before each payment is due.",
-    span: "md:col-span-4",
+    body: "Auto reminders before each payment is due.",
+    span: "md:col-span-5",
     layers: [
       {
         src: "/features/payment-reminder.webp",
@@ -275,25 +251,41 @@ const FEATURES: Feature[] = [
     ],
   },
   {
-    title: "WhatsApp Webhook Sync",
-    body: "Loop Chat messages reach the mentor on WhatsApp, and replies come back to the chat.",
-    span: "md:col-span-8",
+    title: "WhatsApp OTP Login",
+    body: "One-time sign-in codes sent over WhatsApp.",
+    span: "md:col-span-5",
     layers: [
       {
-        src: "/features/loop-chat.webp",
-        alt: "Loop Chat: a class group chat with a reminder, a student's question and replies",
+        src: OTP,
+        alt: "The Upivot sign-in card: continue with Google, or enter a phone number for a WhatsApp code",
         width: 2000,
         height: 1422,
-        region: [1030, 690, 840, 590],
+        region: [750, 418, 500, 585],
         anchor: "cc",
+        fill: 0.92,
+      },
+    ],
+  },
+  {
+    title: "HLS Video Streaming",
+    body: "Uploads and Loom videos stream with transcripts and chapters.",
+    span: "md:col-span-7",
+    layers: [
+      {
+        src: "/features/video-streaming.webp",
+        alt: "A lecture recording page in Upivot: the video player and the lesson's downloadable resources",
+        width: 1440,
+        height: 1024,
+        region: [600, 170, 820, 450],
+        anchor: "cr",
         fill: 0.95,
       },
     ],
   },
   {
     title: "No-Signup AI Funnel",
-    body: "Visitors check their resume against a job description before they sign up.",
-    span: "md:col-span-4 md:row-span-2 max-md:h-[560px]",
+    body: "Visitors test their resume against a job before signing up.",
+    span: "md:col-span-7",
     layers: [
       {
         src: "/features/ipu-landing.webp",
@@ -307,36 +299,53 @@ const FEATURES: Feature[] = [
     ],
   },
   {
-    title: "Calendar + Zoom Sync",
-    body: "Each booked call lands in Google Calendar with a Zoom link.",
-    span: "md:col-span-4",
-    layers: [
-      {
-        src: "/features/calendar-booking.webp",
-        alt: "A June 2026 calendar with the 20th picked for a session",
-        width: 1911,
-        height: 2000,
-        region: [236, 116, 482, 410],
-        anchor: "cc",
-        solo: true,
-        radius: 22,
-      },
-    ],
-  },
-  {
-    title: "Razorpay Checkout",
-    body: "Students pick a plan and pay in one step.",
-    span: "md:col-span-4",
+    title: "Tiered Subscription Plans",
+    body: "Three plans, each with its own features.",
+    span: "md:col-span-5",
     layers: [
       {
         src: "/features/ipu-pricing-mobile.webp",
         alt: "InterviewPrepUp plans on a phone: Starter ₹499, Monthly ₹999 and Annual ₹7,999, with what each includes",
         width: 408,
         height: 2000,
-        region: [24, 262, 360, 548],
+        region: [24, 262, 360, 560],
+        anchor: "tc",
+        fitWidth: true,
+        fill: 1,
+      },
+    ],
+  },
+  {
+    title: "Calendar + Zoom Sync",
+    body: "Bookings sync to Google Calendar with Zoom.",
+    span: "md:col-span-5",
+    layers: [
+      {
+        src: "/features/calendar-booking.webp",
+        alt: "A June 2026 calendar with the 20th picked for a session",
+        width: 1911,
+        height: 2000,
+        region: [248, 124, 460, 420],
         anchor: "cc",
         solo: true,
-        radius: 20,
+        fill: 1,
+        radius: 16,
+      },
+    ],
+  },
+  {
+    title: "WhatsApp Webhook Sync",
+    body: "Messages reach the mentor on WhatsApp, and replies sync back.",
+    span: "md:col-span-7",
+    layers: [
+      {
+        src: "/features/loop-chat.webp",
+        alt: "Loop Chat: a class group chat with a reminder, a student's question and replies",
+        width: 2000,
+        height: 1422,
+        region: [1030, 690, 840, 590],
+        anchor: "cc",
+        fill: 0.95,
       },
     ],
   },
@@ -369,18 +378,17 @@ const FEATURES: Feature[] = [
   },
   {
     title: "Role-Based Access",
-    body: "Admins turn platform access on or off for each employee.",
+    body: "Admins set what each employee can view, edit or approve.",
     span: "md:col-span-6",
     layers: [
       {
         src: "/features/access-permissions.webp",
-        alt: "An employee's profile with platform access set to Yes and status Active",
+        alt: "The Access tab of an employee's profile: each feature set to None, View, Edit or Approve, for all records or their own",
         width: 2000,
         height: 1914,
-        region: [467, 235, 499, 459],
-        anchor: "cc",
-        solo: true,
-        radius: 32,
+        region: [468, 712, 1010, 540],
+        anchor: "tl",
+        fill: 1.12,
       },
     ],
   },
@@ -411,7 +419,7 @@ export function Features() {
               key={f.title}
               {...rise}
               transition={{ duration: 0.9, ease, delay: (i % 3) * 0.06 }}
-              className={`${f.span} ${f.span.includes("max-md:h-") ? "" : "max-md:h-[340px]"}`}
+              className={`${f.span} max-md:h-[340px]`}
             >
               <Card feature={f} />
             </motion.div>

@@ -9,6 +9,7 @@ import { Features } from "@/components/home/Features";
 import { Focus } from "@/components/home/Focus";
 import { Projects } from "@/components/home/Projects";
 import { Stats } from "@/components/home/Stats";
+import { Tools } from "@/components/home/Tools";
 import { SmoothScroll } from "@/components/home/SmoothScroll";
 import { SITE } from "@/lib/seo";
 import { switzer } from "./fonts";
@@ -76,7 +77,7 @@ export default function HomePage() {
           <Features />
           <Stats />
           <Focus />
-          <Band flip />
+          <Tools />
         </main>
       </div>
     </MotionProvider>
