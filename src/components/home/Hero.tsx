@@ -37,8 +37,8 @@ export function Hero() {
             </a>
             , building directly with its ex-Amazon founder.{" "}
             <span className="text-white/45">
-              I own the backend behind 2 live products that 100+ PMs use and
-              helped grow revenue 12% last year.
+              I maintain the backend behind 2 live products that 100+ PMs use
+              and helped grow revenue 12% last year.
             </span>
           </p>
           <div className="mt-8">

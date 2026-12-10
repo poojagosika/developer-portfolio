@@ -106,38 +106,19 @@ type Feature = {
   frames: FrameProps[];
 };
 
-// Two cards a row: three quarters and a quarter, then two halves.
+// Two cards a row on a four-column grid: halves, then three quarters and a
+// quarter, alternating sides.
 const FEATURES: Feature[] = [
   {
-    title: "Tiered plans with Razorpay checkout",
-    meta: "InterviewPrepUp · Pricing",
-    span: "md:col-span-3",
+    title: "HLS streaming, transcripts, smart chapters",
+    meta: "Upivot · Video streaming",
+    span: "md:col-span-2",
     frames: [
       {
-        src: "/features/ipu-pricing-desktop.webp",
-        alt: "InterviewPrepUp pricing on desktop: Starter ₹499, Monthly ₹999 and Annual ₹7,999 plans, with what each includes",
+        src: "/features/video-streaming.webp",
+        alt: "A lecture recording page: the video player, a summary and downloadable resources",
         width: 1440,
-        height: 1411,
-      },
-      {
-        src: "/features/ipu-pricing-mobile.webp",
-        alt: "The same pricing page on a phone",
-        width: 375,
-        height: 1837,
-        className: "w-[24%] shrink-0",
-      },
-    ],
-  },
-  {
-    title: "Automated installment reminders",
-    meta: "Upivot · Payment reminder",
-    span: "md:col-span-1",
-    frames: [
-      {
-        src: "/features/payment-reminder.webp",
-        alt: "The student dashboard with a payment reminder: ₹24,000 due on June 19, 2026, with a Pay Now button",
-        width: 1440,
-        height: 1928,
+        height: 1024,
       },
     ],
   },
@@ -155,6 +136,52 @@ const FEATURES: Feature[] = [
     ],
   },
   {
+    title: "Responsive, SEO-ready landing page",
+    meta: "Upivot · Landing page",
+    span: "md:col-span-3",
+    frames: [
+      {
+        src: "/features/upivot-landing.webp",
+        alt: "The Upivot landing page, from the hero through the curriculum, comparison table and newsletter sign-up",
+        width: 763,
+        height: 2000,
+      },
+    ],
+  },
+  {
+    title: "Automated installment reminders",
+    meta: "Upivot · Payment reminder",
+    span: "md:col-span-1",
+    frames: [
+      {
+        src: "/features/payment-reminder.webp",
+        alt: "The student dashboard with a payment reminder: ₹24,000 due on June 19, 2026, with a Pay Now button",
+        width: 1440,
+        height: 1928,
+      },
+    ],
+  },
+  {
+    title: "Tiered plans with Razorpay checkout",
+    meta: "InterviewPrepUp · Pricing",
+    span: "md:col-span-2",
+    frames: [
+      {
+        src: "/features/ipu-pricing-desktop.webp",
+        alt: "InterviewPrepUp pricing on desktop: Starter ₹499, Monthly ₹999 and Annual ₹7,999 plans, with what each includes",
+        width: 1440,
+        height: 1411,
+      },
+      {
+        src: "/features/ipu-pricing-mobile.webp",
+        alt: "The same pricing page on a phone",
+        width: 375,
+        height: 1837,
+        className: "w-[24%] shrink-0",
+      },
+    ],
+  },
+  {
     title: "Google Calendar and Zoom sync",
     meta: "Upivot · Call booking",
     span: "md:col-span-2",
@@ -168,41 +195,28 @@ const FEATURES: Feature[] = [
     ],
   },
   {
-    title: "HLS streaming, transcripts, smart chapters",
-    meta: "Upivot · Video streaming",
-    span: "md:col-span-3",
-    frames: [
-      {
-        src: "/features/video-streaming.webp",
-        alt: "A lecture recording page: the video player, a summary and downloadable resources",
-        width: 1440,
-        height: 1024,
-      },
-    ],
-  },
-  {
-    title: "Role-based access control",
-    meta: "Upivot · Access permissions",
-    span: "md:col-span-1",
-    frames: [
-      {
-        src: "/features/access-permissions.webp",
-        alt: "Access settings for an employee: each feature set to None, View, Edit or Approve",
-        width: 1440,
-        height: 1378,
-      },
-    ],
-  },
-  {
     title: "Razorpay and Easebuzz gateways",
     meta: "Upivot · Payments",
-    span: "md:col-span-2",
+    span: "md:col-span-1",
     frames: [
       {
         src: "/features/payments.webp",
         alt: "The payments page: totals for the month, pending and overdue, and a table of Razorpay payments with their status",
         width: 1440,
         height: 1024,
+      },
+    ],
+  },
+  {
+    title: "No-signup AI interview funnel",
+    meta: "InterviewPrepUp · Landing page",
+    span: "md:col-span-3",
+    frames: [
+      {
+        src: "/features/ipu-landing.webp",
+        alt: "The InterviewPrepUp landing page, from the hero and resume check through the comparison table, pricing and FAQ",
+        width: 510,
+        height: 2000,
       },
     ],
   },
@@ -216,6 +230,19 @@ const FEATURES: Feature[] = [
         alt: "Loop Chat: a class group chat with messages, reactions and replies",
         width: 1440,
         height: 1024,
+      },
+    ],
+  },
+  {
+    title: "Role-based access control",
+    meta: "Upivot · Access permissions",
+    span: "md:col-span-2",
+    frames: [
+      {
+        src: "/features/access-permissions.webp",
+        alt: "Access settings for an employee: each feature set to None, View, Edit or Approve",
+        width: 1440,
+        height: 1378,
       },
     ],
   },
@@ -235,44 +262,13 @@ export function Features() {
           id="features-title"
           {...rise}
           transition={{ duration: 0.9, ease }}
-          className="text-center text-[18px] leading-[24px] tracking-[-0.01em]"
+          className="text-center text-[24px] leading-[30px] font-bold tracking-[-0.02em] md:text-[28px] md:leading-[34px]"
         >
-          Features I built
+          Shipped features
         </motion.h2>
 
-        {/* The two landing pages, full width, each scrolling through the
-            whole page. */}
-        <div className="mt-14 grid gap-4 md:mt-20 [&>*]:h-[440px] md:[&>*]:h-[520px]">
-          <motion.div {...rise} transition={{ duration: 0.9, ease }}>
-            <Card
-              title="Responsive, SEO-ready landing page"
-              meta="Upivot · Landing page"
-            >
-              <Frame
-                src="/features/upivot-landing.webp"
-                alt="The Upivot landing page, from the hero through the curriculum, comparison table and newsletter sign-up"
-                width={763}
-                height={2000}
-              />
-            </Card>
-          </motion.div>
-          <motion.div {...rise} transition={{ duration: 0.9, ease }}>
-            <Card
-              title="No-signup AI interview funnel"
-              meta="InterviewPrepUp · Landing page"
-            >
-              <Frame
-                src="/features/ipu-landing.webp"
-                alt="The InterviewPrepUp landing page, from the hero and resume check through the comparison table, pricing and FAQ"
-                width={510}
-                height={2000}
-              />
-            </Card>
-          </motion.div>
-        </div>
-
         {/* The features as a bento. */}
-        <div className="mt-4 grid gap-4 md:grid-cols-4 [&>*]:h-[380px] md:[&>*]:h-[400px]">
+        <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-4 [&>*]:h-[380px] md:[&>*]:h-[400px]">
           {FEATURES.map((f, i) => (
             <motion.div
               key={f.title}

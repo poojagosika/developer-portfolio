@@ -52,8 +52,7 @@ function Word({ link }: { link: Link }) {
 // The nav: the PG mark and "about" on the left, her component library and
 // resume in the middle, the visitor's local time on the right, in small lowercase. It
 // is see-through at the top of the page; once you scroll it gets a blurred
-// bar, dark over dark sections and light over light ones, so its words never
-// run into the content under it. It slides away while you scroll down and comes back as soon as
+// bar with a faint white tint, and its words turn black over light sections. It slides away while you scroll down and comes back as soon as
 // you scroll up. Hovering a word rings it with a scribbled oval and dims the
 // others. On small screens the words fold into a menu.
 export function Nav({
@@ -106,7 +105,7 @@ export function Nav({
         data-tone={tone}
         className="pg-nav fixed inset-x-0 top-0 z-40"
       >
-        <div className="pg-nav-bar pg-grid mx-auto grid h-14 grid-cols-[1fr_auto_1fr] items-center text-xs leading-none md:h-[72px]">
+        <div className="pg-nav-bar mx-auto grid h-14 max-w-[1448px] grid-cols-[1fr_auto_1fr] items-center text-xs leading-none md:h-[72px]">
           <ul className="flex items-center gap-8">
             <li>
               <a
