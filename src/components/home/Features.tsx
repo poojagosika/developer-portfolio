@@ -451,7 +451,7 @@ export function Features({ part }: { part: "first" | "rest" }) {
       <section
         aria-label="What I Shipped, continued"
         data-nav-tone="light"
-        className="relative z-10 bg-white pb-12 text-black md:pb-[clamp(96px,14svh,160px)]"
+        className="relative z-10 bg-white pb-20 text-black md:pb-[clamp(96px,14svh,160px)]"
       >
         <div className="pg-grid mx-auto px-4">
           <Grid items={FEATURES.slice(SPLIT)} />

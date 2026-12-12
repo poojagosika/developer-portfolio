@@ -8,8 +8,8 @@ import { person } from "@/data/site";
 export function Hero() {
   return (
     <section className="pg-grid relative z-10 mx-auto pt-[72px] md:pt-[clamp(84px,14svh,180px)]">
-      <div className="grid gap-y-12 md:grid-cols-6 md:gap-x-4">
-        <div className="pg-reveal px-4 md:col-span-3">
+      <div className="grid gap-y-6 md:grid-cols-6 md:gap-x-4 md:gap-y-12">
+        <div className="pg-reveal md:col-span-3 md:px-4">
           <div>
             <h1 className="text-[18px] leading-[24px] tracking-[-0.01em]">
               {person.name}
@@ -21,7 +21,7 @@ export function Hero() {
         </div>
 
         <div
-          className="pg-reveal px-4 md:col-span-3"
+          className="pg-reveal md:col-span-3 md:px-4"
           style={{ animationDelay: "0.12s" }}
         >
           {/* Her positioning, from the summary on her resume. */}
@@ -41,7 +41,7 @@ export function Hero() {
               and helped grow revenue 12% last year.
             </span>
           </p>
-          <div className="mt-8">
+          <div className="mt-6 md:mt-8">
             <CtaButton href={`mailto:${person.email}`}>Get in touch</CtaButton>
             {/* 12px at 60% white on black: a contrast of about 7:1, above
                 the 4.5:1 that small text needs. */}

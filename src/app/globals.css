@@ -747,6 +747,13 @@ html[data-intro="done"] .pg-reveal {
       padding-bottom: 32px;
     }
   }
+  /* Phones: the card's edges line up with the page's 16px margin. */
+  @media (max-width: 767.98px) {
+    .pg-projects {
+      --peek: 8px;
+      --gutter: 8px;
+    }
+  }
   .pg-projects-pin {
     position: sticky;
     top: 0;

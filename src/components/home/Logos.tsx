@@ -80,11 +80,11 @@ export function Logos() {
     >
       <h2
         id="logos-title"
-        className="px-4 text-center text-[12px] leading-[18px] text-white/45"
+        className="text-center text-[12px] md:px-4 leading-[18px] text-white/45"
       >
         Previously at
       </h2>
-      <div className="pg-ticker mx-4 mt-2">
+      <div className="pg-ticker mt-2 md:mx-4">
         <div className="pg-ticker-track">
           <Row />
           <Row hidden />
