@@ -216,7 +216,9 @@ function Card({ feature }: { feature: Feature }) {
         <i aria-hidden className="pg-edge pg-edge-b" />
         <i aria-hidden className="pg-edge pg-edge-l" />
       </div>
-      <div className="p-3 sm:p-4">
+      {/* On phones the words get the same height in every card, room for a
+          two-line title and three lines below, so titles in a row line up. */}
+      <div className="min-h-[118px] shrink-0 p-3 sm:min-h-0 sm:p-4">
         <h3 className="text-[13px] leading-[18px] sm:text-[16px] sm:leading-[22px] font-medium tracking-[-0.01em] text-black">
           {feature.title}
         </h3>
