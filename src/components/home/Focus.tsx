@@ -6,26 +6,27 @@ import { person } from "@/data/site";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 // What she works on: three areas, each with a numbered square holding an
-// isometric drawing in white outline over blurred streaks of colour, then the
+// isometric drawing in white outline over light colour seen through fluted
+// glass, then the
 // name of the area and one line on it.
 const AREAS = [
   {
     title: "Backend Systems",
     body: "Node.js APIs, payments and real-time",
     scene: "backend",
-    bg: "/focus/streak-green.webp",
+    bg: "/focus/glass-green.webp",
   },
   {
     title: "AI Integrations",
     body: "LLM features and speech-to-text",
     scene: "ai",
-    bg: "/focus/streak-blue.webp",
+    bg: "/focus/glass-blue.webp",
   },
   {
     title: "Cloud & DevOps",
     body: "AWS deploys with Docker and CI/CD",
     scene: "cloud",
-    bg: "/focus/streak-red.webp",
+    bg: "/focus/glass-red.webp",
   },
 ] as const;
 
@@ -42,7 +43,7 @@ const INK = "#fff";
 
 const stroke = {
   stroke: INK,
-  strokeWidth: 1.3,
+  strokeWidth: 1.7,
   strokeLinejoin: "round" as const,
   strokeLinecap: "round" as const,
 };
@@ -290,7 +291,7 @@ export function Focus() {
                 />
                 <svg
                   viewBox="0 0 240 240"
-                  className="relative block size-full"
+                  className="relative block size-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]"
                   role="img"
                   aria-label={`Line drawing for ${a.title}`}
                 >

@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { person } from "@/data/site";
+import { Logo } from "@/components/Logo";
+import { contact, person } from "@/data/site";
+import { useClock } from "@/lib/useClock";
+import { Wordmark } from "./Wordmark";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 // How long each link stays highlighted before the next one.
@@ -147,15 +150,91 @@ const ITEMS: Item[] = [
   },
 ];
 
-// The footer, on black: a preview card of one of her links, the copyright
-// and the links under a thin rule. The links take turns: one is boxed with a
-// small rectangle that fills as a timer, and the card above shows where it
-// goes, then the next one takes over. Hovering or focusing a link shows its
-// card and holds it.
+// The email field on the right of the footer: one address and a send
+// button, posted through Web3Forms (the same form service as the contact
+// form on the main page), so the message lands in her inbox.
+function SayHello() {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    // Hidden field that only bots fill in.
+    if (fields.get("company")) return;
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: contact.web3formsKey,
+          subject: "Someone wants to connect",
+          email: fields.get("email"),
+          message: `${fields.get("email")} left their email in the portfolio footer.`,
+        }),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  }
+  return (
+    <form onSubmit={onSubmit} className="mt-6">
+      <label className="flex items-center gap-3 border-b border-white/40 pb-2 focus-within:border-[#ef8a22]">
+        <span className="sr-only">Your email</span>
+        <input
+          type="email"
+          name="email"
+          required
+          autoComplete="email"
+          placeholder="Your email"
+          className="min-w-0 flex-1 bg-transparent text-[14px] leading-[20px] text-white placeholder:text-white/50 focus:outline-none"
+        />
+        <input
+          type="text"
+          name="company"
+          tabIndex={-1}
+          autoComplete="off"
+          className="hidden"
+          aria-hidden
+        />
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="shrink-0 text-[14px] leading-[20px] text-white transition-colors hover:text-[#f8b24b] disabled:opacity-50"
+        >
+          [ {status === "sending" ? "Sending" : "Send"} ]
+        </button>
+      </label>
+      <p
+        aria-live="polite"
+        className="mt-3 text-[12px] leading-[18px] text-white/60"
+      >
+        {status === "sent"
+          ? "Thanks. I'll write back within 8 hours."
+          : status === "error"
+            ? "That didn't go through. Try email instead."
+            : "Leave your email and I'll write back within 8 hours."}
+      </p>
+    </form>
+  );
+}
+
+// The footer, on black, in two parts. First the ruler and "Let's Connect"
+// across the full width. Then, on the same side margins: her mark and name
+// with a preview card, her links in brackets, and an email field; and a last
+// row with the copyright, the resume and her local time. The links take
+// turns: the current one turns orange with a line that fills as a timer, and
+// the card shows where it goes. Hovering or focusing a link holds it.
 export function Footer() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const [held, setHeld] = useState(false);
+  const time = useClock(person.home.timeZone);
   const year = new Date().getFullYear();
 
   useEffect(() => {
@@ -172,76 +251,120 @@ export function Footer() {
 
   return (
     <footer data-nav-tone="dark" className="relative z-10 bg-black text-white">
-      <div className="pg-grid mx-auto px-4 pt-[clamp(96px,14svh,160px)] pb-8">
-        {/* The preview of the boxed link. */}
-        <div className="flex md:justify-end">
-          <div className="relative h-[156px] w-full max-w-[320px] overflow-hidden border border-white/10 bg-[#0b0b0b]">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.a
-                key={item.label}
-                href={item.href}
-                {...(item.href.startsWith("http")
-                  ? { target: "_blank", rel: "noopener" }
-                  : {})}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.5, ease }}
-                className="absolute inset-0 flex flex-col p-4"
-                aria-label={`${item.label}: ${item.site}`}
-              >
-                <span className="flex items-center gap-2 text-[12px] leading-[18px] text-white/55">
-                  {item.icon}
-                  {item.site}
-                </span>
-                <span className="mt-4 block">{item.body}</span>
-              </motion.a>
-            </AnimatePresence>
+      <div className="pg-nav-bar mx-auto max-w-[1448px] pt-[clamp(96px,14svh,160px)]">
+        <Wordmark />
+      </div>
+
+      <div className="pg-nav-bar mx-auto mt-[clamp(48px,7vw,96px)] max-w-[1448px] pb-8">
+        <div className="grid gap-12 border-t border-white/15 pt-10 md:grid-cols-3 md:gap-6">
+          <div>
+            <a
+              href="#top"
+              className="flex items-center gap-3"
+              aria-label={`${person.name}, back to the top`}
+            >
+              <Logo size={20} />
+              <span className="text-[18px] leading-[24px] tracking-[-0.01em]">
+                {person.name}
+              </span>
+            </a>
+            {/* The preview of the current link. */}
+            <div className="relative mt-6 h-[156px] w-full max-w-[300px] overflow-hidden border border-white/10 bg-[#0b0b0b]">
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.a
+                  key={item.label}
+                  href={item.href}
+                  {...(item.href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener" }
+                    : {})}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }}
+                  transition={{ duration: 0.5, ease }}
+                  className="absolute inset-0 flex flex-col p-4"
+                  aria-label={`${item.label}: ${item.site}`}
+                >
+                  <span className="flex items-center gap-2 text-[12px] leading-[18px] text-white/55">
+                    {item.icon}
+                    {item.site}
+                  </span>
+                  <span className="mt-4 block">{item.body}</span>
+                </motion.a>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-[14px] leading-[20px] text-[#f8b24b]">
+              Contact
+            </h2>
+            <ul
+              className="mt-6 flex flex-col gap-2 text-[12px] leading-[18px]"
+              onPointerLeave={() => setHeld(false)}
+            >
+              {ITEMS.map((it, i) => (
+                <li key={it.label}>
+                  <a
+                    href={it.href}
+                    {...(it.href.startsWith("http")
+                      ? { target: "_blank", rel: "noopener" }
+                      : {})}
+                    onPointerEnter={() => hold(i)}
+                    onFocus={() => hold(i)}
+                    onBlur={() => setHeld(false)}
+                    className={`relative inline-flex gap-2 pb-0.5 transition-colors ${
+                      i === active
+                        ? "text-white"
+                        : "text-white/60 hover:text-white"
+                    }`}
+                  >
+                    <span className={i === active ? "text-[#ef8a22]" : ""}>
+                      [
+                    </span>
+                    {it.label === "Email" ? person.email : it.label}
+                    <span className={i === active ? "text-[#ef8a22]" : ""}>
+                      ]
+                    </span>
+                    {i === active && !reduce && (
+                      <motion.span
+                        key={`${active}-${held}`}
+                        aria-hidden
+                        className="absolute inset-x-0 bottom-0 h-px origin-left bg-[#ef8a22]"
+                        initial={{ scaleX: held ? 1 : 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{
+                          duration: held ? 0 : HOLD / 1000,
+                          ease: "linear",
+                        }}
+                      />
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-[14px] leading-[20px] text-[#f8b24b]">
+              Say hello
+            </h2>
+            <SayHello />
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-4 border-t border-white/15 pt-4 text-[12px] leading-[18px] md:flex-row md:items-center md:justify-between">
-          <p className="text-white/60">
+        <div className="mt-16 flex flex-col gap-3 text-[12px] leading-[18px] text-white/60 md:flex-row md:items-center md:justify-between">
+          <p>
             © {year} {person.name}
           </p>
-          <ul
-            className="-mx-2 flex flex-wrap gap-1"
-            onPointerLeave={() => setHeld(false)}
-          >
-            {ITEMS.map((it, i) => (
-              <li key={it.label}>
-                <a
-                  href={it.href}
-                  {...(it.href.startsWith("http")
-                    ? { target: "_blank", rel: "noopener" }
-                    : {})}
-                  onPointerEnter={() => hold(i)}
-                  onFocus={() => hold(i)}
-                  onBlur={() => setHeld(false)}
-                  className={`relative block overflow-hidden border px-2 py-1 transition-colors ${
-                    i === active
-                      ? "border-white/40 text-white"
-                      : "border-transparent text-white/60 hover:text-white"
-                  }`}
-                >
-                  {it.label}
-                  {i === active && !reduce && (
-                    <motion.span
-                      key={`${active}-${held}`}
-                      aria-hidden
-                      className="absolute inset-x-0 bottom-0 h-px origin-left bg-[#ef8a22]"
-                      initial={{ scaleX: held ? 1 : 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{
-                        duration: held ? 0 : HOLD / 1000,
-                        ease: "linear",
-                      }}
-                    />
-                  )}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <a href="/resume/" className="transition-colors hover:text-white">
+            Resume
+          </a>
+          <p>
+            Hyderabad, India{" "}
+            <time suppressHydrationWarning className="text-white">
+              {time || "--:--"}
+            </time>
+          </p>
         </div>
       </div>
     </footer>

@@ -19,3 +19,12 @@ export const telugu = Anek_Telugu({
   variable: "--font-telugu",
   display: "swap",
 });
+
+// Switzer's variable cut (weights 100 to 900), only for the footer's large
+// "Let's Connect", whose letters change weight as the pointer moves.
+export const switzerVariable = localFont({
+  src: "./Switzer-Variable.woff2",
+  weight: "100 900",
+  display: "swap",
+  preload: false,
+});

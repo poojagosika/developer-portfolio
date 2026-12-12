@@ -10,7 +10,6 @@ import { Focus } from "@/components/home/Focus";
 import { Projects } from "@/components/home/Projects";
 import { Stats } from "@/components/home/Stats";
 import { Tools } from "@/components/home/Tools";
-import { Testimonials } from "@/components/home/Testimonials";
 import { Footer } from "@/components/home/Footer";
 import { SmoothScroll } from "@/components/home/SmoothScroll";
 import { SITE } from "@/lib/seo";
@@ -81,7 +80,6 @@ export default function HomePage() {
           <Stats />
           <Focus />
           <Tools />
-          <Testimonials />
         </main>
         <Footer />
       </div>

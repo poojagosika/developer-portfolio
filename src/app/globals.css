@@ -1118,6 +1118,10 @@ html[data-intro="done"] .pg-reveal {
 /* "Let's Connect" (components/home/Tools.tsx): on hover or keyboard focus
    an orange fill sweeps across each line, the second a beat behind. */
 .pg-connect-line {
+  /* Room for the s's overhang, so the clipped fill doesn't cut it off. */
+  display: inline-block;
+  padding: 0 0.08em;
+  margin: 0 -0.08em;
   background: linear-gradient(90deg, #fcd47f, #ef8a22 50%, #fff 50%);
   background-size: 200% 100%;
   background-position: 100% 0;
