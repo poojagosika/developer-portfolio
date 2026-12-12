@@ -518,9 +518,14 @@ li:nth-child(even) > .pg-nav-word .pg-scribble {
     opacity: 0.5;
   }
 }
+/* A soft shadow under the panel so it lifts off the page behind it; over
+   black, the panel is a shade lighter with a faint edge so it still shows. */
 .pg-nav-menu {
-  background: rgb(0 0 0 / 0.82);
+  background: rgb(22 22 22 / 0.88);
   color: #fff;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.08),
+    0 16px 40px rgb(0 0 0 / 0.6);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   visibility: hidden;
@@ -534,6 +539,7 @@ li:nth-child(even) > .pg-nav-word .pg-scribble {
 .pg-nav-menu[data-tone="light"] {
   background: rgb(255 255 255 / 0.86);
   color: #000;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
 }
 .pg-nav-menu[data-open] {
   visibility: visible;
