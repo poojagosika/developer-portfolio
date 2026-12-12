@@ -216,10 +216,8 @@ function Card({ feature }: { feature: Feature }) {
         <i aria-hidden className="pg-edge pg-edge-b" />
         <i aria-hidden className="pg-edge pg-edge-l" />
       </div>
-      {/* On phones the words get the same height in every card, room for a
-          two-line title and three lines below, so titles in a row line up. */}
-      <div className="min-h-[118px] shrink-0 p-3 sm:min-h-0 sm:p-4">
-        <h3 className="text-[13px] leading-[18px] sm:text-[16px] sm:leading-[22px] font-medium tracking-[-0.01em] text-black">
+      <div className="px-2.5 py-3 sm:p-4">
+        <h3 className="text-[13px] leading-[18px] font-medium tracking-[-0.02em] text-black sm:text-[16px] sm:leading-[22px] sm:tracking-[-0.01em]">
           {feature.title}
         </h3>
         <p className="mt-1 text-[12px] leading-[18px] text-black/55">
@@ -233,7 +231,8 @@ function Card({ feature }: { feature: Feature }) {
 type Feature = {
   title: string;
   body: string;
-  // Grid placement, the same on every screen.
+  // Grid placement. On phones each row is split so both titles fit on one
+  // line where they can; from 640px up, the desktop bento.
   span: string;
   layers: Layer[];
 };
@@ -247,7 +246,7 @@ const FEATURES: Feature[] = [
   {
     title: "SEO-Ready Landing Page",
     body: "Meta tags, structured data and sitemaps tuned for Core Web Vitals",
-    span: "col-span-7",
+    span: "col-span-6 sm:col-span-7",
     layers: [
       {
         src: "/features/upivot-landing.webp",
@@ -263,7 +262,7 @@ const FEATURES: Feature[] = [
   {
     title: "Installment Reminders",
     body: "Auto reminders before each payment is due",
-    span: "col-span-5",
+    span: "col-span-6 sm:col-span-5",
     layers: [
       {
         src: "/features/payment-reminder.webp",
@@ -281,7 +280,7 @@ const FEATURES: Feature[] = [
   {
     title: "WhatsApp OTP Login",
     body: "One-time sign-in codes sent over WhatsApp",
-    span: "col-span-5",
+    span: "col-span-7 sm:col-span-5",
     layers: [
       {
         src: OTP,
@@ -298,7 +297,7 @@ const FEATURES: Feature[] = [
   {
     title: "HLS Video Streaming",
     body: "Course and Loom videos stream from S3 with Whisper transcripts",
-    span: "col-span-7",
+    span: "col-span-5 sm:col-span-7",
     layers: [
       {
         src: "/features/video-streaming.webp",
@@ -314,7 +313,7 @@ const FEATURES: Feature[] = [
   {
     title: "No-Signup AI Funnel",
     body: "Resume parsing and JD match scoring with no account needed",
-    span: "col-span-7",
+    span: "col-span-5 sm:col-span-7",
     layers: [
       {
         src: "/features/ipu-landing.webp",
@@ -330,7 +329,7 @@ const FEATURES: Feature[] = [
   {
     title: "Tiered Subscription Plans",
     body: "Razorpay Subscriptions handle recurring billing",
-    span: "col-span-5",
+    span: "col-span-7 sm:col-span-5",
     layers: [
       {
         src: "/features/ipu-pricing-mobile.webp",
@@ -347,7 +346,7 @@ const FEATURES: Feature[] = [
   {
     title: "Calendar + Zoom Sync",
     body: "Zoom and Google Calendar APIs book each call",
-    span: "col-span-5",
+    span: "col-span-6 sm:col-span-5",
     layers: [
       {
         src: "/features/calendar-booking.webp",
@@ -366,7 +365,7 @@ const FEATURES: Feature[] = [
   {
     title: "WhatsApp Webhook Sync",
     body: "WebSocket chat mirrored to WhatsApp via webhook",
-    span: "col-span-7",
+    span: "col-span-6 sm:col-span-7",
     layers: [
       {
         src: "/features/loop-chat.webp",
@@ -383,7 +382,7 @@ const FEATURES: Feature[] = [
   {
     title: "Razorpay + Easebuzz Gateways",
     body: "Webhooks from both gateways reconcile into one view",
-    span: "col-span-6",
+    span: "col-span-7 sm:col-span-6",
     layers: [
       {
         src: "/features/payments.webp",
@@ -410,7 +409,7 @@ const FEATURES: Feature[] = [
   {
     title: "Role-Based Access",
     body: "Per-feature RBAC with view, edit and approve levels",
-    span: "col-span-6",
+    span: "col-span-5 sm:col-span-6",
     layers: [
       {
         src: "/features/access-permissions.webp",
