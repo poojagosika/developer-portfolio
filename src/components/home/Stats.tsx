@@ -6,7 +6,8 @@ import { animate, motion, useInView, useReducedMotion } from "motion/react";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 // Three numbers from her work, each counting up once it scrolls into view,
-// with a short label above and a note in a pill below.
+// with a short label above and a note in a pill below, centred. On phones
+// each is a row, the number left of centre and its words right of it.
 const STATS = [
   {
     label: "Users",
@@ -68,12 +69,12 @@ export function Stats() {
               initial={{ opacity: 0, y: 24 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.9, ease, delay: i * 0.12 }}
-              className="grid grid-cols-[112px_1fr] items-center gap-x-4 py-4 md:flex md:flex-col md:items-stretch md:py-0"
+              className="grid grid-cols-2 items-center gap-x-4 py-4 md:flex md:flex-col md:items-center md:py-0 md:text-center"
             >
               <dt className="col-start-2 row-start-1 text-[12px] leading-[18px] text-black/50">
                 {s.label}
               </dt>
-              <dd className="col-start-1 row-span-2 row-start-1 text-[32px] leading-none tracking-[-0.03em] tabular-nums md:mt-4 md:text-[clamp(40px,5vw,56px)]">
+              <dd className="col-start-1 row-span-2 row-start-1 text-right text-[32px] md:text-center leading-none tracking-[-0.03em] tabular-nums md:mt-4 md:text-[clamp(40px,5vw,56px)]">
                 <Count to={s.value} run={inView} />
                 {s.suffix}
               </dd>
