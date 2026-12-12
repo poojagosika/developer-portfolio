@@ -6,13 +6,13 @@ import { useClock } from "@/lib/useClock";
 
 type Link = { label: string; href: string; external?: boolean };
 
-// About her, as its own page (app/about).
-const ABOUT: Link = { label: "about", href: "/about/" };
 // Her React components, shown running (app/components).
 const COMPONENTS: Link = { label: "components", href: "/components/" };
 // Her resume, as a page in the site's own design (app/resume).
 const RESUME: Link = { label: "resume", href: "/resume/" };
-const ALL = [ABOUT, COMPONENTS, RESUME];
+// The about page (app/about) is left out of the nav until its copy and
+// photos are in.
+const ALL = [COMPONENTS, RESUME];
 
 export const NAV_LOGO_SIZE = 24;
 
@@ -47,7 +47,7 @@ function Word({ link }: { link: Link }) {
   );
 }
 
-// The nav: the PG mark and "about" on the left, her component library and
+// The nav: the PG mark on the left, her component library and
 // resume in the middle, the visitor's local time on the right, in small lowercase. It
 // is see-through at the top of the page; once you scroll it gets a blurred
 // bar with a faint white tint, and its words turn black over light sections. It slides away while you scroll down and comes back as soon as
@@ -121,9 +121,6 @@ export function Nav({
               >
                 <Logo size={NAV_LOGO_SIZE} />
               </a>
-            </li>
-            <li className="max-md:hidden">
-              <Word link={ABOUT} />
             </li>
           </ul>
 

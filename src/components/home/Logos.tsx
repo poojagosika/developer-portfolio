@@ -76,7 +76,7 @@ export function Logos() {
   return (
     <section
       aria-labelledby="logos-title"
-      className="pg-grid pg-reveal relative z-10 mx-auto pt-[clamp(28px,6svh,64px)] pb-[clamp(20px,4svh,48px)]"
+      className="pg-grid pg-reveal relative z-10 mx-auto pt-8 pb-5 md:pt-[clamp(28px,6svh,64px)] md:pb-[clamp(20px,4svh,48px)]"
     >
       <h2
         id="logos-title"

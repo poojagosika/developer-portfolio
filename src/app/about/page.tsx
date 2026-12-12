@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   title: "About",
   description: DESCRIPTION,
   alternates: { canonical: "/about/" },
+  // Kept out of search results, and the sitemap, until the real copy and
+  // photos replace the placeholders.
+  robots: { index: false, follow: true },
   openGraph: {
     type: "profile",
     url: "/about/",

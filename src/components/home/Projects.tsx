@@ -129,13 +129,13 @@ function Lens({ side }: { side: Side }) {
   );
 }
 
-// Selected work, after the hero, as on saatvik.space. On wide screens the
-// section pins while you scroll and the row of cards travels across it, one
+// Selected work, after the hero, as on saatvik.space. The section pins while you scroll and the row of cards travels across it, one
 // card per screen of scrolling, its neighbours peeking in at the edges. At
 // each edge a lens bends the peeking card round a drum and blurs it more the
 // nearer it is to the edge. A card's caption fades in as it arrives in the
 // middle and out as it leaves.
-// On small screens, and with reduced motion, the cards simply stack.
+// Phones get the same, with narrower peeks. With reduced motion the cards
+// simply stack.
 export function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
@@ -144,9 +144,7 @@ export function Projects() {
     const section = sectionRef.current;
     const track = trackRef.current;
     if (!section || !track) return;
-    const wide = window.matchMedia(
-      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-    );
+    const wide = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const slides = Array.from(track.children) as HTMLElement[];
     const caps = slides.map((s) => s.querySelector<HTMLElement>(".pg-cap"));
     let travel = 0;
