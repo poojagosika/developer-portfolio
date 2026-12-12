@@ -198,13 +198,8 @@ const SKILLS = [
   },
 ];
 
-const LANGUAGES = [
-  { name: "English", level: "Fluent" },
-  { name: "Telugu", level: "Native" },
-  { name: "Hindi", level: "Fluent" },
-];
-
 const CONTACT = [
+  { label: "Download PDF", href: PDF },
   { label: "poojagosika.com", href: "/" },
   { label: "github.com/poojagosika", href: person.links.github },
   { label: "linkedin.com/in/poojagosika", href: person.links.linkedin },
@@ -271,17 +266,7 @@ function Pill({ children }: { children: ReactNode }) {
   );
 }
 
-const FACTS = [
-  { label: "Experience", value: "3+ years" },
-  { label: "Focus", value: "Backend, AI and cloud" },
-  { label: "Based in", value: "Hyderabad, India" },
-  {
-    label: "Languages",
-    value: LANGUAGES.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(
-      ", ",
-    ),
-  },
-];
+const FACTS = [{ label: "Experience", value: "3+ years" }];
 
 export default function ResumePage() {
   return (
@@ -295,28 +280,13 @@ export default function ResumePage() {
         />
         <Nav />
         <main className="pg-grid mx-auto px-4 pt-[clamp(96px,14svh,160px)] pb-10">
-          {/* The top line: what this is, and the PDF. */}
-          <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-4 text-[12px] leading-[18px]">
-            <p className="text-white/50">
-              Resume <span className="text-[#ef8a22]">·</span> 2026
-            </p>
-            <a
-              href={PDF}
-              target="_blank"
-              rel="noopener"
-              className="text-white/70 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
-            >
-              Download PDF ↓
-            </a>
-          </div>
-
           {/* The head: name and role on the left, summary and facts on the right. */}
-          <header className="mt-12 grid gap-x-4 gap-y-10 md:grid-cols-12">
+          <header className="grid gap-x-4 gap-y-10 md:grid-cols-12">
             <div className="md:col-span-6">
               <h1 className="text-[clamp(40px,5vw,56px)] leading-[0.95] tracking-[-0.03em]">
                 Pooja
                 <br />
-                Gosika<span className="text-[#ef8a22]">.</span>
+                Gosika
               </h1>
               <p className="mt-4 text-[16px] leading-[22px] text-white/55">
                 Full-Stack Engineer
@@ -470,7 +440,7 @@ export default function ResumePage() {
             </div>
           </Section>
 
-          {/* The last line: her name, and how to reach her. */}
+          {/* The last line: her name, the PDF and how to reach her. */}
           <footer className="mt-[clamp(72px,10svh,120px)] flex flex-col gap-3 border-t border-white/15 pt-6 text-[12px] leading-[18px] md:flex-row md:items-center md:justify-between">
             <p className="text-white/50">{person.name}</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
