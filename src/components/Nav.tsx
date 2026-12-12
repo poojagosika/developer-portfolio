@@ -154,7 +154,7 @@ export function Nav({
             className="justify-self-end tabular-nums"
             aria-label="Your local time"
           >
-            <span className="opacity-50">local time</span>{" "}
+            <span className="opacity-50">your local time</span>{" "}
             <time suppressHydrationWarning>{time || "--:--:--"}</time>
           </p>
         </div>
