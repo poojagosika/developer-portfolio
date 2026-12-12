@@ -54,13 +54,13 @@ export function Stats() {
     <section
       aria-label="Results"
       data-nav-tone="light"
-      className="relative z-10 bg-white py-12 md:py-[clamp(72px,10svh,120px)] text-black"
+      className="relative z-10 bg-white py-10 md:py-[clamp(72px,10svh,120px)] text-black"
     >
       {/* On the hero's edges: the same column and 16px inner margin. */}
       <div className="pg-grid mx-auto px-4">
         <dl
           ref={ref}
-          className="grid grid-cols-3 gap-x-3 border-y border-black/10 py-8 md:gap-x-4 md:py-16"
+          className="grid divide-y divide-black/10 border-y border-black/10 md:grid-cols-3 md:gap-x-4 md:divide-y-0 md:py-16"
         >
           {STATS.map((s, i) => (
             <motion.div
@@ -68,16 +68,16 @@ export function Stats() {
               initial={{ opacity: 0, y: 24 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.9, ease, delay: i * 0.12 }}
-              className="flex flex-col"
+              className="grid grid-cols-[1fr_auto] items-center gap-x-4 py-4 md:flex md:flex-col md:items-stretch md:py-0"
             >
-              <dt className="text-[12px] leading-[18px] text-black/50">
+              <dt className="col-start-1 row-start-1 text-[12px] leading-[18px] text-black/50">
                 {s.label}
               </dt>
-              <dd className="mt-3 text-[clamp(26px,5vw,56px)] md:mt-4 leading-none tracking-[-0.03em] tabular-nums">
+              <dd className="col-start-2 row-span-2 row-start-1 text-[32px] leading-none tracking-[-0.03em] tabular-nums md:mt-4 md:text-[clamp(40px,5vw,56px)]">
                 <Count to={s.value} run={inView} />
                 {s.suffix}
               </dd>
-              <dd className="mt-3 md:mt-4">
+              <dd className="col-start-1 row-start-2 mt-0.5 md:mt-4">
                 <span className="inline-block text-[12px] leading-[18px] text-black/60 md:rounded-full md:border md:border-black/25 md:px-2.5 md:leading-[22px] md:whitespace-nowrap">
                   {s.note}
                 </span>

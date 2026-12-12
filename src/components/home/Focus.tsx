@@ -241,7 +241,7 @@ export function Focus() {
     <section
       aria-labelledby="focus-title"
       data-nav-tone="light"
-      className="relative z-10 bg-white pb-16 text-black md:pb-[clamp(96px,14svh,160px)]"
+      className="relative z-10 bg-white pb-12 text-black md:pb-[clamp(96px,14svh,160px)]"
     >
       {/* On the hero's edges: the same column and 16px inner margin. */}
       <div className="pg-grid mx-auto px-4">

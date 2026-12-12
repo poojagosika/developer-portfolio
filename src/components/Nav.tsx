@@ -164,11 +164,13 @@ export function Nav({
         </div>
       </nav>
 
-      {/* The small-screen menu, a black panel under the bar. */}
+      {/* The small-screen menu, a panel under the bar: dark over dark
+          sections, light over light ones, like the bar. */}
       <div
         id="pg-nav-menu"
         data-open={open || undefined}
-        className="pg-nav-menu pg-nav-bar fixed inset-x-0 top-14 z-40 flex flex-col gap-1 bg-black pt-3 pb-6 md:hidden"
+        data-tone={tone}
+        className="pg-nav-menu pg-nav-bar fixed inset-x-0 top-14 z-40 flex flex-col gap-1 pt-3 pb-6 md:hidden"
       >
         {ALL.map((link) => (
           <a
@@ -177,7 +179,7 @@ export function Nav({
             tabIndex={open ? 0 : -1}
             onClick={() => setOpen(false)}
             {...(link.external ? { target: "_blank", rel: "noopener" } : {})}
-            className="py-1.5 text-xs leading-[18px] text-white"
+            className="py-1.5 text-xs leading-[18px]"
           >
             {link.label}
           </a>

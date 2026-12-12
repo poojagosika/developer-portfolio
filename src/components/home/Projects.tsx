@@ -181,7 +181,10 @@ export function Projects() {
       step =
         slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 0;
       travel = (slides.length - 1) * step;
-      section.style.height = `${window.innerHeight + travel}px`;
+      // The pinned pane is a screen tall on wide screens and only as tall as
+      // the card and caption on smaller ones, so no empty space trails it.
+      const pin = section.querySelector<HTMLElement>(".pg-projects-pin");
+      section.style.height = `${(pin?.offsetHeight ?? window.innerHeight) + travel}px`;
       // Fit each lens's map to its pane.
       section.querySelectorAll<HTMLElement>(".pg-lens").forEach((pane) => {
         const side = pane.dataset.side as Side;
