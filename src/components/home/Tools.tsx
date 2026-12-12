@@ -1,7 +1,14 @@
 "use client";
 
-import type { CSSProperties } from "react";
-import { motion } from "motion/react";
+import { useRef, type CSSProperties } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionStyle,
+  type MotionValue,
+} from "motion/react";
 import { TOOL_ICONS } from "./toolIcons";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -57,8 +64,11 @@ function Arc({
   from,
   to,
   r,
+  k,
 }: {
   tools: Tool[];
+  // How far the dome has grown, from 0.55 to 1; the tools ride its edge.
+  k: MotionValue<number>;
   className: string;
   // Start and end angles in degrees, and the radius as a share of the width.
   from: number;
@@ -66,13 +76,17 @@ function Arc({
   r: number;
 }) {
   return (
-    <ul aria-label="Tools I use" className={className}>
+    <motion.ul
+      aria-label="Tools I use"
+      className={className}
+      style={{ "--k": k } as unknown as MotionStyle}
+    >
       {tools.map((tool, i) => {
         const a =
           ((from + ((to - from) * i) / (tools.length - 1)) * Math.PI) / 180;
         const style = {
-          left: `${50 + Math.cos(a) * r}%`,
-          bottom: `${Math.sin(a) * r * 2}%`,
+          left: `calc(50% + ${(Math.cos(a) * r).toFixed(2)}% * var(--k))`,
+          bottom: `calc(${(Math.sin(a) * r * 2).toFixed(2)}% * var(--k))`,
         } as CSSProperties;
         return (
           <motion.li
@@ -94,23 +108,37 @@ function Arc({
           </motion.li>
         );
       })}
-    </ul>
+    </motion.ul>
   );
 }
 
-// The closing section: the page's orange glow, with a black dome rising from
-// the bottom, the tools set along its edge and the title under it.
+// The page's orange glow, with a black dome rising from the bottom, the
+// tools set along its edge and the title under it. The dome starts small and
+// grows as the section scrolls up; the glow around it stays.
 export function Tools() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end end"],
+  });
+  const k = useTransform(
+    scrollYProgress,
+    [0.15, 1],
+    reduce ? [1, 1] : [0.55, 1],
+  );
   return (
     <section
+      ref={ref}
       aria-labelledby="tools-title"
       data-nav-tone="dark"
-      className="relative z-10 overflow-hidden bg-[linear-gradient(to_bottom,#fff_0%,#feebbd_12%,#f8b24b_30%,#d2620e_50%,#933c08_68%,#5c2105_84%,#2f1103_100%)] pt-[clamp(140px,22vw,300px)] text-white"
+      className="relative z-10 overflow-hidden bg-[linear-gradient(to_bottom,#fff_0%,#feebbd_12%,#f8b24b_30%,#d2620e_50%,#933c08_68%,#5c2105_80%,#2f1103_90%,#000_100%)] pt-[clamp(140px,22vw,300px)] text-white"
     >
       <div className="relative mx-auto aspect-[2/1] w-[min(1100px,100vw-16px)] [--tile:clamp(34px,4.6vw,60px)]">
         {/* The dome: black, softening at its rim. */}
-        <div
+        <motion.div
           aria-hidden
+          style={{ scale: k }}
           className="absolute bottom-0 left-1/2 aspect-square w-[118%] -translate-x-1/2 translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,#000_0%,#000_80%,rgba(0,0,0,0.8)_88%,rgba(0,0,0,0)_100%)]"
         />
         <Arc
@@ -118,6 +146,7 @@ export function Tools() {
           from={168}
           to={12}
           r={49}
+          k={k}
           className="absolute inset-0 max-md:hidden"
         />
         <Arc
@@ -125,22 +154,21 @@ export function Tools() {
           from={160}
           to={20}
           r={45}
+          k={k}
           className="absolute inset-0 md:hidden"
         />
-        <div className="absolute inset-x-0 bottom-[14%] text-center">
+        <div className="absolute inset-x-0 bottom-[12%] text-center">
           <motion.h2
             id="tools-title"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 1, ease }}
-            className="text-[clamp(44px,10vw,136px)] leading-[0.9] font-medium tracking-[-0.045em]"
+            className="text-[clamp(56px,11vw,150px)] leading-[0.88] font-medium tracking-[-0.045em]"
           >
-            Tools I Use
+            Tools
+            <br />I Use
           </motion.h2>
-          <p className="mt-4 text-[12px] leading-[18px] text-white/60 md:mt-6">
-            What I build, ship and run products with.
-          </p>
         </div>
       </div>
     </section>

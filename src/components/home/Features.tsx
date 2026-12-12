@@ -1,7 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
+import { AccessFx, CalendarFx, OtpFx, ReminderFx } from "./FeatureFx";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const rise = {
@@ -37,6 +44,8 @@ type Layer = {
   pan?: boolean;
   // Size the region by the card's width alone, so it runs off the bottom.
   fitWidth?: boolean;
+  // An animation laid over the frame, in the frame's own pixels.
+  fx?: (play: boolean) => ReactNode;
 };
 
 type Place = {
@@ -68,6 +77,7 @@ function Frame({
     radius = 24,
     pan,
     fitWidth,
+    fx,
   } = layer;
   const box = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -171,6 +181,21 @@ function Frame({
             : panStyle
         }
       />
+      {fx && place && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute origin-top-left"
+          style={{
+            left: solo ? -rx * place.s : 0,
+            top: solo ? -ry * place.s : 0,
+            width,
+            height,
+            transform: `scale(${place.s})`,
+          }}
+        >
+          {fx(inView)}
+        </div>
+      )}
     </motion.div>
   );
 }
@@ -219,7 +244,7 @@ const OTP = "/features/whatsapp-otp.webp";
 const FEATURES: Feature[] = [
   {
     title: "SEO-Ready Landing Page",
-    body: "Upivot's public site, built to load fast and rank in search.",
+    body: "Meta tags, structured data and sitemaps tuned for Core Web Vitals",
     span: "md:col-span-7",
     layers: [
       {
@@ -235,7 +260,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: "Installment Reminders",
-    body: "Auto reminders before each payment is due.",
+    body: "Auto reminders before each payment is due",
     span: "md:col-span-5",
     layers: [
       {
@@ -247,12 +272,13 @@ const FEATURES: Feature[] = [
         anchor: "cc",
         solo: true,
         radius: 20,
+        fx: (play) => <ReminderFx play={play} />,
       },
     ],
   },
   {
     title: "WhatsApp OTP Login",
-    body: "One-time sign-in codes sent over WhatsApp.",
+    body: "One-time sign-in codes sent over WhatsApp",
     span: "md:col-span-5",
     layers: [
       {
@@ -263,12 +289,13 @@ const FEATURES: Feature[] = [
         region: [750, 418, 500, 585],
         anchor: "cc",
         fill: 0.92,
+        fx: (play) => <OtpFx play={play} />,
       },
     ],
   },
   {
     title: "HLS Video Streaming",
-    body: "Uploads and Loom videos stream with transcripts and chapters.",
+    body: "Course and Loom videos stream from S3 with Whisper transcripts",
     span: "md:col-span-7",
     layers: [
       {
@@ -284,7 +311,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: "No-Signup AI Funnel",
-    body: "Visitors test their resume against a job before signing up.",
+    body: "Resume parsing and JD match scoring with no account needed",
     span: "md:col-span-7",
     layers: [
       {
@@ -300,7 +327,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: "Tiered Subscription Plans",
-    body: "Three plans, each with its own features.",
+    body: "Razorpay Subscriptions handle recurring billing",
     span: "md:col-span-5",
     layers: [
       {
@@ -317,7 +344,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: "Calendar + Zoom Sync",
-    body: "Bookings sync to Google Calendar with Zoom.",
+    body: "Zoom and Google Calendar APIs book each call",
     span: "md:col-span-5",
     layers: [
       {
@@ -330,28 +357,30 @@ const FEATURES: Feature[] = [
         solo: true,
         fill: 1,
         radius: 16,
+        fx: (play) => <CalendarFx play={play} />,
       },
     ],
   },
   {
     title: "WhatsApp Webhook Sync",
-    body: "Messages reach the mentor on WhatsApp, and replies sync back.",
+    body: "WebSocket chat mirrored to WhatsApp via webhook",
     span: "md:col-span-7",
     layers: [
       {
         src: "/features/loop-chat.webp",
-        alt: "Loop Chat: a class group chat with a reminder, a student's question and replies",
-        width: 2000,
-        height: 1422,
-        region: [1030, 690, 840, 590],
-        anchor: "cc",
-        fill: 0.95,
+        alt: "Upivot Community: a group chat with a reminder about Assignment 5, a student's question and replies",
+        width: 1440,
+        height: 1024,
+        region: [760, 500, 600, 410],
+        anchor: "tc",
+        fitWidth: true,
+        fill: 1,
       },
     ],
   },
   {
     title: "Razorpay + Easebuzz Gateways",
-    body: "Payments from both gateways add up in one revenue view.",
+    body: "Webhooks from both gateways reconcile into one view",
     span: "md:col-span-6",
     layers: [
       {
@@ -378,7 +407,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: "Role-Based Access",
-    body: "Admins set what each employee can view, edit or approve.",
+    body: "Per-feature RBAC with view, edit and approve levels",
     span: "md:col-span-6",
     layers: [
       {
@@ -386,9 +415,10 @@ const FEATURES: Feature[] = [
         alt: "The Access tab of an employee's profile: each feature set to None, View, Edit or Approve, for all records or their own",
         width: 2000,
         height: 1914,
-        region: [468, 712, 1010, 540],
+        region: [488, 712, 960, 540],
         anchor: "tl",
-        fill: 1.12,
+        fill: 0.98,
+        fx: (play) => <AccessFx play={play} />,
       },
     ],
   },

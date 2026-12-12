@@ -43,6 +43,11 @@ export function Hero() {
           </p>
           <div className="mt-8">
             <CtaButton href={`mailto:${person.email}`}>Get in touch</CtaButton>
+            {/* 12px at 60% white on black: a contrast of about 7:1, above
+                the 4.5:1 that small text needs. */}
+            <p className="mt-3 text-[12px] leading-[18px] text-white/60">
+              Every message notifies me right away. I reply within 8 hours.
+            </p>
           </div>
         </div>
       </div>

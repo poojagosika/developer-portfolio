@@ -9,11 +9,8 @@ type Link = { label: string; href: string; external?: boolean };
 const ABOUT: Link = { label: "about", href: "#about" };
 // Her React component library, ui.deliverwebsite.com.
 const COMPONENTS: Link = { label: "components", href: "#components" };
-const RESUME: Link = {
-  label: "resume",
-  href: "/Pooja_Gosika_Resume.pdf",
-  external: true,
-};
+// Her resume, as a page in the site's own design (app/resume).
+const RESUME: Link = { label: "resume", href: "/resume/" };
 const ALL = [ABOUT, COMPONENTS, RESUME];
 
 export const NAV_LOGO_SIZE = 24;

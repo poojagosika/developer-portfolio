@@ -1009,3 +1009,108 @@ html[data-intro="done"] .pg-reveal {
     animation: none;
   }
 }
+
+/* Animations laid over the feature frames (components/home/FeatureFx.tsx).
+   They pause while their card is out of view. */
+.pg-fx {
+  position: absolute;
+  inset: 0;
+}
+.pg-fx > * {
+  position: absolute;
+}
+.pg-fx[data-paused] * {
+  animation-play-state: paused;
+}
+.pg-fx-ping {
+  animation: pg-fx-ping 2s ease-out infinite;
+}
+@keyframes pg-fx-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+.pg-fx-shine {
+  left: -90px;
+  animation: pg-fx-shine 3.2s ease-in-out infinite;
+}
+@keyframes pg-fx-shine {
+  0%,
+  35% {
+    transform: translateX(0);
+  }
+  75%,
+  100% {
+    transform: translateX(520px);
+  }
+}
+.pg-fx-caret {
+  animation: pg-fx-caret 1s steps(2, jump-none) infinite;
+}
+@keyframes pg-fx-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.pg-fx-pointer {
+  animation: pg-fx-pointer 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-origin: 8px 5px;
+}
+@keyframes pg-fx-pointer {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  45% {
+    transform: translate(109px, 0) scale(1);
+  }
+  50% {
+    transform: translate(109px, 0) scale(0.82);
+  }
+  56% {
+    transform: translate(109px, 0) scale(1);
+  }
+  85% {
+    opacity: 1;
+    transform: translate(109px, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(109px, 0);
+  }
+}
+.pg-fx-click-ring {
+  opacity: 0;
+  animation: pg-fx-click-ring 4s ease-out infinite;
+}
+@keyframes pg-fx-click-ring {
+  0%,
+  49% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  52% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-fx * {
+    animation: none !important;
+  }
+}

@@ -1,26 +1,35 @@
 "use client";
 
+import { createContext, useContext } from "react";
 import { motion } from "motion/react";
+import { person } from "@/data/site";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 // What she works on: three areas, each with a numbered square holding an
-// isometric line drawing, then the name of the area and one line on it.
+// isometric drawing in white lines over streaks of warm colour, then the
+// name of the area and one line on it.
 const AREAS = [
   {
     title: "Backend Systems",
-    body: "APIs for payments, video and chat.",
+    body: "Node.js APIs, payments and real-time",
     scene: "backend",
+    streaks: ["#050505", "#161616", "#2b2b2b", "#3a1a08", "#0c0c0c"],
+    faces: { top: "#202020", left: "#151515", right: "#0b0b0b" },
   },
   {
     title: "AI Integrations",
-    body: "LLM scoring and live speech-to-text.",
+    body: "LLM features and speech-to-text",
     scene: "ai",
+    streaks: ["#2f1103", "#5c2105", "#933c08", "#d2620e", "#ef8a22"],
+    faces: { top: "#8f3a08", left: "#722e06", right: "#572304" },
   },
   {
     title: "Cloud & DevOps",
-    body: "AWS hosting with Docker and CI/CD.",
+    body: "AWS deploys with Docker and CI/CD",
     scene: "cloud",
+    streaks: ["#933c08", "#d2620e", "#ef8a22", "#f8b24b", "#fcd47f"],
+    faces: { top: "#c96a16", left: "#ad5810", right: "#8f460b" },
   },
 ] as const;
 
@@ -33,7 +42,15 @@ const CY = 136;
 const pt = (x: number, y: number, z: number) =>
   `${(CX + (x - y) * 0.866).toFixed(1)},${(CY + (x + y) * 0.5 - z).toFixed(1)}`;
 
-const INK = "#111";
+const INK = "#fff";
+const DARK = "#111";
+
+// The face colours of the boxes, per square.
+const Faces = createContext({
+  top: "#202020",
+  left: "#151515",
+  right: "#0b0b0b",
+});
 const stroke = {
   stroke: INK,
   strokeWidth: 1.3,
@@ -49,9 +66,9 @@ function Box({
   w,
   d,
   h,
-  top = "#fff",
-  left = "#fff",
-  right = "#ececec",
+  top,
+  left,
+  right,
 }: {
   x: number;
   y: number;
@@ -63,6 +80,10 @@ function Box({
   left?: string;
   right?: string;
 }) {
+  const f = useContext(Faces);
+  left ??= f.left;
+  right ??= f.right;
+  top ??= f.top;
   return (
     <g {...stroke}>
       <polygon
@@ -134,26 +155,26 @@ function Stage() {
     <>
       <polygon
         fill="#fff"
-        fillOpacity={0.7}
+        fillOpacity={0.1}
         points={[at(-260, -52), at(260, -52), at(260, 52), at(-260, 52)].join(
           " ",
         )}
       />
       <polyline
         fill="none"
-        stroke="#b9b9b9"
+        stroke="rgba(255,255,255,0.45)"
         strokeWidth={1}
         strokeDasharray="4 4"
         points={[at(-260, -42), at(260, -42)].join(" ")}
       />
       <polyline
         fill="none"
-        stroke="#b9b9b9"
+        stroke="rgba(255,255,255,0.45)"
         strokeWidth={1}
         strokeDasharray="4 4"
         points={[at(-260, 42), at(260, 42)].join(" ")}
       />
-      <Box x={-62} y={-62} z={0} w={124} d={124} h={10} right="#e4e4e4" />
+      <Box x={-62} y={-62} z={0} w={124} d={124} h={10} />
     </>
   );
 }
@@ -167,8 +188,8 @@ function Drawing({ scene }: { scene: Scene }) {
         <Stage />
         <Box x={-38} y={-38} z={10} w={76} d={76} h={20} />
         <Box x={-38} y={-38} z={36} w={76} d={76} h={20} left={INK} />
-        <Light x={-24} y={38} z={46} fill="#fff" />
-        <Light x={-12} y={38} z={46} fill="#fff" className="pg-focus-blink" />
+        <Light x={-24} y={38} z={46} fill={DARK} />
+        <Light x={-12} y={38} z={46} fill={DARK} className="pg-focus-blink" />
         <Light x={-24} y={38} z={20} />
         <Light x={-12} y={38} z={20} />
         <g className="pg-focus-bob">
@@ -228,11 +249,45 @@ function Drawing({ scene }: { scene: Scene }) {
       <g className="pg-focus-bob">
         <path
           {...stroke}
-          fill="#fff"
+          fill="none"
           d={`M${cx - 30},${cy + 12} a12,12 0 0 1 2,-23 a16,16 0 0 1 30,-6 a13,13 0 0 1 24,10 a10,10 0 0 1 4,19 z`}
         />
       </g>
     </>
+  );
+}
+
+// Vertical streaks of colour, blurred sideways, like a long exposure of
+// grass. The widths and colours come from a small fixed sequence, so every
+// render draws the same picture.
+function Streaks({
+  colors,
+  seed,
+}: {
+  colors: readonly string[];
+  seed: number;
+}) {
+  let n = seed * 9301;
+  const next = () => {
+    n = (n * 9301 + 49297) % 233280;
+    return n / 233280;
+  };
+  const stops: string[] = [];
+  let x = 0;
+  while (x < 100) {
+    const c = colors[Math.floor(next() * colors.length)];
+    const w = 1.5 + next() * 6;
+    stops.push(`${c} ${x.toFixed(1)}%`, `${c} ${(x + w).toFixed(1)}%`);
+    x += w;
+  }
+  return (
+    <div aria-hidden className="absolute inset-0">
+      <div
+        className="absolute -inset-[6%] blur-[7px]"
+        style={{ background: `linear-gradient(90deg, ${stops.join(", ")})` }}
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.35),transparent_35%,transparent_65%,rgba(0,0,0,0.4))]" />
+    </div>
   );
 }
 
@@ -255,15 +310,15 @@ export function Focus() {
             className="max-w-[440px] text-[22px] leading-[28px] tracking-[-0.02em] text-pretty"
           >
             I build the backend, the AI and the cloud setup behind live
-            products, from the first API to every deploy after it.
+            products.
           </motion.h2>
           <a
-            href="/Pooja_Gosika_Resume.pdf"
+            href={person.links.github}
             target="_blank"
             rel="noopener"
             className="shrink-0 text-[12px] leading-[18px] underline decoration-black/30 underline-offset-4 transition-colors hover:decoration-black"
           >
-            See my resume →
+            Check my GitHub →
           </a>
         </div>
 
@@ -279,15 +334,18 @@ export function Focus() {
               <span className="block text-[12px] leading-[18px] text-black/50">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <div className="mt-2 aspect-square overflow-hidden bg-[linear-gradient(160deg,#f6f6f6,#e9e9e9)]">
+              <div className="relative mt-2 aspect-square overflow-hidden bg-black">
+                <Streaks colors={a.streaks} seed={i + 1} />
                 <svg
                   viewBox="0 0 240 240"
-                  className="block size-full"
+                  className="relative block size-full"
                   role="img"
                   aria-label={`Line drawing for ${a.title}`}
                 >
                   <g transform="translate(120 128) scale(0.8) translate(-120 -120)">
-                    <Drawing scene={a.scene} />
+                    <Faces.Provider value={a.faces}>
+                      <Drawing scene={a.scene} />
+                    </Faces.Provider>
                   </g>
                 </svg>
               </div>
