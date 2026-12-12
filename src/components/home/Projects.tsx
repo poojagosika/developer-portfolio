@@ -134,8 +134,8 @@ function Lens({ side }: { side: Side }) {
 // each edge a lens bends the peeking card round a drum and blurs it more the
 // nearer it is to the edge. A card's caption fades in as it arrives in the
 // middle and out as it leaves.
-// Phones get the same, with narrower peeks. With reduced motion the cards
-// simply stack.
+// Phones and tablets don't pin: the cards slide as the section scrolls up,
+// with narrower peeks. With reduced motion the cards simply stack.
 export function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
@@ -145,6 +145,9 @@ export function Projects() {
     const track = trackRef.current;
     if (!section || !track) return;
     const wide = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    // Wide screens pin the section while the cards travel; smaller ones
+    // scroll on and slide the cards as the section moves up the screen.
+    const pins = window.matchMedia("(min-width: 1024px)");
     const slides = Array.from(track.children) as HTMLElement[];
     const caps = slides.map((s) => s.querySelector<HTMLElement>(".pg-cap"));
     let travel = 0;
@@ -154,10 +157,13 @@ export function Projects() {
     const update = () => {
       frame = 0;
       if (!wide.matches || !travel) return;
-      const progress = Math.min(
-        Math.max(-section.getBoundingClientRect().top / travel, 0),
-        1,
-      );
+      const top = section.getBoundingClientRect().top;
+      // Pinned: one screen of scroll per card. Not pinned: the cards slide
+      // while the section's top climbs from the middle of the screen to the
+      // top.
+      const half = window.innerHeight / 2;
+      const raw = pins.matches ? -top / travel : (half - top) / half;
+      const progress = Math.min(Math.max(raw, 0), 1);
       track.style.transform = `translate3d(${-progress * travel}px,0,0)`;
       const at = progress * (slides.length - 1);
       caps.forEach((cap, i) => {
@@ -181,10 +187,9 @@ export function Projects() {
       step =
         slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 0;
       travel = (slides.length - 1) * step;
-      // The pinned pane is a screen tall on wide screens and only as tall as
-      // the card and caption on smaller ones, so no empty space trails it.
-      const pin = section.querySelector<HTMLElement>(".pg-projects-pin");
-      section.style.height = `${(pin?.offsetHeight ?? window.innerHeight) + travel}px`;
+      section.style.height = pins.matches
+        ? `${window.innerHeight + travel}px`
+        : "";
       // Fit each lens's map to its pane.
       section.querySelectorAll<HTMLElement>(".pg-lens").forEach((pane) => {
         const side = pane.dataset.side as Side;
@@ -212,11 +217,13 @@ export function Projects() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", layout);
     wide.addEventListener("change", layout);
+    pins.addEventListener("change", layout);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", layout);
       wide.removeEventListener("change", layout);
+      pins.removeEventListener("change", layout);
     };
   }, []);
 

@@ -743,7 +743,9 @@ html[data-intro="done"] .pg-reveal {
       --w: calc(100vw - 2 * (var(--peek) + var(--gutter)));
     }
     .pg-projects .pg-projects-pin {
+      position: relative;
       height: auto;
+      padding-top: 24px;
       padding-bottom: 32px;
     }
   }
@@ -897,17 +899,16 @@ html[data-intro="done"] .pg-reveal {
   --pg-pin-pad: clamp(72px, 12svh, 140px);
   --pg-gap-cap: 120px;
 }
-/* Phones: a tighter first screen, and the work pins just under the nav. */
+/* Phones: a tighter first screen. */
 @media (max-width: 767.98px) {
   .canvas-black {
-    --pg-pin-pad: 72px;
     --pg-gap-cap: 24px;
   }
 }
 .canvas-black {
   --pg-aim: 90svh;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .canvas-black {
     --pg-aim: calc(90svh - var(--pg-pin-pad));
   }
