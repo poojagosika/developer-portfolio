@@ -8,8 +8,8 @@ type Link = { label: string; href: string; external?: boolean };
 
 // About her, as its own page (app/about).
 const ABOUT: Link = { label: "about", href: "/about/" };
-// Her React component library, ui.deliverwebsite.com.
-const COMPONENTS: Link = { label: "components", href: "#components" };
+// Her React components, shown running (app/components).
+const COMPONENTS: Link = { label: "components", href: "/components/" };
 // Her resume, as a page in the site's own design (app/resume).
 const RESUME: Link = { label: "resume", href: "/resume/" };
 const ALL = [ABOUT, COMPONENTS, RESUME];
@@ -18,7 +18,7 @@ export const NAV_LOGO_SIZE = 24;
 
 // A teacher's loose ring round a word: a wide oval drawn in one stroke that
 // overshoots where it began. It draws itself on when the word is hovered.
-function Scribble() {
+export function Scribble() {
   return (
     <svg
       className="pg-scribble"
