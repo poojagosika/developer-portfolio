@@ -18,7 +18,7 @@ export const NAV_LOGO_SIZE = 24;
 
 // A teacher's loose ring round a word: a wide oval drawn in one stroke that
 // overshoots where it began. It draws itself on when the word is hovered.
-export function Scribble() {
+function Scribble() {
   return (
     <svg
       className="pg-scribble"

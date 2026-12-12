@@ -202,12 +202,12 @@ const SKILLS = [
   },
 ];
 
-// A section: its title, centred like the home page's section titles, then
-// its rows.
+// A section: its title, set left in the home page's title size, then its
+// rows.
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section aria-label={title} className="mt-[clamp(72px,10svh,120px)]">
-      <h2 className="text-center text-[18px] leading-[24px] font-medium tracking-[-0.01em]">
+      <h2 className="text-[18px] leading-[24px] font-medium tracking-[-0.01em]">
         {title}
       </h2>
       <div className="mt-8 md:mt-10">{children}</div>
@@ -415,8 +415,8 @@ export default function ResumePage() {
           </Section>
 
           <Section title="Education">
-            <div className="grid gap-x-4 border-t border-black/15 pt-10 md:grid-cols-12">
-              <div className="md:col-span-10 md:col-start-3">
+            <div className="border-t border-black/15 pt-10">
+              <div>
                 <h3 className="text-[clamp(40px,5vw,56px)] leading-[1.05] tracking-[-0.03em] text-balance">
                   B.Tech
                   <br />
