@@ -117,7 +117,7 @@ export default function ComponentsPage() {
             </p>
           </header>
 
-          <ul className="mt-10 grid grid-cols-2 gap-x-2 gap-y-6 sm:gap-x-4 sm:gap-y-10 md:mt-14">
+          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-14">
             {ITEMS.map((it) => (
               <li key={it.slug}>
                 <GardenCard item={it} />

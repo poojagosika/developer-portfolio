@@ -203,14 +203,19 @@ const SKILLS = [
 ];
 
 // A section: its title, set left in the home page's title size, then its
-// rows.
+// rows. On phones the spacing steps up by level: 12px inside a row, 24px
+// either side of the line between rows and under the title, 80px between
+// sections.
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section aria-label={title} className="mt-[clamp(72px,10svh,120px)]">
+    <section
+      aria-label={title}
+      className="mt-20 md:mt-[clamp(72px,10svh,120px)]"
+    >
       <h2 className="text-[18px] leading-[24px] font-medium tracking-[-0.01em]">
         {title}
       </h2>
-      <div className="mt-8 md:mt-10">{children}</div>
+      <div className="mt-6 md:mt-10">{children}</div>
     </section>
   );
 }
@@ -230,7 +235,7 @@ function Row({
   current?: boolean;
 }) {
   return (
-    <li className="group relative border-t border-black/15 pt-6 pb-10">
+    <li className="group relative border-t border-black/15 pt-6 pb-6 md:pb-10">
       {/* On hover a line draws along the row's foot, left to right. */}
       <span
         aria-hidden
@@ -241,7 +246,7 @@ function Row({
           Current
         </span>
       )}
-      <div className="grid gap-x-4 gap-y-4 md:grid-cols-12">
+      <div className="grid gap-x-4 gap-y-3 md:grid-cols-12 md:gap-y-4">
         <span className="text-[12px] leading-[18px] text-black/40 md:col-span-1">
           {String(i + 1).padStart(2, "0")}
         </span>
@@ -415,7 +420,7 @@ export default function ResumePage() {
           </Section>
 
           <Section title="Education">
-            <div className="border-t border-black/15 pt-10">
+            <div className="border-t border-black/15 pt-6 md:pt-10">
               <div>
                 <h3 className="text-[clamp(40px,5vw,56px)] leading-[1.05] tracking-[-0.03em] text-balance">
                   B.Tech
