@@ -274,7 +274,7 @@ export default function ResumePage() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }}
         />
-        <Nav />
+        <Nav bar />
         <main className="pg-grid mx-auto px-4 pt-[clamp(96px,14svh,160px)] pb-[clamp(96px,14svh,160px)]">
           {/* The head: name and role on the left, summary and facts on the right. */}
           <header className="grid gap-x-4 gap-y-10 md:grid-cols-12">

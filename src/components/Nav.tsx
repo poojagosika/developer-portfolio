@@ -53,12 +53,17 @@ function Word({ link }: { link: Link }) {
 // bar with a faint white tint, and its words turn black over light sections. It slides away while you scroll down and comes back as soon as
 // you scroll up. Hovering a word rings it with a scribbled oval and dims the
 // others. On small screens the words fold into a menu.
+// On white pages (about, resume) pass `bar`: over light sections the words
+// and mark turn black from the top of the page, not only once scrolled, so
+// they never sit white on white.
 export function Nav({
   logoRef,
   logoVisible = true,
+  bar = false,
 }: {
   logoRef?: Ref<HTMLAnchorElement>;
   logoVisible?: boolean;
+  bar?: boolean;
 }) {
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
@@ -100,6 +105,7 @@ export function Nav({
         aria-label="Main"
         data-hidden={hidden || undefined}
         data-solid={solid || undefined}
+        data-bar={bar || undefined}
         data-tone={tone}
         className="pg-nav fixed inset-x-0 top-0 z-40"
       >

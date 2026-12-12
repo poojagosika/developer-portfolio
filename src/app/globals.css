@@ -457,6 +457,11 @@ html:has(.canvas-black) body {
 .pg-nav[data-solid][data-tone="light"] {
   color: #000;
 }
+/* White pages (about, resume): black words and mark over light sections
+   from the top, before any scroll. */
+.pg-nav[data-bar][data-tone="light"] {
+  color: #000;
+}
 .pg-nav[data-hidden]:not(:has(:focus-visible)) {
   translate: 0 -100%;
 }
