@@ -60,7 +60,7 @@ export function Stats() {
       <div className="pg-grid mx-auto px-4">
         <dl
           ref={ref}
-          className="grid gap-y-12 border-b border-black/10 pb-12 md:grid-cols-3 md:gap-x-4 md:pb-16"
+          className="grid gap-y-12 border-y border-black/10 py-12 md:grid-cols-3 md:gap-x-4 md:py-16"
         >
           {STATS.map((s, i) => (
             <motion.div

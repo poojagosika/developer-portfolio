@@ -76,8 +76,9 @@ export default function HomePage() {
           </FirstScreen>
           <Projects />
           <Band />
-          <Features />
+          <Features part="first" />
           <Stats />
+          <Features part="rest" />
           <Focus />
           <Tools />
         </main>

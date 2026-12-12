@@ -6,29 +6,29 @@ import { person } from "@/data/site";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 // What she works on: three areas, each with a numbered square holding an
-// isometric drawing over light colour seen through fluted glass, outlined in
-// a deep shade of that colour, then the name of the area and one line on it.
+// isometric drawing in white over light colour seen through fluted glass,
+// then the name of the area and one line on it.
 const AREAS = [
   {
     title: "Backend Systems",
     body: "Node.js APIs, payments and real-time",
     scene: "backend",
     bg: "/focus/glass-green.webp",
-    ink: "#2f4a12",
+    ink: "rgba(47,74,18,0.75)",
   },
   {
     title: "AI Integrations",
     body: "LLM features and speech-to-text",
     scene: "ai",
     bg: "/focus/glass-blue.webp",
-    ink: "#14335e",
+    ink: "rgba(20,51,94,0.7)",
   },
   {
     title: "Cloud & DevOps",
     body: "AWS deploys with Docker and CI/CD",
     scene: "cloud",
     bg: "/focus/glass-red.webp",
-    ink: "#6b1a0c",
+    ink: "rgba(107,26,12,0.65)",
   },
 ] as const;
 
@@ -41,12 +41,13 @@ const CY = 136;
 const pt = (x: number, y: number, z: number) =>
   `${(CX + (x - y) * 0.866).toFixed(1)},${(CY + (x + y) * 0.5 - z).toFixed(1)}`;
 
-// Lines take the square's ink through currentColor.
+// White lines, set in currentColor; a soft shadow in the square's own
+// shade keeps them clear of the light glass.
 const INK = "currentColor";
 
 const stroke = {
   stroke: INK,
-  strokeWidth: 1.4,
+  strokeWidth: 1.8,
   strokeLinejoin: "round" as const,
   strokeLinecap: "round" as const,
 };
@@ -145,7 +146,7 @@ function Stage() {
       <polyline
         fill="none"
         stroke={INK}
-        strokeOpacity={0.4}
+        strokeOpacity={0.85}
         strokeWidth={1}
         strokeDasharray="4 4"
         points={[at(-260, -42), at(260, -42)].join(" ")}
@@ -153,7 +154,7 @@ function Stage() {
       <polyline
         fill="none"
         stroke={INK}
-        strokeOpacity={0.4}
+        strokeOpacity={0.85}
         strokeWidth={1}
         strokeDasharray="4 4"
         points={[at(-260, 42), at(260, 42)].join(" ")}
@@ -297,7 +298,10 @@ export function Focus() {
                 <svg
                   viewBox="0 0 240 240"
                   className="relative block size-full"
-                  style={{ color: a.ink }}
+                  style={{
+                    color: "#fff",
+                    filter: `drop-shadow(0 0 1.5px ${a.ink}) drop-shadow(0 1px 2px ${a.ink})`,
+                  }}
                   role="img"
                   aria-label={`Line drawing for ${a.title}`}
                 >

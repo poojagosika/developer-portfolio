@@ -424,7 +424,40 @@ const FEATURES: Feature[] = [
   },
 ];
 
-export function Features() {
+// The grid is split in two so the numbers can sit between: the first two rows
+// lead in under the heading, the rest follow the numbers.
+const SPLIT = 4;
+
+function Grid({ items }: { items: Feature[] }) {
+  return (
+    <div className="grid gap-4 md:auto-rows-[300px] md:grid-cols-12">
+      {items.map((f, i) => (
+        <motion.div
+          key={f.title}
+          {...rise}
+          transition={{ duration: 0.9, ease, delay: (i % 3) * 0.06 }}
+          className={`${f.span} max-md:h-[340px]`}
+        >
+          <Card feature={f} />
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+export function Features({ part }: { part: "first" | "rest" }) {
+  if (part === "rest")
+    return (
+      <section
+        aria-label="What I Shipped, continued"
+        data-nav-tone="light"
+        className="relative z-10 bg-white pb-[clamp(96px,14svh,160px)] text-black"
+      >
+        <div className="pg-grid mx-auto px-4">
+          <Grid items={FEATURES.slice(SPLIT)} />
+        </div>
+      </section>
+    );
   return (
     <section
       id="features"
@@ -442,18 +475,8 @@ export function Features() {
         >
           What I Shipped
         </motion.h2>
-
-        <div className="mt-8 grid gap-4 md:mt-10 md:auto-rows-[300px] md:grid-cols-12">
-          {FEATURES.map((f, i) => (
-            <motion.div
-              key={f.title}
-              {...rise}
-              transition={{ duration: 0.9, ease, delay: (i % 3) * 0.06 }}
-              className={`${f.span} max-md:h-[340px]`}
-            >
-              <Card feature={f} />
-            </motion.div>
-          ))}
+        <div className="mt-8 md:mt-10">
+          <Grid items={FEATURES.slice(0, SPLIT)} />
         </div>
       </div>
     </section>

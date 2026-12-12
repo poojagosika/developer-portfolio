@@ -1,7 +1,7 @@
 "use client";
 
 import { person } from "@/data/site";
-import { useClock } from "@/lib/useClock";
+import { Logo } from "@/components/Logo";
 
 // Where to find her.
 const LINKS = [
@@ -13,9 +13,8 @@ const LINKS = [
 ];
 
 // The footer, on black: her links in brackets spread across the width, a
-// line, and under it the copyright and her local time.
+// line, and under it her mark on the left and the copyright on the right.
 export function Footer() {
-  const time = useClock(person.home.timeZone);
   const year = new Date().getFullYear();
 
   return (
@@ -46,14 +45,15 @@ export function Footer() {
         </nav>
 
         <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/15 pt-6 text-[12px] leading-[18px] text-white/60">
+          <a
+            href="#top"
+            aria-label={`${person.name}, back to the top`}
+            className="text-white"
+          >
+            <Logo size={20} />
+          </a>
           <p>
             © {year} {person.name}
-          </p>
-          <p>
-            Hyderabad, India{" "}
-            <time suppressHydrationWarning className="text-white">
-              {time || "--:--"}
-            </time>
           </p>
         </div>
       </div>
