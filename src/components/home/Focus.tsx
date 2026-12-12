@@ -6,7 +6,7 @@ import { person } from "@/data/site";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 // What she works on: three areas, each with a numbered square holding an
-// isometric drawing in white outline over light colour seen through fluted
+// isometric drawing in black outline over light colour seen through fluted
 // glass, then the
 // name of the area and one line on it.
 const AREAS = [
@@ -39,11 +39,11 @@ const CY = 136;
 const pt = (x: number, y: number, z: number) =>
   `${(CX + (x - y) * 0.866).toFixed(1)},${(CY + (x + y) * 0.5 - z).toFixed(1)}`;
 
-const INK = "#fff";
+const INK = "#111";
 
 const stroke = {
   stroke: INK,
-  strokeWidth: 1.7,
+  strokeWidth: 1.4,
   strokeLinejoin: "round" as const,
   strokeLinecap: "round" as const,
 };
@@ -141,14 +141,14 @@ function Stage() {
       />
       <polyline
         fill="none"
-        stroke="rgba(255,255,255,0.45)"
+        stroke="rgba(0,0,0,0.35)"
         strokeWidth={1}
         strokeDasharray="4 4"
         points={[at(-260, -42), at(260, -42)].join(" ")}
       />
       <polyline
         fill="none"
-        stroke="rgba(255,255,255,0.45)"
+        stroke="rgba(0,0,0,0.35)"
         strokeWidth={1}
         strokeDasharray="4 4"
         points={[at(-260, 42), at(260, 42)].join(" ")}
@@ -291,7 +291,7 @@ export function Focus() {
                 />
                 <svg
                   viewBox="0 0 240 240"
-                  className="relative block size-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]"
+                  className="relative block size-full"
                   role="img"
                   aria-label={`Line drawing for ${a.title}`}
                 >
