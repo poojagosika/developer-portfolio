@@ -6,7 +6,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 // What people she has worked with say, on black, carrying on from the dark
 // end of the tools section. Only real quotes go here, with the person's
-// name and role; the section stays off the page until there is at least one.
+// name and role. Placeholder text stands in until the real quotes arrive.
 type Testimonial = {
   quote: string;
   name: string;
@@ -15,7 +15,33 @@ type Testimonial = {
   photo?: string;
 };
 
-const TESTIMONIALS: Testimonial[] = [];
+// Placeholders: swap in the real quotes, names and roles.
+const TESTIMONIALS: Testimonial[] = [
+  {
+    quote:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    name: "Lorem Ipsum",
+    role: "Founder, Company",
+  },
+  {
+    quote:
+      "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    name: "Dolor Sit",
+    role: "Product Manager, Company",
+  },
+  {
+    quote:
+      "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+    name: "Amet Consectetur",
+    role: "Engineer, Company",
+  },
+  {
+    quote:
+      "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    name: "Tempor Incididunt",
+    role: "Mentor, Company",
+  },
+];
 
 export function Testimonials() {
   if (TESTIMONIALS.length === 0) return null;

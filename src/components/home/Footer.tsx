@@ -1,119 +1,247 @@
 "use client";
 
-import { useRef } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { useEffect, useState, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { person } from "@/data/site";
 
-// A slow ticker of short facts under the big line, drawn twice so it can
-// slide one copy's width and start over without a seam.
-const TICKER = [
-  "Open to full-stack roles",
-  "Backend",
-  "AI",
-  "Cloud",
-  "Based in Hyderabad, India",
-  "I reply within 8 hours",
-  person.email,
-];
+const ease = [0.22, 1, 0.36, 1] as const;
+// How long each link stays highlighted before the next one.
+const HOLD = 3600;
 
-function TickerRow({ hidden = false }: { hidden?: boolean }) {
+// GitHub and X marks from Simple Icons (CC0), 24×24 viewBox.
+const GITHUB =
+  "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12";
+const X =
+  "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z";
+
+function Mark({ path }: { path: string }) {
   return (
-    <ul
-      className="flex shrink-0 items-center gap-8 pr-8"
-      aria-hidden={hidden || undefined}
-    >
-      {TICKER.map((t) => (
-        <li key={t} className="flex items-center gap-8 whitespace-nowrap">
-          <span>{t}</span>
-          <svg
-            viewBox="0 0 12 12"
-            className="size-3 fill-[#ef8a22]"
-            aria-hidden="true"
-          >
-            <path d="M6 0l1.2 4.8L12 6 7.2 7.2 6 12 4.8 7.2 0 6l4.8-1.2z" />
-          </svg>
-        </li>
-      ))}
-    </ul>
+    <svg viewBox="0 0 24 24" className="size-3 fill-white" aria-hidden="true">
+      <path d={path} />
+    </svg>
   );
 }
 
-const SOCIAL = [
-  { label: "GitHub", href: person.links.github },
-  { label: "LinkedIn", href: person.links.linkedin },
-  { label: "X", href: person.links.x },
-  { label: "Email", href: `mailto:${person.email}` },
-  { label: "Resume", href: "/resume/" },
+// The head of each preview card: her photo, her name and a line under it.
+function Who({ line }: { line: string }) {
+  return (
+    <div className="flex items-center gap-3">
+      <img
+        src="/pooja.jpg"
+        alt=""
+        width={40}
+        height={40}
+        loading="lazy"
+        className="size-10 rounded-full object-cover"
+      />
+      <div>
+        <p className="text-[14px] leading-[20px] text-white">{person.name}</p>
+        <p className="text-[12px] leading-[18px] text-white/55">{line}</p>
+      </div>
+    </div>
+  );
+}
+
+type Item = {
+  label: string;
+  href: string;
+  site: string;
+  icon: ReactNode;
+  body: ReactNode;
+};
+
+// Where to find her, each with a small preview of what the link opens.
+const ITEMS: Item[] = [
+  {
+    label: "GitHub",
+    href: person.links.github,
+    site: "github.com/poojagosika",
+    icon: <Mark path={GITHUB} />,
+    body: (
+      <>
+        <Who line="@poojagosika" />
+        <p className="mt-4 text-[12px] leading-[18px] text-white/70">
+          Full-stack engineer. Core contributor to CodeRoutine with 180+
+          commits.
+        </p>
+      </>
+    ),
+  },
+  {
+    label: "LinkedIn",
+    href: person.links.linkedin,
+    site: "linkedin.com/in/poojagosika",
+    icon: (
+      <span className="flex size-3 items-center justify-center rounded-[2px] bg-white text-[8px] leading-none font-medium text-black">
+        in
+      </span>
+    ),
+    body: (
+      <>
+        <Who line="Lead Software Engineer at Upivot" />
+        <p className="mt-4 text-[12px] leading-[18px] text-white/70">
+          Hyderabad, India. Backend, AI and cloud for 2 live products.
+        </p>
+      </>
+    ),
+  },
+  {
+    label: "X",
+    href: person.links.x,
+    site: "x.com/0xPoojaDev",
+    icon: <Mark path={X} />,
+    body: (
+      <>
+        <Who line="@0xPoojaDev" />
+        <p className="mt-4 text-[12px] leading-[18px] text-white/70">
+          Notes on what I build and ship.
+        </p>
+      </>
+    ),
+  },
+  {
+    label: "Email",
+    href: `mailto:${person.email}`,
+    site: person.email,
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        className="size-3 fill-none stroke-white stroke-2"
+        aria-hidden="true"
+      >
+        <rect x="3" y="5" width="18" height="14" rx="1" />
+        <path d="M3 6l9 7 9-7" />
+      </svg>
+    ),
+    body: (
+      <>
+        <Who line={person.email} />
+        <p className="mt-4 text-[12px] leading-[18px] text-white/70">
+          Every message notifies me right away. I reply within 8 hours.
+        </p>
+      </>
+    ),
+  },
+  {
+    label: "Resume",
+    href: "/resume/",
+    site: "poojagosika.com/resume",
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        className="size-3 fill-none stroke-white stroke-2"
+        aria-hidden="true"
+      >
+        <path d="M6 3h8l4 4v14H6z" />
+        <path d="M9 12h6M9 16h6" />
+      </svg>
+    ),
+    body: (
+      <>
+        <Who line="Full-Stack Engineer" />
+        <p className="mt-4 text-[12px] leading-[18px] text-white/70">
+          3+ years. Upivot, InterviewPrepUp and Accenture.
+        </p>
+      </>
+    ),
+  },
 ];
 
-// The footer, on black. First a line that fills the width, "Let's Connect",
-// which grows to full size as it scrolls into view, and a ticker under it.
-// Below a rule, the small print: copyright, where to find her, and a way
-// back to the top.
+// The footer, on black: a preview card of one of her links, the copyright
+// and the links under a thin rule. The links take turns: one is boxed with a
+// small rectangle that fills as a timer, and the card above shows where it
+// goes, then the next one takes over. Hovering or focusing a link shows its
+// card and holds it.
 export function Footer() {
-  const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end end"],
-  });
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 0.9],
-    reduce ? [1, 1] : [0.6, 1],
-  );
+  const [active, setActive] = useState(0);
+  const [held, setHeld] = useState(false);
   const year = new Date().getFullYear();
+
+  useEffect(() => {
+    if (reduce || held) return;
+    const id = setTimeout(() => setActive((a) => (a + 1) % ITEMS.length), HOLD);
+    return () => clearTimeout(id);
+  }, [active, held, reduce]);
+
+  const item = ITEMS[active];
+  const hold = (i: number) => {
+    setActive(i);
+    setHeld(true);
+  };
 
   return (
     <footer data-nav-tone="dark" className="relative z-10 bg-black text-white">
-      <div ref={ref} className="overflow-hidden pt-[clamp(96px,14svh,160px)]">
-        <motion.a
-          href={`mailto:${person.email}`}
-          style={{ scale }}
-          className="block origin-bottom text-center text-[clamp(52px,15.2vw,232px)] leading-[0.86] font-medium tracking-[-0.055em] whitespace-nowrap transition-colors hover:text-[#f8b24b]"
-        >
-          Let&apos;s Connect
-        </motion.a>
-        <div className="pg-ticker mt-[clamp(32px,5vw,64px)] border-y border-white/15 text-[14px] leading-[20px] text-white/70">
-          <div className="pg-ticker-track py-4 [animation-duration:40s]">
-            <TickerRow />
-            <TickerRow hidden />
+      <div className="pg-grid mx-auto px-4 pt-[clamp(96px,14svh,160px)] pb-8">
+        {/* The preview of the boxed link. */}
+        <div className="flex md:justify-end">
+          <div className="relative h-[156px] w-full max-w-[320px] overflow-hidden border border-white/10 bg-[#0b0b0b]">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.a
+                key={item.label}
+                href={item.href}
+                {...(item.href.startsWith("http")
+                  ? { target: "_blank", rel: "noopener" }
+                  : {})}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.5, ease }}
+                className="absolute inset-0 flex flex-col p-4"
+                aria-label={`${item.label}: ${item.site}`}
+              >
+                <span className="flex items-center gap-2 text-[12px] leading-[18px] text-white/55">
+                  {item.icon}
+                  {item.site}
+                </span>
+                <span className="mt-4 block">{item.body}</span>
+              </motion.a>
+            </AnimatePresence>
           </div>
         </div>
-      </div>
 
-      {/* The part under the rule, on the hero's edges. */}
-      <div className="pg-grid mx-auto px-4 pt-6 pb-8">
-        <div className="flex flex-col gap-6 text-[12px] leading-[18px] md:flex-row md:items-start md:justify-between">
+        <div className="mt-6 flex flex-col gap-4 border-t border-white/15 pt-4 text-[12px] leading-[18px] md:flex-row md:items-center md:justify-between">
           <p className="text-white/60">
             © {year} {person.name}
           </p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
-            {SOCIAL.map((s) => (
-              <li key={s.label}>
+          <ul
+            className="-mx-2 flex flex-wrap gap-1"
+            onPointerLeave={() => setHeld(false)}
+          >
+            {ITEMS.map((it, i) => (
+              <li key={it.label}>
                 <a
-                  href={s.href}
-                  {...(s.href.startsWith("http")
+                  href={it.href}
+                  {...(it.href.startsWith("http")
                     ? { target: "_blank", rel: "noopener" }
                     : {})}
-                  className="text-white/70 transition-colors hover:text-white"
+                  onPointerEnter={() => hold(i)}
+                  onFocus={() => hold(i)}
+                  onBlur={() => setHeld(false)}
+                  className={`relative block overflow-hidden border px-2 py-1 transition-colors ${
+                    i === active
+                      ? "border-white/40 text-white"
+                      : "border-transparent text-white/60 hover:text-white"
+                  }`}
                 >
-                  {s.label}
+                  {it.label}
+                  {i === active && !reduce && (
+                    <motion.span
+                      key={`${active}-${held}`}
+                      aria-hidden
+                      className="absolute inset-x-0 bottom-0 h-px origin-left bg-[#ef8a22]"
+                      initial={{ scaleX: held ? 1 : 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{
+                        duration: held ? 0 : HOLD / 1000,
+                        ease: "linear",
+                      }}
+                    />
+                  )}
                 </a>
               </li>
             ))}
           </ul>
-          <a
-            href="#top"
-            className="text-white/70 transition-colors hover:text-white"
-          >
-            Back to top ↑
-          </a>
         </div>
       </div>
     </footer>

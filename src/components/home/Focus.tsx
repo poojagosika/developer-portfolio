@@ -1,35 +1,31 @@
 "use client";
 
-import { createContext, useContext } from "react";
 import { motion } from "motion/react";
 import { person } from "@/data/site";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 // What she works on: three areas, each with a numbered square holding an
-// isometric drawing in white lines over streaks of warm colour, then the
+// isometric drawing in white outline over blurred streaks of colour, then the
 // name of the area and one line on it.
 const AREAS = [
   {
     title: "Backend Systems",
     body: "Node.js APIs, payments and real-time",
     scene: "backend",
-    streaks: ["#050505", "#161616", "#2b2b2b", "#3a1a08", "#0c0c0c"],
-    faces: { top: "#202020", left: "#151515", right: "#0b0b0b" },
+    bg: "/focus/streak-green.webp",
   },
   {
     title: "AI Integrations",
     body: "LLM features and speech-to-text",
     scene: "ai",
-    streaks: ["#2f1103", "#5c2105", "#933c08", "#d2620e", "#ef8a22"],
-    faces: { top: "#8f3a08", left: "#722e06", right: "#572304" },
+    bg: "/focus/streak-blue.webp",
   },
   {
     title: "Cloud & DevOps",
     body: "AWS deploys with Docker and CI/CD",
     scene: "cloud",
-    streaks: ["#933c08", "#d2620e", "#ef8a22", "#f8b24b", "#fcd47f"],
-    faces: { top: "#c96a16", left: "#ad5810", right: "#8f460b" },
+    bg: "/focus/streak-red.webp",
   },
 ] as const;
 
@@ -43,14 +39,7 @@ const pt = (x: number, y: number, z: number) =>
   `${(CX + (x - y) * 0.866).toFixed(1)},${(CY + (x + y) * 0.5 - z).toFixed(1)}`;
 
 const INK = "#fff";
-const DARK = "#111";
 
-// The face colours of the boxes, per square.
-const Faces = createContext({
-  top: "#202020",
-  left: "#151515",
-  right: "#0b0b0b",
-});
 const stroke = {
   stroke: INK,
   strokeWidth: 1.3,
@@ -66,9 +55,6 @@ function Box({
   w,
   d,
   h,
-  top,
-  left,
-  right,
 }: {
   x: number;
   y: number;
@@ -76,18 +62,11 @@ function Box({
   w: number;
   d: number;
   h: number;
-  top?: string;
-  left?: string;
-  right?: string;
 }) {
-  const f = useContext(Faces);
-  left ??= f.left;
-  right ??= f.right;
-  top ??= f.top;
   return (
     <g {...stroke}>
       <polygon
-        fill={left}
+        fill="none"
         points={[
           pt(x, y + d, z),
           pt(x + w, y + d, z),
@@ -96,7 +75,7 @@ function Box({
         ].join(" ")}
       />
       <polygon
-        fill={right}
+        fill="none"
         points={[
           pt(x + w, y, z),
           pt(x + w, y + d, z),
@@ -105,7 +84,7 @@ function Box({
         ].join(" ")}
       />
       <polygon
-        fill={top}
+        fill="none"
         points={[
           pt(x, y, z + h),
           pt(x + w, y, z + h),
@@ -123,13 +102,11 @@ function Light({
   y,
   z,
   className,
-  fill = INK,
 }: {
   x: number;
   y: number;
   z: number;
   className?: string;
-  fill?: string;
 }) {
   const [cx, cy] = pt(x, y, z).split(",").map(Number);
   return (
@@ -138,7 +115,9 @@ function Light({
       cy={cy}
       rx={2.6}
       ry={2.2}
-      fill={fill}
+      fill="none"
+      stroke={INK}
+      strokeWidth={1}
       className={className}
     />
   );
@@ -154,8 +133,7 @@ function Stage() {
   return (
     <>
       <polygon
-        fill="#fff"
-        fillOpacity={0.1}
+        fill="none"
         points={[at(-260, -52), at(260, -52), at(260, 52), at(-260, 52)].join(
           " ",
         )}
@@ -187,9 +165,9 @@ function Drawing({ scene }: { scene: Scene }) {
       <>
         <Stage />
         <Box x={-38} y={-38} z={10} w={76} d={76} h={20} />
-        <Box x={-38} y={-38} z={36} w={76} d={76} h={20} left={INK} />
-        <Light x={-24} y={38} z={46} fill={DARK} />
-        <Light x={-12} y={38} z={46} fill={DARK} className="pg-focus-blink" />
+        <Box x={-38} y={-38} z={36} w={76} d={76} h={20} />
+        <Light x={-24} y={38} z={46} />
+        <Light x={-12} y={38} z={46} className="pg-focus-blink" />
         <Light x={-24} y={38} z={20} />
         <Light x={-12} y={38} z={20} />
         <g className="pg-focus-bob">
@@ -219,9 +197,9 @@ function Drawing({ scene }: { scene: Scene }) {
         {pins.map((p) => (
           <Box key={`f${p}`} x={p - 3} y={36} z={10} w={6} d={12} h={4} />
         ))}
-        <Box x={-20} y={-20} z={20} w={40} d={40} h={6} top={INK} />
+        <Box x={-20} y={-20} z={20} w={40} d={40} h={6} />
         <g className="pg-focus-bob">
-          <Box x={-11} y={-11} z={52} w={22} d={22} h={22} right={INK} />
+          <Box x={-11} y={-11} z={52} w={22} d={22} h={22} />
         </g>
       </>
     );
@@ -232,10 +210,10 @@ function Drawing({ scene }: { scene: Scene }) {
   return (
     <>
       <Stage />
-      <Box x={-44} y={-4} z={10} w={40} d={40} h={28} left={INK} />
+      <Box x={-44} y={-4} z={10} w={40} d={40} h={28} />
       <Box x={4} y={-44} z={10} w={40} d={40} h={28} />
       <Box x={4} y={4} z={10} w={40} d={40} h={28} />
-      <Box x={-20} y={-20} z={38} w={40} d={40} h={24} left={INK} />
+      <Box x={-20} y={-20} z={38} w={40} d={40} h={24} />
       <line
         x1={cx}
         y1={cy + 16}
@@ -254,40 +232,6 @@ function Drawing({ scene }: { scene: Scene }) {
         />
       </g>
     </>
-  );
-}
-
-// Vertical streaks of colour, blurred sideways, like a long exposure of
-// grass. The widths and colours come from a small fixed sequence, so every
-// render draws the same picture.
-function Streaks({
-  colors,
-  seed,
-}: {
-  colors: readonly string[];
-  seed: number;
-}) {
-  let n = seed * 9301;
-  const next = () => {
-    n = (n * 9301 + 49297) % 233280;
-    return n / 233280;
-  };
-  const stops: string[] = [];
-  let x = 0;
-  while (x < 100) {
-    const c = colors[Math.floor(next() * colors.length)];
-    const w = 1.5 + next() * 6;
-    stops.push(`${c} ${x.toFixed(1)}%`, `${c} ${(x + w).toFixed(1)}%`);
-    x += w;
-  }
-  return (
-    <div aria-hidden className="absolute inset-0">
-      <div
-        className="absolute -inset-[6%] blur-[7px]"
-        style={{ background: `linear-gradient(90deg, ${stops.join(", ")})` }}
-      />
-      <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.35),transparent_35%,transparent_65%,rgba(0,0,0,0.4))]" />
-    </div>
   );
 }
 
@@ -335,7 +279,15 @@ export function Focus() {
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="relative mt-2 aspect-square overflow-hidden bg-black">
-                <Streaks colors={a.streaks} seed={i + 1} />
+                <img
+                  src={a.bg}
+                  alt=""
+                  width={800}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 size-full object-cover"
+                />
                 <svg
                   viewBox="0 0 240 240"
                   className="relative block size-full"
@@ -343,9 +295,7 @@ export function Focus() {
                   aria-label={`Line drawing for ${a.title}`}
                 >
                   <g transform="translate(120 128) scale(0.8) translate(-120 -120)">
-                    <Faces.Provider value={a.faces}>
-                      <Drawing scene={a.scene} />
-                    </Faces.Provider>
+                    <Drawing scene={a.scene} />
                   </g>
                 </svg>
               </div>
