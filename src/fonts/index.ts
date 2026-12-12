@@ -1,7 +1,7 @@
 import { Anek_Telugu } from "next/font/google";
 import localFont from "next/font/local";
 
-// The face for the whole /home page: Switzer, by the Indian Type Foundry
+// The face for the site: Switzer, by the Indian Type Foundry
 // (Fontshare, free licence), served from this site.
 export const switzer = localFont({
   src: [

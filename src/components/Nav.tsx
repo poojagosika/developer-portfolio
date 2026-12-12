@@ -114,7 +114,7 @@ export function Nav({
             <li>
               <a
                 ref={logoRef}
-                href="/home/"
+                href="/"
                 aria-label="Pooja Gosika, home"
                 className="block"
                 style={{ opacity: logoVisible ? 1 : 0 }}

@@ -5,7 +5,7 @@ import { Tools } from "@/components/home/Tools";
 import { Footer } from "@/components/home/Footer";
 import { person } from "@/data/site";
 import { SITE } from "@/lib/seo";
-import { switzer } from "../home/fonts";
+import { switzer } from "@/fonts";
 
 // About her, on a white page in the site's design: the hero's column and
 // margins, Switzer and the home page's type sizes. Text and photos take

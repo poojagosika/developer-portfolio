@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
-// Eased scrolling for /home: the wheel and trackpad glide instead of jump.
+// Eased scrolling for the home page: the wheel and trackpad glide instead of jump.
 // It starts once the intro has finished (the intro holds the page still
 // until then), leaves touch scrolling to the phone, and stays off for anyone
 // who asks for less motion.

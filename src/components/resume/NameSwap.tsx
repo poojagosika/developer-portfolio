@@ -8,7 +8,7 @@ import {
   useReducedMotion,
   useTransform,
 } from "motion/react";
-import { telugu } from "@/app/home/fonts";
+import { telugu } from "@/fonts";
 
 // Her name, large, in two lines. Hovering or focusing it sweeps it into
 // Telugu (పూజ గోసిక) from left to right: a band of fine dots runs ahead of

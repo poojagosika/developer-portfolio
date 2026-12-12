@@ -7,9 +7,9 @@ import { Tools } from "@/components/home/Tools";
 import { Footer } from "@/components/home/Footer";
 import { person } from "@/data/site";
 import { SITE } from "@/lib/seo";
-import { switzer } from "../home/fonts";
+import { switzer } from "@/fonts";
 
-// Her resume as a page, in the same design as /home: the
+// Her resume as a page, in the same design as the home page: the
 // hero's column and margins, Switzer and the home page's type sizes, in the
 // light look of the home page's white sections. Laid out
 // like a printed CV: a head with her name large on the left and the summary

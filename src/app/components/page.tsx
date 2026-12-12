@@ -7,7 +7,7 @@ import { GardenCard } from "@/components/garden/GardenCard";
 import { ITEMS, LIBRARY, docsUrl } from "@/components/garden/data";
 import { person } from "@/data/site";
 import { SITE } from "@/lib/seo";
-import { switzer } from "../home/fonts";
+import { switzer } from "@/fonts";
 
 // Components she built for her React library, ui.deliverwebsite.com, laid out
 // as a garden: a short intro, then a grid of cards, each with the component

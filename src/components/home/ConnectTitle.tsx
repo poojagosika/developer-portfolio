@@ -11,7 +11,7 @@ import {
   type MotionValue,
 } from "motion/react";
 import { person } from "@/data/site";
-import { switzerVariable } from "@/app/home/fonts";
+import { switzerVariable } from "@/fonts";
 
 // "Let's Connect" on two lines, "Let's" in the heaviest weight and "Connect"
 // in the lightest. Letters near the pointer swap weight: heavy ones thin out,

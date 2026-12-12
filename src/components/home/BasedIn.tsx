@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { telugu } from "@/app/home/fonts";
+import { telugu } from "@/fonts";
 
 const HOLD = 1000; // how long each spelling stays, in ms
 
