@@ -16,7 +16,7 @@ import {
   type MotionStyle,
   type MotionValue,
 } from "motion/react";
-import { person } from "@/data/site";
+import { ConnectTitle } from "./ConnectTitle";
 import { TOOL_ICONS } from "./toolIcons";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -244,20 +244,9 @@ export function Tools() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 1, ease }}
-            className="text-[clamp(56px,11vw,150px)] leading-[0.88] font-medium tracking-[-0.045em]"
+            className="text-[clamp(56px,11vw,150px)] leading-[0.88] tracking-[-0.02em]"
           >
-            <a
-              href={`mailto:${person.email}`}
-              onPointerEnter={() => setLift(true)}
-              onPointerLeave={() => setLift(false)}
-              onFocus={() => setLift(true)}
-              onBlur={() => setLift(false)}
-              className="pg-connect inline-block"
-            >
-              <span className="pg-connect-line">Let&apos;s</span>
-              <br />
-              <span className="pg-connect-line">Connect</span>
-            </a>
+            <ConnectTitle onLift={setLift} />
           </motion.h2>
         </div>
       </div>

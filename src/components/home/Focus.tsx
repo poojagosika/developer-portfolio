@@ -6,27 +6,29 @@ import { person } from "@/data/site";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 // What she works on: three areas, each with a numbered square holding an
-// isometric drawing in black outline over light colour seen through fluted
-// glass, then the
-// name of the area and one line on it.
+// isometric drawing over light colour seen through fluted glass, outlined in
+// a deep shade of that colour, then the name of the area and one line on it.
 const AREAS = [
   {
     title: "Backend Systems",
     body: "Node.js APIs, payments and real-time",
     scene: "backend",
     bg: "/focus/glass-green.webp",
+    ink: "#2f4a12",
   },
   {
     title: "AI Integrations",
     body: "LLM features and speech-to-text",
     scene: "ai",
     bg: "/focus/glass-blue.webp",
+    ink: "#14335e",
   },
   {
     title: "Cloud & DevOps",
     body: "AWS deploys with Docker and CI/CD",
     scene: "cloud",
     bg: "/focus/glass-red.webp",
+    ink: "#6b1a0c",
   },
 ] as const;
 
@@ -39,7 +41,8 @@ const CY = 136;
 const pt = (x: number, y: number, z: number) =>
   `${(CX + (x - y) * 0.866).toFixed(1)},${(CY + (x + y) * 0.5 - z).toFixed(1)}`;
 
-const INK = "#111";
+// Lines take the square's ink through currentColor.
+const INK = "currentColor";
 
 const stroke = {
   stroke: INK,
@@ -141,14 +144,16 @@ function Stage() {
       />
       <polyline
         fill="none"
-        stroke="rgba(0,0,0,0.35)"
+        stroke={INK}
+        strokeOpacity={0.4}
         strokeWidth={1}
         strokeDasharray="4 4"
         points={[at(-260, -42), at(260, -42)].join(" ")}
       />
       <polyline
         fill="none"
-        stroke="rgba(0,0,0,0.35)"
+        stroke={INK}
+        strokeOpacity={0.4}
         strokeWidth={1}
         strokeDasharray="4 4"
         points={[at(-260, 42), at(260, 42)].join(" ")}
@@ -292,6 +297,7 @@ export function Focus() {
                 <svg
                   viewBox="0 0 240 240"
                   className="relative block size-full"
+                  style={{ color: a.ink }}
                   role="img"
                   aria-label={`Line drawing for ${a.title}`}
                 >
