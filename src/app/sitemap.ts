@@ -13,6 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${SITE.url}/pooja.jpg`],
     },
     {
+      url: `${SITE.url}/about/`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${SITE.url}/resume/`,
       lastModified: new Date(),
       changeFrequency: "monthly",

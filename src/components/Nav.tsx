@@ -6,7 +6,8 @@ import { useClock } from "@/lib/useClock";
 
 type Link = { label: string; href: string; external?: boolean };
 
-const ABOUT: Link = { label: "about", href: "#about" };
+// About her, as its own page (app/about).
+const ABOUT: Link = { label: "about", href: "/about/" };
 // Her React component library, ui.deliverwebsite.com.
 const COMPONENTS: Link = { label: "components", href: "#components" };
 // Her resume, as a page in the site's own design (app/resume).
