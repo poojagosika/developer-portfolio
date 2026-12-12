@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { Nav } from "@/components/Nav";
-import { CtaButton } from "@/components/ui/CtaButton";
 import { person } from "@/data/site";
 import { SITE } from "@/lib/seo";
 import { switzer } from "../home/fonts";
 
 // Her resume as a page, in the same design as /home: the black canvas, the
-// hero's column and margins, Switzer, 12px labels and outlined pills. The
-// words are the ones on her PDF, which can still be downloaded.
+// hero's column and margins, Switzer and the home page's type sizes. Laid out
+// like a printed CV: a head with her name large on the left and the summary
+// and key facts on the right, then numbered sections whose rows run across
+// the column under a hairline. The words are the ones on her PDF, which can
+// still be downloaded.
 const DESCRIPTION =
   "Resume of Pooja Gosika, full-stack engineer with 3+ years of experience. Sole engineer at Upivot, owning the backend behind 2 live products used by 100+ product managers.";
 
@@ -209,23 +211,55 @@ const CONTACT = [
   { label: person.email, href: `mailto:${person.email}` },
 ];
 
+// A section: a small numbered label, then its rows.
 function Section({
+  n,
   title,
   children,
-  className = "",
 }: {
+  n: number;
   title: string;
   children: ReactNode;
-  className?: string;
 }) {
   return (
-    <section
-      aria-label={title}
-      className={`border-t border-white/10 pt-6 ${className}`}
-    >
-      <h2 className="text-[12px] leading-[18px] text-white/50">{title}</h2>
-      <div className="mt-4">{children}</div>
+    <section aria-label={title} className="mt-[clamp(72px,10svh,120px)]">
+      <h2 className="text-[12px] leading-[18px] text-white/50">
+        {title} / {String(n).padStart(2, "0")}
+      </h2>
+      <div className="mt-6">{children}</div>
     </section>
+  );
+}
+
+// One row: a hairline across the column, a number on the left, then the
+// main part and the details in a 12-column grid. The current role carries a
+// small orange tag at the end of its line.
+function Row({
+  i,
+  main,
+  children,
+  current = false,
+}: {
+  i: number;
+  main: ReactNode;
+  children: ReactNode;
+  current?: boolean;
+}) {
+  return (
+    <li className="relative border-t border-white/15 pt-6 pb-10">
+      {current && (
+        <span className="absolute -top-[9px] right-0 bg-black pl-3 text-[12px] leading-[18px] text-[#f8b24b]">
+          Current
+        </span>
+      )}
+      <div className="grid gap-x-4 gap-y-4 md:grid-cols-12">
+        <span className="text-[12px] leading-[18px] text-white/40 md:col-span-1">
+          {String(i + 1).padStart(2, "0")}
+        </span>
+        <div className="md:col-span-4">{main}</div>
+        <div className="md:col-span-7">{children}</div>
+      </div>
+    </li>
   );
 }
 
@@ -236,6 +270,18 @@ function Pill({ children }: { children: ReactNode }) {
     </li>
   );
 }
+
+const FACTS = [
+  { label: "Experience", value: "3+ years" },
+  { label: "Focus", value: "Backend, AI and cloud" },
+  { label: "Based in", value: "Hyderabad, India" },
+  {
+    label: "Languages",
+    value: LANGUAGES.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(
+      ", ",
+    ),
+  },
+];
 
 export default function ResumePage() {
   return (
@@ -248,166 +294,201 @@ export default function ResumePage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }}
         />
         <Nav />
-        <main className="pg-grid mx-auto px-4 pt-[clamp(96px,14svh,160px)] pb-[clamp(96px,14svh,160px)]">
-          {/* The head: name and role, how to reach her, and the PDF. */}
-          <header className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h1 className="text-[32px] leading-[36px] font-medium tracking-[-0.03em] md:text-[44px] md:leading-[48px]">
-                {person.name}
+        <main className="pg-grid mx-auto px-4 pt-[clamp(96px,14svh,160px)] pb-10">
+          {/* The top line: what this is, and the PDF. */}
+          <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-4 text-[12px] leading-[18px]">
+            <p className="text-white/50">
+              Resume <span className="text-[#ef8a22]">·</span> 2026
+            </p>
+            <a
+              href={PDF}
+              target="_blank"
+              rel="noopener"
+              className="text-white/70 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+            >
+              Download PDF ↓
+            </a>
+          </div>
+
+          {/* The head: name and role on the left, summary and facts on the right. */}
+          <header className="mt-12 grid gap-x-4 gap-y-10 md:grid-cols-12">
+            <div className="md:col-span-6">
+              <h1 className="text-[clamp(40px,5vw,56px)] leading-[0.95] tracking-[-0.03em]">
+                Pooja
+                <br />
+                Gosika<span className="text-[#ef8a22]">.</span>
               </h1>
-              <p className="mt-2 text-[16px] leading-[22px] text-white/55">
+              <p className="mt-4 text-[16px] leading-[22px] text-white/55">
                 Full-Stack Engineer
               </p>
             </div>
-            <CtaButton href={PDF} external>
-              Download PDF
-            </CtaButton>
-          </header>
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[12px] leading-[18px]">
-            {CONTACT.map((c) => (
-              <li key={c.label}>
-                <a
-                  href={c.href}
-                  {...(c.href.startsWith("http")
-                    ? { target: "_blank", rel: "noopener" }
-                    : {})}
-                  className="text-white/70 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
-                >
-                  {c.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-12 grid gap-x-4 gap-y-10 md:grid-cols-6">
-            <div className="flex flex-col gap-10 md:col-span-4">
-              <Section title="Summary">
-                <p className="text-[16px] leading-[24px] text-pretty text-white/70">
-                  <Rich text="Full-stack engineer with 3+ years of experience. Sole engineer at Upivot, working directly with the founder, an ex-Amazon Senior PM. I own the backend behind 2 live products used by 100+ product managers, helping **grow revenue 12% over last year**." />
-                </p>
-              </Section>
-
-              <Section title="Experience">
-                <ol className="flex flex-col gap-10">
-                  {ROLES.map((r) => (
-                    <li key={r.company}>
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                        <h3 className="text-[16px] leading-[22px] font-medium">
-                          {r.title},{" "}
-                          <a
-                            href={r.url}
-                            target="_blank"
-                            rel="noopener"
-                            className="underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white"
-                          >
-                            {r.company}
-                          </a>
-                        </h3>
-                        <p className="text-[12px] leading-[18px] text-white/50">
-                          {r.dates}
-                        </p>
-                      </div>
-                      <ul className="mt-3 flex flex-col gap-2">
-                        {r.points.map((pt) => (
-                          <li
-                            key={pt}
-                            className="grid grid-cols-[16px_1fr] text-[14px] leading-[21px] text-white/65"
-                          >
-                            <span aria-hidden className="text-white/35">
-                              –
-                            </span>
-                            <span>
-                              <Rich text={pt} />
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </li>
-                  ))}
-                </ol>
-              </Section>
-
-              <Section title="Projects">
-                <ul className="flex flex-col gap-5">
-                  {PROJECTS.map((p) => (
-                    <li key={p.name}>
-                      <h3 className="text-[16px] leading-[22px] font-medium">
-                        {p.name}{" "}
-                        <span className="text-[12px] font-normal text-white/50">
-                          · {p.stack}
-                        </span>
-                      </h3>
-                      <p className="mt-1 text-[14px] leading-[21px] text-white/65">
-                        <Rich text={p.text} />
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </Section>
+            <div className="md:col-span-6">
+              <p className="text-[16px] leading-[24px] text-pretty text-white/70">
+                <Rich text="Full-stack engineer with 3+ years of experience. Sole engineer at Upivot, working directly with the founder, an ex-Amazon Senior PM. I own the backend behind 2 live products used by 100+ product managers, helping **grow revenue 12% over last year**." />
+              </p>
+              <dl className="mt-8 border-t border-white/15">
+                {FACTS.map((f) => (
+                  <div
+                    key={f.label}
+                    className="grid grid-cols-[96px_1fr] gap-4 border-b border-white/15 py-3 text-[12px] leading-[18px]"
+                  >
+                    <dt className="text-white/50">{f.label}</dt>
+                    <dd className="text-white/85">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
+          </header>
 
-            <aside className="flex flex-col gap-10 md:col-span-2">
-              <Section title="Strengths">
-                <p className="text-[14px] leading-[21px] text-white/65">
-                  1 engineer, 2 live products: frontend, backend, AI and cloud.
-                  100+ product managers rely on the platform I built and worked
-                  on. I track logs and fix issues before users raise them. Event
-                  analytics on clicks, scroll depth and watch time settle
-                  refunds.
+          <Section n={1} title="Experience">
+            <ol>
+              {ROLES.map((r, i) => (
+                <Row
+                  key={r.company}
+                  i={i}
+                  current={r.dates.endsWith("Present")}
+                  main={
+                    <>
+                      <h3 className="text-[22px] leading-[28px] tracking-[-0.02em]">
+                        <a
+                          href={r.url}
+                          target="_blank"
+                          rel="noopener"
+                          className="transition-colors hover:text-[#f8b24b]"
+                        >
+                          {r.company}
+                        </a>
+                      </h3>
+                      <p className="mt-1 text-[12px] leading-[18px] text-[#f8b24b]">
+                        {r.title}
+                      </p>
+                      <p className="mt-3 text-[12px] leading-[18px] text-white/50">
+                        {r.dates}
+                      </p>
+                    </>
+                  }
+                >
+                  <ul className="flex flex-col gap-2">
+                    {r.points.map((pt) => (
+                      <li
+                        key={pt}
+                        className="grid grid-cols-[16px_1fr] text-[14px] leading-[21px] text-white/65"
+                      >
+                        <span aria-hidden className="text-white/35">
+                          –
+                        </span>
+                        <span>
+                          <Rich text={pt} />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </Row>
+              ))}
+            </ol>
+          </Section>
+
+          <Section n={2} title="Projects">
+            <ol>
+              {PROJECTS.map((p, i) => (
+                <Row
+                  key={p.name}
+                  i={i}
+                  main={
+                    <>
+                      <h3 className="text-[22px] leading-[28px] tracking-[-0.02em]">
+                        {p.name}
+                      </h3>
+                      <p className="mt-1 text-[12px] leading-[18px] text-[#f8b24b]">
+                        {p.stack}
+                      </p>
+                    </>
+                  }
+                >
+                  <p className="text-[14px] leading-[21px] text-white/65">
+                    <Rich text={p.text} />
+                  </p>
+                </Row>
+              ))}
+            </ol>
+          </Section>
+
+          <Section n={3} title="Skills">
+            <ol>
+              {SKILLS.map((g, i) => (
+                <Row
+                  key={g.group}
+                  i={i}
+                  main={
+                    <h3 className="text-[16px] leading-[22px]">{g.group}</h3>
+                  }
+                >
+                  <ul className="flex flex-wrap gap-1.5">
+                    {g.items.map((it) => (
+                      <Pill key={it}>{it}</Pill>
+                    ))}
+                  </ul>
+                </Row>
+              ))}
+            </ol>
+          </Section>
+
+          <Section n={4} title="Strengths">
+            <div className="grid gap-x-4 border-t border-white/15 pt-6 md:grid-cols-12">
+              <p className="text-[16px] leading-[24px] text-pretty text-white/70 md:col-span-7 md:col-start-6">
+                1 engineer, 2 live products: frontend, backend, AI and cloud.
+                100+ product managers rely on the platform I built and worked
+                on. I track logs and fix issues before users raise them. Event
+                analytics on clicks, scroll depth and watch time settle refunds.
+              </p>
+            </div>
+          </Section>
+
+          <Section n={5} title="Education">
+            <div className="grid gap-x-4 border-t border-white/15 pt-10 md:grid-cols-12">
+              <div className="md:col-span-8 md:col-start-5">
+                <h3 className="text-[clamp(40px,5vw,56px)] leading-[1.05] tracking-[-0.03em] text-balance">
+                  B.Tech
+                  <br />
+                  <span className="text-[#f8b24b]">
+                    Electronics and Communication Engineering
+                  </span>
+                </h3>
+                <p className="mt-6 text-[14px] leading-[21px] text-white/70">
+                  Sphoorthy Engineering College, JNTU Hyderabad
                 </p>
-              </Section>
+                <p className="mt-1 text-[12px] leading-[18px] text-white/50">
+                  2018 – 2022
+                </p>
+                <p className="mt-8 text-[14px] leading-[21px] text-white/70">
+                  Cybersecurity
+                </p>
+                <p className="mt-1 text-[12px] leading-[18px] text-white/50">
+                  Cisco Networking Academy, certification
+                </p>
+              </div>
+            </div>
+          </Section>
 
-              <Section title="Skills">
-                <div className="flex flex-col gap-5">
-                  {SKILLS.map((g) => (
-                    <div key={g.group}>
-                      <h3 className="text-[14px] leading-[20px]">{g.group}</h3>
-                      <ul className="mt-2 flex flex-wrap gap-1.5">
-                        {g.items.map((it) => (
-                          <Pill key={it}>{it}</Pill>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </Section>
-
-              <Section title="Education and certifications">
-                <div className="flex flex-col gap-4">
-                  <div>
-                    <h3 className="text-[14px] leading-[20px] font-medium">
-                      B.Tech, Electronics and Communication Engineering
-                    </h3>
-                    <p className="mt-1 text-[12px] leading-[18px] text-white/50">
-                      Sphoorthy Engineering College, JNTU Hyderabad · 2018 –
-                      2022
-                    </p>
-                  </div>
-                  <div>
-                    <h3 className="text-[14px] leading-[20px] font-medium">
-                      Cybersecurity
-                    </h3>
-                    <p className="mt-1 text-[12px] leading-[18px] text-white/50">
-                      Cisco Networking Academy
-                    </p>
-                  </div>
-                </div>
-              </Section>
-
-              <Section title="Languages">
-                <dl className="grid grid-cols-3 gap-4">
-                  {LANGUAGES.map((l) => (
-                    <div key={l.name}>
-                      <dt className="text-[14px] leading-[20px]">{l.name}</dt>
-                      <dd className="text-[12px] leading-[18px] text-white/50">
-                        {l.level}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </Section>
-            </aside>
-          </div>
+          {/* The last line: her name, and how to reach her. */}
+          <footer className="mt-[clamp(72px,10svh,120px)] flex flex-col gap-3 border-t border-white/15 pt-6 text-[12px] leading-[18px] md:flex-row md:items-center md:justify-between">
+            <p className="text-white/50">{person.name}</p>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {CONTACT.map((c) => (
+                <li key={c.label}>
+                  <a
+                    href={c.href}
+                    {...(c.href.startsWith("http")
+                      ? { target: "_blank", rel: "noopener" }
+                      : {})}
+                    className="text-white/70 transition-colors hover:text-white"
+                  >
+                    {c.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </footer>
         </main>
       </div>
     </MotionProvider>

@@ -6,8 +6,8 @@ import { person } from "@/data/site";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 // What she works on: three areas, each with a numbered square holding an
-// isometric line drawing, grey at the top to black at the base, over light
-// colour seen through fluted glass, then the name of the area and one line on it.
+// isometric drawing in thin black lines over light colour seen through
+// fluted glass, then the name of the area and one line on it.
 const AREAS = [
   {
     title: "Backend Systems",
@@ -38,33 +38,12 @@ const CY = 136;
 const pt = (x: number, y: number, z: number) =>
   `${(CX + (x - y) * 0.866).toFixed(1)},${(CY + (x + y) * 0.5 - z).toFixed(1)}`;
 
-// The lines fade from grey at the top of the drawing to black at its base,
-// through one gradient defined once for the section (see InkGradient).
-const INK = "url(#pg-focus-ink)";
-
-function InkGradient() {
-  return (
-    <svg aria-hidden className="absolute size-0">
-      <defs>
-        <linearGradient
-          id="pg-focus-ink"
-          gradientUnits="userSpaceOnUse"
-          x1="0"
-          y1="30"
-          x2="0"
-          y2="210"
-        >
-          <stop offset="0" stopColor="#a3a3a3" />
-          <stop offset="1" stopColor="#111" />
-        </linearGradient>
-      </defs>
-    </svg>
-  );
-}
+// Thin black lines.
+const INK = "#000";
 
 const stroke = {
   stroke: INK,
-  strokeWidth: 1.4,
+  strokeWidth: 0.9,
   strokeLinejoin: "round" as const,
   strokeLinecap: "round" as const,
 };
@@ -139,7 +118,7 @@ function Light({
       ry={2.2}
       fill="none"
       stroke={INK}
-      strokeWidth={1}
+      strokeWidth={0.8}
       className={className}
     />
   );
@@ -163,16 +142,14 @@ function Stage() {
       <polyline
         fill="none"
         stroke={INK}
-        strokeOpacity={0.45}
-        strokeWidth={1}
+        strokeWidth={0.6}
         strokeDasharray="4 4"
         points={[at(-260, -42), at(260, -42)].join(" ")}
       />
       <polyline
         fill="none"
         stroke={INK}
-        strokeOpacity={0.45}
-        strokeWidth={1}
+        strokeWidth={0.6}
         strokeDasharray="4 4"
         points={[at(-260, 42), at(260, 42)].join(" ")}
       />
@@ -244,7 +221,7 @@ function Drawing({ scene }: { scene: Scene }) {
         x2={cx}
         y2={Number(pt(0, 0, 62).split(",")[1]) - 22}
         stroke={INK}
-        strokeWidth={1.3}
+        strokeWidth={0.9}
         strokeDasharray="3 4"
         className="pg-focus-flow"
       />
@@ -266,7 +243,6 @@ export function Focus() {
       data-nav-tone="light"
       className="relative z-10 bg-white pb-[clamp(96px,14svh,160px)] text-black"
     >
-      <InkGradient />
       {/* On the hero's edges: the same column and 16px inner margin. */}
       <div className="pg-grid mx-auto px-4">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
