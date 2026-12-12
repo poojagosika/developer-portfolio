@@ -172,8 +172,9 @@ function Arc({
 // The page's orange glow, with a black dome rising from the bottom, the tools
 // she uses set along its edge and "Let's Connect" under it, which opens an
 // email. The dome starts small and grows as the section scrolls up; the glow
-// around it stays. The tiles lean toward the pointer.
-export function Tools() {
+// around it stays. The tiles lean toward the pointer. Inner pages pass
+// `compact` for a shorter fade above the dome.
+export function Tools({ compact = false }: { compact?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -206,7 +207,7 @@ export function Tools() {
       onPointerLeave={leave}
       aria-labelledby="tools-title"
       data-nav-tone="dark"
-      className="relative z-10 overflow-hidden bg-[linear-gradient(to_bottom,#fff_0%,#feebbd_12%,#f8b24b_30%,#d2620e_50%,#933c08_68%,#5c2105_80%,#2f1103_90%,#000_100%)] pt-[clamp(200px,30vw,420px)] text-white"
+      className={`relative z-10 overflow-hidden bg-[linear-gradient(to_bottom,#fff_0%,#feebbd_12%,#f8b24b_30%,#d2620e_50%,#933c08_68%,#5c2105_80%,#2f1103_90%,#000_100%)] ${compact ? "pt-[clamp(120px,16vw,240px)]" : "pt-[clamp(140px,30vw,420px)]"} text-white`}
     >
       <div className="relative mx-auto aspect-[2/1] w-[min(1100px,100vw-16px)] [--tile:clamp(34px,4.6vw,60px)]">
         {/* The dome: black, softening at its rim. */}

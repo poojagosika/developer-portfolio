@@ -98,7 +98,7 @@ export default function ComponentsPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }}
         />
         <Nav bar />
-        <main className="pg-grid mx-auto px-4 pt-[clamp(96px,14svh,160px)] pb-[clamp(96px,14svh,160px)]">
+        <main className="pg-grid mx-auto px-4 pt-[clamp(96px,14svh,160px)] pb-[clamp(40px,6svh,72px)]">
           <header className="mx-auto max-w-[440px] text-center">
             <h1 className="text-[18px] leading-[24px] font-medium tracking-[-0.01em]">
               Components
@@ -117,7 +117,7 @@ export default function ComponentsPage() {
             </p>
           </header>
 
-          <ul className="mt-10 grid gap-x-4 gap-y-10 sm:grid-cols-2 md:mt-14">
+          <ul className="mt-10 grid grid-cols-2 gap-x-2 gap-y-6 sm:gap-x-4 sm:gap-y-10 md:mt-14">
             {ITEMS.map((it) => (
               <li key={it.slug}>
                 <GardenCard item={it} />
@@ -125,7 +125,7 @@ export default function ComponentsPage() {
             ))}
           </ul>
         </main>
-        <Tools />
+        <Tools compact />
         <Footer />
       </div>
     </MotionProvider>

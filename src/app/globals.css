@@ -549,6 +549,12 @@ li:nth-child(even) > .pg-nav-word .pg-scribble {
 .pg-grid {
   width: min(752px, 100% - 32px);
 }
+/* Phones: content sits 16px in from the screen edge, the same as the nav. */
+@media (max-width: 767.98px) {
+  .pg-grid.px-4 {
+    padding-inline: 0;
+  }
+}
 /* Hero blocks rise in once the intro has finished. */
 .pg-reveal {
   opacity: 0;
@@ -690,10 +696,16 @@ html[data-intro="done"] .pg-reveal {
 .pg-projects-track {
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: 48px;
   width: min(752px, 100% - 32px);
   margin-inline: auto;
-  padding-bottom: 120px;
+  padding-bottom: 64px;
+}
+@media (min-width: 768px) {
+  .pg-projects-track {
+    gap: 64px;
+    padding-bottom: 120px;
+  }
 }
 .pg-project-img {
   aspect-ratio: 40 / 21;
@@ -875,7 +887,7 @@ html[data-intro="done"] .pg-reveal {
    white. `data-flip` runs it the other way, white back into black.
    --pg-grow (components/home/Band.tsx) stretches it up to 30% on scroll. */
 .pg-band {
-  height: calc(clamp(160px, 15vw, 300px) * var(--pg-grow, 1));
+  height: calc(clamp(120px, 15vw, 300px) * var(--pg-grow, 1));
   background: linear-gradient(
     to bottom,
     #000 0%,

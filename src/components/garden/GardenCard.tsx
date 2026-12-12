@@ -51,7 +51,7 @@ export function GardenCard({ item }: { item: GardenItem }) {
           className="block aspect-[16/10] w-full object-cover mix-blend-multiply transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
         />
       </div>
-      <h2 className="mt-4 text-[16px] leading-[22px] font-medium tracking-[-0.01em]">
+      <h2 className="mt-3 text-[13px] leading-[18px] font-medium tracking-[-0.01em] sm:mt-4 sm:text-[16px] sm:leading-[22px]">
         {item.name}
       </h2>
       <p className="mt-1 text-[12px] leading-[18px] text-black/55">

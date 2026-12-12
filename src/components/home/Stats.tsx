@@ -54,13 +54,13 @@ export function Stats() {
     <section
       aria-label="Results"
       data-nav-tone="light"
-      className="relative z-10 bg-white pt-[clamp(72px,10svh,120px)] pb-[clamp(72px,10svh,120px)] text-black"
+      className="relative z-10 bg-white py-12 md:py-[clamp(72px,10svh,120px)] text-black"
     >
       {/* On the hero's edges: the same column and 16px inner margin. */}
       <div className="pg-grid mx-auto px-4">
         <dl
           ref={ref}
-          className="grid gap-y-12 border-y border-black/10 py-12 md:grid-cols-3 md:gap-x-4 md:py-16"
+          className="grid grid-cols-3 gap-x-3 border-y border-black/10 py-8 md:gap-x-4 md:py-16"
         >
           {STATS.map((s, i) => (
             <motion.div
@@ -73,12 +73,12 @@ export function Stats() {
               <dt className="text-[12px] leading-[18px] text-black/50">
                 {s.label}
               </dt>
-              <dd className="mt-4 text-[clamp(40px,5vw,56px)] leading-none tracking-[-0.03em] tabular-nums">
+              <dd className="mt-3 text-[clamp(26px,5vw,56px)] md:mt-4 leading-none tracking-[-0.03em] tabular-nums">
                 <Count to={s.value} run={inView} />
                 {s.suffix}
               </dd>
-              <dd className="mt-4">
-                <span className="inline-block rounded-full whitespace-nowrap border border-black/25 px-2.5 text-[12px] leading-[22px] text-black/60">
+              <dd className="mt-3 md:mt-4">
+                <span className="inline-block text-[12px] leading-[18px] text-black/60 md:rounded-full md:border md:border-black/25 md:px-2.5 md:leading-[22px] md:whitespace-nowrap">
                   {s.note}
                 </span>
               </dd>

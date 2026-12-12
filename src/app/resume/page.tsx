@@ -275,7 +275,7 @@ export default function ResumePage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }}
         />
         <Nav bar />
-        <main className="pg-grid mx-auto px-4 pt-[clamp(96px,14svh,160px)] pb-[clamp(96px,14svh,160px)]">
+        <main className="pg-grid mx-auto px-4 pt-[clamp(96px,14svh,160px)] pb-[clamp(40px,6svh,72px)]">
           {/* The head: name and role on the left, summary and facts on the right. */}
           <header className="grid gap-x-4 gap-y-10 md:grid-cols-12">
             <div className="md:col-span-6">
@@ -440,7 +440,7 @@ export default function ResumePage() {
             </div>
           </Section>
         </main>
-        <Tools />
+        <Tools compact />
         <Footer />
       </div>
     </MotionProvider>

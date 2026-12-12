@@ -241,7 +241,7 @@ export function Focus() {
     <section
       aria-labelledby="focus-title"
       data-nav-tone="light"
-      className="relative z-10 bg-white pb-[clamp(96px,14svh,160px)] text-black"
+      className="relative z-10 bg-white pb-16 text-black md:pb-[clamp(96px,14svh,160px)]"
     >
       {/* On the hero's edges: the same column and 16px inner margin. */}
       <div className="pg-grid mx-auto px-4">
@@ -267,7 +267,7 @@ export function Focus() {
           </a>
         </div>
 
-        <ol className="mt-10 grid gap-x-4 gap-y-10 md:grid-cols-3">
+        <ol className="mt-8 grid grid-cols-3 gap-x-2 sm:gap-x-4 md:mt-10">
           {AREAS.map((a, i) => (
             <motion.li
               key={a.title}
@@ -300,7 +300,7 @@ export function Focus() {
                   </g>
                 </svg>
               </div>
-              <h3 className="mt-3 text-[16px] leading-[22px] tracking-[-0.01em]">
+              <h3 className="mt-3 text-[13px] leading-[18px] tracking-[-0.01em] sm:text-[16px] sm:leading-[22px]">
                 {a.title}
               </h3>
               <p className="mt-1 text-[12px] leading-[18px] text-black/55">

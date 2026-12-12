@@ -216,8 +216,8 @@ function Card({ feature }: { feature: Feature }) {
         <i aria-hidden className="pg-edge pg-edge-b" />
         <i aria-hidden className="pg-edge pg-edge-l" />
       </div>
-      <div className="p-4">
-        <h3 className="text-[16px] leading-[22px] font-medium tracking-[-0.01em] text-black">
+      <div className="p-3 sm:p-4">
+        <h3 className="text-[13px] leading-[18px] sm:text-[16px] sm:leading-[22px] font-medium tracking-[-0.01em] text-black">
           {feature.title}
         </h3>
         <p className="mt-1 text-[12px] leading-[18px] text-black/55">
@@ -231,7 +231,7 @@ function Card({ feature }: { feature: Feature }) {
 type Feature = {
   title: string;
   body: string;
-  // Grid placement on wider screens, and the card's height on phones.
+  // Grid placement, the same on every screen.
   span: string;
   layers: Layer[];
 };
@@ -245,7 +245,7 @@ const FEATURES: Feature[] = [
   {
     title: "SEO-Ready Landing Page",
     body: "Meta tags, structured data and sitemaps tuned for Core Web Vitals",
-    span: "md:col-span-7",
+    span: "col-span-7",
     layers: [
       {
         src: "/features/upivot-landing.webp",
@@ -261,7 +261,7 @@ const FEATURES: Feature[] = [
   {
     title: "Installment Reminders",
     body: "Auto reminders before each payment is due",
-    span: "md:col-span-5",
+    span: "col-span-5",
     layers: [
       {
         src: "/features/payment-reminder.webp",
@@ -279,7 +279,7 @@ const FEATURES: Feature[] = [
   {
     title: "WhatsApp OTP Login",
     body: "One-time sign-in codes sent over WhatsApp",
-    span: "md:col-span-5",
+    span: "col-span-5",
     layers: [
       {
         src: OTP,
@@ -296,7 +296,7 @@ const FEATURES: Feature[] = [
   {
     title: "HLS Video Streaming",
     body: "Course and Loom videos stream from S3 with Whisper transcripts",
-    span: "md:col-span-7",
+    span: "col-span-7",
     layers: [
       {
         src: "/features/video-streaming.webp",
@@ -312,7 +312,7 @@ const FEATURES: Feature[] = [
   {
     title: "No-Signup AI Funnel",
     body: "Resume parsing and JD match scoring with no account needed",
-    span: "md:col-span-7",
+    span: "col-span-7",
     layers: [
       {
         src: "/features/ipu-landing.webp",
@@ -328,7 +328,7 @@ const FEATURES: Feature[] = [
   {
     title: "Tiered Subscription Plans",
     body: "Razorpay Subscriptions handle recurring billing",
-    span: "md:col-span-5",
+    span: "col-span-5",
     layers: [
       {
         src: "/features/ipu-pricing-mobile.webp",
@@ -345,7 +345,7 @@ const FEATURES: Feature[] = [
   {
     title: "Calendar + Zoom Sync",
     body: "Zoom and Google Calendar APIs book each call",
-    span: "md:col-span-5",
+    span: "col-span-5",
     layers: [
       {
         src: "/features/calendar-booking.webp",
@@ -364,7 +364,7 @@ const FEATURES: Feature[] = [
   {
     title: "WhatsApp Webhook Sync",
     body: "WebSocket chat mirrored to WhatsApp via webhook",
-    span: "md:col-span-7",
+    span: "col-span-7",
     layers: [
       {
         src: "/features/loop-chat.webp",
@@ -381,7 +381,7 @@ const FEATURES: Feature[] = [
   {
     title: "Razorpay + Easebuzz Gateways",
     body: "Webhooks from both gateways reconcile into one view",
-    span: "md:col-span-6",
+    span: "col-span-6",
     layers: [
       {
         src: "/features/payments.webp",
@@ -408,7 +408,7 @@ const FEATURES: Feature[] = [
   {
     title: "Role-Based Access",
     body: "Per-feature RBAC with view, edit and approve levels",
-    span: "md:col-span-6",
+    span: "col-span-6",
     layers: [
       {
         src: "/features/access-permissions.webp",
@@ -430,13 +430,13 @@ const SPLIT = 4;
 
 function Grid({ items }: { items: Feature[] }) {
   return (
-    <div className="grid gap-4 md:auto-rows-[300px] md:grid-cols-12">
+    <div className="grid auto-rows-[200px] grid-cols-12 gap-2 sm:auto-rows-[240px] sm:gap-4 md:auto-rows-[300px]">
       {items.map((f, i) => (
         <motion.div
           key={f.title}
           {...rise}
           transition={{ duration: 0.9, ease, delay: (i % 3) * 0.06 }}
-          className={`${f.span} max-md:h-[340px]`}
+          className={f.span}
         >
           <Card feature={f} />
         </motion.div>
@@ -451,7 +451,7 @@ export function Features({ part }: { part: "first" | "rest" }) {
       <section
         aria-label="What I Shipped, continued"
         data-nav-tone="light"
-        className="relative z-10 bg-white pb-[clamp(96px,14svh,160px)] text-black"
+        className="relative z-10 bg-white pb-16 text-black md:pb-[clamp(96px,14svh,160px)]"
       >
         <div className="pg-grid mx-auto px-4">
           <Grid items={FEATURES.slice(SPLIT)} />
@@ -475,7 +475,7 @@ export function Features({ part }: { part: "first" | "rest" }) {
         >
           What I Shipped
         </motion.h2>
-        <div className="mt-8 md:mt-10">
+        <div className="mt-6 md:mt-10">
           <Grid items={FEATURES.slice(0, SPLIT)} />
         </div>
       </div>

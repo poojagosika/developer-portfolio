@@ -180,7 +180,7 @@ export function Nav({
             tabIndex={open ? 0 : -1}
             onClick={() => setOpen(false)}
             {...(link.external ? { target: "_blank", rel: "noopener" } : {})}
-            className="py-1 text-[14px] leading-[20px] text-white"
+            className="py-1.5 text-xs leading-[18px] text-white"
           >
             {link.label}
           </a>
