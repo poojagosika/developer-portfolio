@@ -25,12 +25,14 @@ function readSaved(): OpenSourceData | null {
   return null;
 }
 
-function load() {
+// The browser has no token, so it keeps the repo list read at build time and
+// only refreshes the pull requests and star counts.
+function load(repos: string[]) {
   if (!pending) {
     const saved = readSaved();
     pending = saved
       ? Promise.resolve(saved)
-      : loadOpenSource(openSourceOptions()).then((data) => {
+      : loadOpenSource(openSourceOptions(repos)).then((data) => {
           if (data) {
             try {
               sessionStorage.setItem(
@@ -50,13 +52,19 @@ export function useOpenSource(initial: OpenSourceData) {
 
   useEffect(() => {
     let cancelled = false;
-    load().then((live) => {
-      if (!cancelled && live) setData(live);
+    load(initial.repos).then((live) => {
+      if (!cancelled && live) {
+        setData({
+          ...live,
+          repos: initial.repos,
+          stars: { ...initial.stars, ...live.stars },
+        });
+      }
     });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [initial.repos, initial.stars]);
 
   return data;
 }

@@ -1,10 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import type { OpenSourceData } from "../lib/openSource";
 import { useOpenSource } from "../lib/useOpenSource";
 import { openSource, person } from "../data/site";
 import { FixList } from "./FixList";
-import { ArrowUpRight, Star } from "./ui/Icons";
+import { ArrowUpRight, ChevronDown, Star } from "./ui/Icons";
+
+// Repos shown at first and added by each "Load more".
+const PAGE = 15;
 
 // Merged pull requests and open ones; the server part passes in the data read
 // at build time and the hook swaps in fresh numbers from GitHub.
@@ -42,18 +46,24 @@ export function OpenSourceView({ initial }: { initial: OpenSourceData }) {
 // Logo grid of the projects GitHub lists under "contributed to".
 export function ContributedView({ initial }: { initial: OpenSourceData }) {
   const data = useOpenSource(initial);
+  const [shown, setShown] = useState(PAGE);
+  if (data.repos.length === 0) return null;
+  const left = data.repos.length - shown;
 
   return (
     <section>
       <h2 className="label">Projects I&apos;ve contributed to</h2>
-      <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-3">
-        {openSource.repos.map((item) => {
-          const [owner, name] = item.repo.split("/");
-          const stars = data.stars[item.repo.toLowerCase()] ?? item.stars;
+      <ul
+        id="contributed-repos"
+        className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-4"
+      >
+        {data.repos.slice(0, shown).map((repo) => {
+          const [owner, name] = repo.split("/");
+          const stars = data.stars[repo.toLowerCase()];
           return (
-            <li key={item.repo}>
+            <li key={repo}>
               <a
-                href={`https://github.com/${item.repo}`}
+                href={`https://github.com/${repo}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center gap-2.5"
@@ -72,15 +82,28 @@ export function ContributedView({ initial }: { initial: OpenSourceData }) {
                   <span className="text-foreground/80 group-hover:text-primary truncate text-sm font-medium transition-colors duration-150">
                     {name}
                   </span>
-                  <span className="text-foreground/50 flex items-center gap-1 font-mono text-[11px] leading-tight">
-                    <Star className="size-2.5" /> {stars}
-                  </span>
+                  {stars ? (
+                    <span className="text-foreground/50 flex items-center gap-1 font-mono text-[11px] leading-tight">
+                      <Star className="size-2.5" /> {stars}
+                    </span>
+                  ) : null}
                 </span>
               </a>
             </li>
           );
         })}
       </ul>
+      {left > 0 ? (
+        <button
+          type="button"
+          aria-controls="contributed-repos"
+          onClick={() => setShown((count) => count + PAGE)}
+          className="text-foreground/60 hover:text-primary mt-5 flex cursor-pointer items-center gap-1 text-sm transition-colors duration-150"
+        >
+          Load more ({left})
+          <ChevronDown className="size-4" />
+        </button>
+      ) : null}
     </section>
   );
 }

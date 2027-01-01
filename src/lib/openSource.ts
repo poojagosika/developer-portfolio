@@ -19,6 +19,8 @@ export type OpenSourceData = {
   merged: MergedFix[];
   openCount: number;
   inReview: string[];
+  // The repos GitHub lists under "contributed to", in the order shown.
+  repos: string[]; // ["vathidb/vathidb-rust", "firecrawl/firecrawl", ...]
   stars: Record<string, string>; // "firecrawl/firecrawl" -> "213k"
 };
 
@@ -88,6 +90,75 @@ function formatStars(count: number) {
   return `${Number(thousands.toFixed(digits))}k`;
 }
 
+// The repos GitHub lists under "contributed to" on the profile, with their
+// stars. GitHub only answers this with a token, so it runs at build time and
+// returns null without GITHUB_TOKEN. Repos by the owners in `first` come
+// first, the rest follow by stars; repos in `hide` are left out.
+export async function loadContributed(): Promise<{
+  repos: string[];
+  stars: Record<string, string>;
+} | null> {
+  const token =
+    typeof window === "undefined" ? process.env.GITHUB_TOKEN : undefined;
+  if (!token) return null;
+
+  const { first, hide } = openSource.contributed;
+  const found: { repo: string; stars: number }[] = [];
+  try {
+    let after: string | null = null;
+    do {
+      const response: Response = await fetch(`${API}/graphql`, {
+        method: "POST",
+        headers: headers(),
+        body: JSON.stringify({
+          query: `query($login: String!, $after: String) {
+            user(login: $login) {
+              repositoriesContributedTo(
+                first: 100
+                after: $after
+                includeUserRepositories: false
+                contributionTypes: [COMMIT, PULL_REQUEST, ISSUE, PULL_REQUEST_REVIEW, REPOSITORY]
+              ) {
+                nodes { nameWithOwner stargazerCount isPrivate }
+                pageInfo { hasNextPage endCursor }
+              }
+            }
+          }`,
+          variables: { login: person.githubUser, after },
+        }),
+      });
+      if (!response.ok) throw new Error(`GitHub ${response.status}`);
+      const body = await response.json();
+      const list = body.data?.user?.repositoriesContributedTo;
+      if (!list) throw new Error(JSON.stringify(body.errors ?? body));
+      for (const node of list.nodes) {
+        if (node.isPrivate) continue;
+        found.push({ repo: node.nameWithOwner, stars: node.stargazerCount });
+      }
+      after = list.pageInfo.hasNextPage ? list.pageInfo.endCursor : null;
+    } while (after);
+  } catch (error) {
+    console.warn(`Contributed repos not read from GitHub. ${error}`);
+    return null;
+  }
+
+  const hidden = new Set(hide.map((repo) => repo.toLowerCase()));
+  const rank = (repo: string) => {
+    const index = first.indexOf(repo.split("/")[0].toLowerCase());
+    return index === -1 ? first.length : index;
+  };
+  const kept = found
+    .filter((item) => !hidden.has(item.repo.toLowerCase()))
+    .sort((a, b) => rank(a.repo) - rank(b.repo) || b.stars - a.stars);
+
+  return {
+    repos: kept.map((item) => item.repo),
+    stars: Object.fromEntries(
+      kept.map((item) => [item.repo.toLowerCase(), formatStars(item.stars)]),
+    ),
+  };
+}
+
 async function getStars(repos: string[]) {
   const stars: Record<string, string> = {};
   // One search returns many repos; keep each query short.
@@ -154,7 +225,13 @@ export async function loadOpenSource(options: {
       ...new Set(openPulls.map((pull) => projectName(repoOf(pull), names))),
     ];
 
-    return { merged, openCount: openPulls.length, inReview, stars };
+    return {
+      merged,
+      openCount: openPulls.length,
+      inReview,
+      repos: options.repos,
+      stars,
+    };
   } catch (error) {
     console.warn(
       `Open source data not read from GitHub, using the saved copy. ${error}`,
@@ -163,13 +240,14 @@ export async function loadOpenSource(options: {
   }
 }
 
-// What to look up: the user, who to leave out and the display names.
-export function openSourceOptions() {
+// What to look up: the user, who to leave out, the display names and the
+// contributed repos whose stars to refresh.
+export function openSourceOptions(repos: string[]) {
   return {
     user: person.githubUser,
     skip: openSource.skip,
     names: openSource.names,
-    repos: openSource.repos.map((item) => item.repo),
+    repos,
     timeZone: person.home.timeZone,
   };
 }
@@ -180,8 +258,7 @@ export function savedOpenSource(): OpenSourceData {
     merged: openSource.merged,
     openCount: openSource.openCount,
     inReview: openSource.inReview,
-    stars: Object.fromEntries(
-      openSource.repos.map((item) => [item.repo.toLowerCase(), item.stars]),
-    ),
+    repos: [],
+    stars: {},
   };
 }

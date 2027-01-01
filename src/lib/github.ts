@@ -1,5 +1,6 @@
 import { cache } from "react";
 import {
+  loadContributed,
   loadOpenSource,
   openSourceOptions,
   savedOpenSource,
@@ -76,7 +77,11 @@ export async function getContributions(
 
 // Cached so the sections that need it share one set of requests per build.
 // Falls back to the copy saved in site.ts when GitHub cannot be reached.
-export const getOpenSource = cache(
-  async (): Promise<OpenSourceData> =>
-    (await loadOpenSource(openSourceOptions())) ?? savedOpenSource(),
-);
+export const getOpenSource = cache(async (): Promise<OpenSourceData> => {
+  const contributed = await loadContributed();
+  const repos = contributed?.repos ?? [];
+  const stars = contributed?.stars ?? {};
+  const live = await loadOpenSource(openSourceOptions(repos));
+  if (live) return { ...live, stars: { ...stars, ...live.stars } };
+  return { ...savedOpenSource(), repos, stars };
+});

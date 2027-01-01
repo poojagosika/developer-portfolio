@@ -6,9 +6,9 @@ export const SITE = {
   name: "Pooja Gosika",
   title: "Pooja Gosika | Lead Software Engineer, Full-Stack & AI",
   description:
-    "Pooja Gosika is a Lead Software Engineer in Hyderabad who builds AI products end-to-end with React, Next.js, Node.js, OpenAI and AWS. Builder of Upivot and InterviewPrepUp, founder of Deliver Website, and open-source contributor with 20 merged fixes.",
+    "Pooja Gosika is a Lead Software Engineer in Hyderabad who builds AI products end-to-end with React, Next.js, Node.js, OpenAI and AWS. Builder of Upivot and InterviewPrepUp, creator of VathiDB, founder of Deliver Website, and open-source contributor with 20 merged fixes.",
   shortDescription:
-    "I build AI products end-to-end, usually as the only engineer on them. Builder of Upivot, InterviewPrepUp and Deliver Website.",
+    "I build AI products end-to-end, usually as the only engineer on them. Builder of Upivot, InterviewPrepUp, VathiDB and Deliver Website.",
   keywords: [
     "Pooja Gosika",
     "Lead Software Engineer",
