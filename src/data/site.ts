@@ -34,6 +34,18 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "VathiDB",
+    logo: "/logos/vathidb.png",
+    kind: "Encrypted database, open source",
+    blurb: "An encrypted database that catches tampering.",
+    detail:
+      "An embedded Rust database that encrypts every record twice and signs it with Ed25519 and post-quantum ML-DSA, in a hash chain with Merkle proofs. JSON queries, a small SQL subset, full-text search and time travel, plus a CLI for backups, recovery keys and rollback witnesses.",
+    tech: ["Rust", "Cryptography", "Post-quantum", "SQL", "Next.js"],
+    image: "/work/vathidb.png",
+    live: "https://vathidb.com",
+    code: "https://github.com/vathidb/vathidb-rust",
+  },
+  {
     name: "InterviewPrepUp",
     logo: "/logos/upivot.png",
     kind: "AI interview practice",
@@ -80,18 +92,6 @@ export const projects: Project[] = [
     live: "https://ui.deliverwebsite.com",
   },
   {
-    name: "Drive My Portfolio",
-    emoji: "🏎️",
-    kind: "3D portfolio",
-    blurb: "A portfolio you explore by driving an F1 car.",
-    detail:
-      "A 3D portfolio you explore by driving an F1 car through an open world, built with Three.js and React.",
-    tech: ["JavaScript", "Three.js", "React", "Shadcn UI", "Tailwind CSS"],
-    image: "/work/drive-my-portfolio.png",
-    live: "https://poojagosika.github.io/drive-my-portfolio/",
-    code: "https://github.com/poojagosika/drive-my-portfolio",
-  },
-  {
     name: "CodeRoutine",
     logo: "/logos/coderoutine.png",
     kind: "Open source",
@@ -108,7 +108,7 @@ export const openSource = {
     "I read unfamiliar production codebases, find the bug, and ship a small, focused fix.",
   // Pull requests, open counts and stars are read from the GitHub API when the
   // site is built. PRs to these users, orgs or repos are left out.
-  skip: ["poojagosika", "deliverwebsite", "aakash416"],
+  skip: ["poojagosika", "deliverwebsite", "aakash416", "vathidb"],
   // The name shown for each project, by repo or by owner. Anything not listed
   // here shows its repo name.
   names: {

@@ -9,11 +9,11 @@ import { ButtonLink } from "./ui/Button";
 import { Cap, ChevronDown, Cube, Globe, Merge, Mic, Picture } from "./ui/Icons";
 
 const looks: Record<string, { color: BoxColor; icon: ReactNode }> = {
+  VathiDB: { color: "dark", icon: <Cube /> },
   InterviewPrepUp: { color: "indigo", icon: <Mic /> },
   Upivot: { color: "teal", icon: <Cap /> },
   "Deliver Website": { color: "sky", icon: <Globe /> },
   "Deliver Website UI": { color: "pink", icon: <Picture /> },
-  "Drive My Portfolio": { color: "amber", icon: <Cube /> },
   CodeRoutine: { color: "dark", icon: <Merge /> },
 };
 
