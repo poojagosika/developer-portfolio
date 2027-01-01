@@ -298,34 +298,13 @@ export const openSource = {
     "neatlogs",
     "reninja",
   ],
-  // Repos GitHub lists under "contributed to". The list is kept by hand; the
-  // star counts are refreshed from GitHub on every build.
-  repos: [
-    { repo: "firecrawl/firecrawl", stars: "204k" },
-    { repo: "twentyhq/twenty", stars: "61.2k" },
-    { repo: "SigNoz/signoz", stars: "32.7k" },
-    { repo: "trycua/cua", stars: "32.7k" },
-    { repo: "reflex-dev/reflex", stars: "29k" },
-    { repo: "vercel/ai", stars: "28.1k" },
-    { repo: "different-ai/openwork", stars: "24.6k" },
-    { repo: "Skyvern-AI/skyvern", stars: "23.5k" },
-    { repo: "confident-ai/deepeval", stars: "19.6k" },
-    { repo: "mcp-use/mcp-use", stars: "11k" },
-    { repo: "getlago/lago", stars: "10.9k" },
-    { repo: "authzed/spicedb", stars: "7.2k" },
-    { repo: "evidence-dev/evidence", stars: "7.1k" },
-    { repo: "rivet-dev/rivet", stars: "7k" },
-    { repo: "lightdash/lightdash", stars: "6.2k" },
-    { repo: "supabase/supabase-js", stars: "4.6k" },
-    { repo: "okteto/okteto", stars: "3.6k" },
-    { repo: "svix/svix-webhooks", stars: "3.5k" },
-    { repo: "dittofeed/dittofeed", stars: "3.1k" },
-    { repo: "medplum/medplum", stars: "2.8k" },
-    { repo: "traceroot-ai/traceroot", stars: "1.4k" },
-    { repo: "buildbuddy-io/buildbuddy", stars: "808" },
-    { repo: "modelence/modelence", stars: "436" },
-    { repo: "supertokens/supertokens-node", stars: "330" },
-  ],
+  // The "contributed to" grid is read from GitHub with GITHUB_TOKEN when the
+  // site is built: every public repo GitHub lists, biggest first. Repos by the
+  // owners in `first` go before the rest; repos in `hide` are left out.
+  contributed: {
+    first: ["vathidb"],
+    hide: ["supertokens/supertokens-node"],
+  },
 };
 
 export const experience: {

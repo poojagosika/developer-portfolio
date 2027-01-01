@@ -201,6 +201,17 @@ export function Header({
         a free library of React components and landing pages.
       </p>
       <p className="pt-4 text-base text-pretty">
+        I created{" "}
+        <span className="whitespace-nowrap">
+          <LinkPreview href="https://vathidb.com" image="/work/vathidb.png">
+            VathiDB
+          </LinkPreview>
+          ,
+        </span>{" "}
+        an open-source encrypted database in Rust that signs every record, so
+        any change made without your keys is caught.
+      </p>
+      <p className="pt-4 text-base text-pretty">
         In open source, I contribute to 25+ projects, including{" "}
         {[
           ["Vercel", "https://github.com/vercel/ai"],
